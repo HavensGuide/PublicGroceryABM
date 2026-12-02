@@ -1,0 +1,243 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=NavyBlue, citecolor=NavyBlue, urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{RGB}{19, 36, 46}
+\definecolor{AccentMagenta}{RGB}{180, 20, 100}
+\definecolor{SlateGray}{RGB}{77, 95, 104}
+
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% --- TITLE BLOCK ---
+{\color{AccentMagenta}\textbf{\small PROGRESSIVE POLICY BRIEF \& TECHNICAL DOCUMENTATION \quad|\quad NOVEMBER 2026}}
+\vspace{0.3em}
+
+{\Huge\bfseries\color{NavyBlue} The Public Grocery Store Is Not Enough}
+\vspace{0.4em}
+
+{\large\color{SlateGray} Why New York Needs a Public Grocery Network Large Enough to Compete with the Private Sector: Policy Analysis and Agent-Based Simulation Methodology}
+\vspace{0.5em}
+
+{\normalsize\textbf{Kai Cobbs} \quad|\quad Code \& Interactive Simulation: \url{https://github.com/HavensGuide/PublicGroceryABM}}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- EXECUTIVE ARGUMENT ---
+\section*{Executive Argument}
+
+Public grocery stores can provide immediate relief from high food prices, but a small number of under-capacity locations is unlikely to discipline the private grocery market. If public stores primarily attract the households most sensitive to price, private grocers may be left serving a residual customer base that is less price-sensitive. That segmentation can weaken competitive pressure on private prices. The answer is not to abandon public provision; rather, it is to build sufficient public capacity across enough neighborhoods to become a meaningful alternative for a substantial share of grocery demand.
+
+The case for public grocery provision should therefore be understood in two parts: \textbf{immediate relief} and \textbf{structural competition over time}. A municipal store is valuable even if it does not lower prices at every private competitor. However, if the stated policy goal is to lower market-wide prices, the public option must be designed, capitalized, and funded as a retail network rather than a handful of symbolic pilot locations.
+
+% --- SECTION 1 ---
+\section{Why a Public Grocery Option Is Justified}
+
+Food is not an ordinary discretionary purchase. Households cannot simply stop buying groceries when prices rise, and lower-income households generally have less room in their budgets to absorb food inflation. When rising prices make an adequate diet harder to afford, public provision serves a direct distributive purpose by protecting access to a basic necessity.
+
+The public-library analogy helps clarify this rationale. A municipal library is not expected to maximize profit or recover every dollar of its operating cost through user fees. It exists because access to a socially essential good should not depend entirely on private purchasing power. A public grocery store can be defended on similar grounds: the public sector can prioritize affordability, reliable inventory, and service to underserved neighborhoods rather than commercial return.
+
+That analogy is strongest as an argument for direct relief. It does not, by itself, establish that a small public grocery program will lower prices throughout the private market. Market-wide price discipline is a separate economic claim that depends on retail scale, physical throughput capacity, geographic coverage, market share, and the strategic pricing responses of incumbent private retailers.
+
+% --- SECTION 2 ---
+\section{The Scale Problem: Demand Substantially Exceeds Planned Capacity}
+
+Simulation modeling of New York City's two announced municipal grocery sites---The Peninsula in Hunts Point (Bronx) and La Marqueta in East Harlem (Manhattan)---estimates desired monthly demand for a discounted core grocery basket and compares it against planned physical store capacity \cite{nyc_lamarqueta, nyc_peninsula, nyc_discount}. At a 30\% discount under middle travel-aversion assumptions, modeled monthly demand substantially exceeds the number of households the stores are physically sized to serve (Table~\ref{tab:scale}).
+
+\begin{table}[h!]
+\centering
+\caption{Modeled desired monthly demand versus planned capacity at announced sites (30\% discount, middle travel aversion). Figures are simulation outputs conditional on model assumptions, not observed transactions.}
+\label{tab:scale}
+\vspace{0.4em}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Site Location} & \textbf{Floor Area (sq ft)} & \textbf{Modeled Demand} & \textbf{Planned Capacity} & \textbf{Demand / Capacity} \\
+\midrule
+The Peninsula (Hunts Point) & 20,000 & 7,900 baskets & 3,900 baskets & $2.0\times$ \\
+La Marqueta (East Harlem) & 9,000 & 11,000 baskets & 1,750 baskets & $6.3\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The policy implication is straightforward: even if the municipal stores deliver their intended 30\% discount, physical capacity limits how many households can benefit. Where desired demand is two to six times planned capacity, access is effectively rationed through travel distance, checkout queues, stock-outs, or shopping inconvenience. A public option that is too small cannot function as a full competitive alternative to the private sector.
+
+% --- SECTION 3 ---
+\section{The Residual-Demand Problem}
+
+A public store offering a materially lower price on a core basket naturally attracts a disproportionate share of the most price-sensitive shoppers. In the Hunts Point simulation, the lowest-income household quintile purchases approximately 12\% of its core basket at the public store, compared with roughly 2\% for the highest-income quintile.
+
+The policy concern is not that lower-income shoppers use the public store---they should. Rather, the concern is how incumbent private grocers respond when the public alternative is too capacity-constrained to compete for a broad share of local demand. If the public store draws away the most price-elastic customers while capacity constraints prevent broader switching, private retailers face a residual customer base that is less responsive to price changes.
+
+In an imperfectly competitive retail market where grocers exercise local pricing power, optimal markups follow the standard Lerner condition:
+\begin{equation}
+\frac{P_j - MC_j}{P_j} = \frac{1}{|\varepsilon_j|}
+\end{equation}
+where $P_j$ is store $j$'s retail price, $MC_j$ is its marginal cost, and $|\varepsilon_j|$ is the absolute price elasticity of the residual demand facing store $j$. Holding marginal cost and other conditions fixed, a less elastic residual demand (smaller $|\varepsilon_j|$) supports a higher percentage markup over marginal cost. A severely capacity-constrained public pilot could therefore create an unintended distributional outcome: a limited number of shoppers receive direct relief at the city store, while private retailers retain or slightly increase markups on customers who cannot switch.
+
+\textbf{Important qualification.} Less elastic residual demand does not mechanically prove that private grocery prices will rise across New York City. Actual price effects depend on the magnitude of demand diversion, public store capacity, private cost structures, multi-store chain pricing, and strategic responses such as selective price-matching on staple items. The residual-demand mechanism represents a structural risk to evaluate empirically, not a guaranteed outcome.
+
+% --- SECTION 4 ---
+\section{Agent-Based Model (ABM) Architecture and Mathematical Formulation}
+
+To evaluate how a municipal grocery entrant interacts with neighborhood demographics and incumbent grocers, the simulation implements a spatial agent-based model (ABM) calibrated to Census tract populations and licensed retail food stores around Hunts Point and East Harlem. Full source code, calibration scripts, and interactive scenario data are available at \url{https://github.com/HavensGuide/PublicGroceryABM}.
+
+\subsection{Spatial Environment and Agent Population}
+For each site $s \in \{\text{Hunts Point}, \text{East Harlem}\}$, the model ingests all US Census tracts $t$ whose internal centroids lie within $2.0\text{ km}$ of the proposed municipal location, using 2023 American Community Survey (ACS) 5-year estimates for household counts $H_t$ (Table B11001) and median household income $Y_t$ (Table B19013) \cite{acs2023, gaz2023}. Each tract $t$ is partitioned into five equal-weight household agents $i \in \{1,\dots,5\}$ representing income quintiles around the tract median, assuming log-normal within-tract income dispersion ($\sigma_Y = 0.8$):
+\begin{equation}
+y_{t,i} = Y_t \exp(\sigma_Y z_i), \quad z \in \{-1.2816, -0.5244, 0.0, 0.5244, 1.2816\}
+\end{equation}
+with agent weight $w_{t,i} = H_t / 5$. On the supply side, the model incorporates all licensed retail food stores $j \in \{1,\dots,J\}$ from the New York State Department of Agriculture and Markets database within $3.0\text{ km}$ of the site having floor area $A_j \in [2{,}000,\; 80{,}000]\text{ sq ft}$, excluding pharmacies, dollar stores, convenience chains, wholesalers, and non-retail institutions \cite{nys_stores}. The municipal store is indexed as $j = J+1$ at the exact site coordinates with planned floor area $A_{J+1}$ ($20{,}000\text{ sq ft}$ at The Peninsula; $9{,}000\text{ sq ft}$ at La Marqueta).
+
+\subsection{Travel Time and Store Cost Structure}
+Straight-line Haversine distance $d_{t,j}$ (in km) between tract $t$ and store $j$ is converted into one-way travel time $\tau_{t,j}$ (in minutes) by taking the faster of walking ($4.8\text{ km/h}$ with a $1.3\times$ street detour factor) and public transit ($12.0\text{ min}$ access/wait time plus $14.0\text{ km/h}$ transit speed with the same $1.3\times$ detour):
+\begin{equation}
+\tau_{t,j} = \min\!\left( \frac{1.3\, d_{t,j}}{4.8} \times 60,\; 12.0 + \frac{1.3\, d_{t,j}}{14.0} \times 60 \right)
+\end{equation}
+Store marginal cost $c_j$ is normalized to $1.0$ for supermarkets of $20{,}000\text{ sq ft}$ or larger, with a size-disadvantage cost premium for smaller formats:
+\begin{equation}
+c_j = 1.0 + 0.05 \max\!\left(0,\; \ln\!\left(\frac{20{,}000}{A_j}\right)\right)
+\end{equation}
+
+\subsection{Nested-Logit Household Demand}
+Each month, household agent $(t,i)$ allocates a standardized core grocery basket (valued at $B = \$300/\text{month}$, corresponding to the city's estimate of $\$90/\text{month}$ in savings at a 30\% discount on a $\$300$ core basket) across open local stores $\mathcal{O}$ and an outside option $j=0$ (bodegas, online delivery, or stores beyond $3.0\text{ km}$). Household price sensitivity scales inversely with the square root of income ($\eta = 0.5$) relative to a reference income $Y_{\text{ref}} = \$50{,}000$:
+\begin{equation}
+\alpha_{t,i} = \alpha \cdot \operatorname{clip}\!\left(\left(\frac{Y_{\text{ref}}}{y_{t,i}}\right)^{0.5},\; 0.35,\; 3.0\right)
+\end{equation}
+Conditional on store prices $p_j$, travel times $\tau_{t,j}$, floor areas $A_j$, and an optional congestion penalty $\lambda_j \ge 0$ (where $\lambda_j = 0$ for all private stores), the deterministic indirect utility of shopping at store $j \in \mathcal{O}$ is:
+\begin{equation}
+V_{t,i,j} = -\alpha_{t,i} p_j - \beta \tau_{t,j} + \theta \ln\!\left(\frac{A_j}{10{,}000}\right) - \lambda_j
+\end{equation}
+The outside option has deterministic utility $V_{t,i,0} = \delta_0 - \alpha_{t,i} p_{\text{out}}$, where $p_{\text{out}} = 1.30$. All brick-and-mortar grocery stores belong to a single nest with dissimilarity parameter $\rho = 0.6$, while the outside option sits in its own nest. The conditional within-nest store share $s_{t,i,j|\text{in}}$, nest inclusive value $I_{t,i}$, and unconditional market share $s_{t,i,j}$ are:
+\begin{equation}
+s_{t,i,j|\text{in}} = \frac{\exp(V_{t,i,j}/\rho)}{\sum_{k \in \mathcal{O}} \exp(V_{t,i,k}/\rho)}, \qquad
+I_{t,i} = \rho \ln \sum_{k \in \mathcal{O}} \exp(V_{t,i,k}/\rho)
+\end{equation}
+\begin{equation}
+s_{t,i,j} = s_{t,i,j|\text{in}} \cdot \frac{\exp(I_{t,i})}{\exp(I_{t,i}) + \exp(V_{t,i,0})}
+\end{equation}
+Total monthly core-basket demand at store $j$ is $Q_j = \sum_{t,i} w_{t,i} s_{t,i,j}$.
+
+\subsection{Private Store Best-Response Pricing and Municipal Store Rationing}
+Prior to public entry ($j = J+1$ closed), baseline prices $p_j^{(0)}$ are solved as a Bertrand-Nash equilibrium where each private store maximizes monthly operating profit $\pi_j = (p_j - c_j) Q_j(p)$. Differentiating nested-logit demand yields each private store's static best-response price:
+\begin{equation}
+p_j^{\text{BR}}(p_{-j}) = c_j + \frac{Q_j}{\sum_{t,i} w_{t,i} \alpha_{t,i} s_{t,i,j} \left[\frac{1}{\rho} - \frac{1-\rho}{\rho} s_{t,i,j|\text{in}} - s_{t,i,j}\right]}
+\end{equation}
+
+Upon opening, the simulation runs for $M = 24$ monthly time steps. In each month $m$:
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Municipal Pricing Rule:} The city store sets its price $p_{J+1}^{(m)} = (1 - \delta) \bar{p}_{\text{local}}^{(m-1)}$ at a fixed discount $\delta \in \{0\%, 10\%, 20\%, 30\%, 40\%\}$ below the demand-weighted average price of private stores within $1.5\text{ km}$ \cite{nyc_discount}.
+\item \textbf{Physical Capacity and Congestion Rationing:} The municipal store's physical throughput capacity is $K = (A_{J+1} \times \$700/\text{sq ft/yr}) / (12 \times \$300/\text{basket})$. Whenever unconstrained demand at $\lambda_{J+1} = 0$ exceeds $K$, the model solves via bisection for the minimum congestion disutility $\lambda_{J+1}^{(m)} > 0$ (representing queues, stock-outs, and crowding) such that $Q_{J+1}(\lambda_{J+1}^{(m)}) = K$.
+\item \textbf{Dynamic Price Adjustment:} Private grocers observe current market shares and adjust their prices partway ($\gamma = 0.40$) toward their static best response for month $m+1$:
+\begin{equation}
+p_j^{(m+1)} = p_j^{(m)} + 0.40 \left( p_j^{\text{BR}}(p^{(m)}) - p_j^{(m)} \right), \quad j = 1,\dots,J
+\end{equation}
+\end{enumerate}
+
+\subsection{Welfare and Fiscal Cost Accounting}
+Consumer welfare gains are measured at month 24 using exact nested-logit compensating variation ($\text{CV}_{t,i}$) converted into dollars per household per month via the baseline price-index scale factor $\kappa = \$300 / \bar{p}^{(0)}$:
+\begin{equation}
+\text{CV}_{t,i}^{\text{total}} = \frac{\mathcal{L}_{t,i}^{(24)} - \mathcal{L}_{t,i}^{(0)}}{\alpha_{t,i}} \kappa, \qquad
+\mathcal{L}_{t,i} = \ln\!\left(\exp(I_{t,i}) + \exp(V_{t,i,0})\right)
+\end{equation}
+Total benefit is decomposed into a \textbf{spillover effect} $\text{CV}_{t,i}^{\text{spill}}$ (evaluating month-24 private prices with the public store closed) and a \textbf{direct relief effect} $\text{CV}_{t,i}^{\text{direct}} = \text{CV}_{t,i}^{\text{total}} - \text{CV}_{t,i}^{\text{spill}}$. Monthly public fiscal cost sums the direct operating price subsidy $Q_{J+1} \max(0, c_{J+1} - p_{J+1})\kappa$ and forgone municipal rent and property taxes valued at $\$45/\text{sq ft/yr}$.
+
+% --- SECTION 5 ---
+\section{Model Calibration and Parameterization}
+
+Fixed structural parameters are set to $\theta = 0.5$ (store-size preference) and $\rho = 0.6$ (within-nest substitution). To test sensitivity to shopper mobility, the model is calibrated across three travel-aversion regimes---low ($15\text{ min}$ average one-way trip), middle ($9\text{ min}$), and high ($5\text{ min}$)---by fitting $(\alpha, \beta, \delta_0)$ via nonlinear least squares pooled across both sites to match two empirical targets: (1) a 15\% demand-weighted supermarket price-cost margin $(p - c)/p = 0.15$ (reflecting the Federal Trade Commission's 6--7\% grocery net profit margin plus store-level occupancy and overhead costs \cite{ftc2024}), and (2) a 35\% outside-option share of core-basket spending.
+
+\begin{table}[h!]
+\centering
+\caption{Calibrated ABM parameters and out-of-sample rival price response validation against an uncapacitated discounter priced 10\% below local prices.}
+\label{tab:calib}
+\vspace{0.4em}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Travel Aversion} & \textbf{Trip Target} & \textbf{Margin} & \textbf{Outside Share} & \textbf{Price $\alpha$} & \textbf{Travel $\beta$} & \textbf{Discounter Rival $\Delta P$} \\
+\midrule
+Low (Little) & 15.0 min & 15.0\% & 35.0\% & 3.145 & 0.076 & $+0.22\%$ \\
+Middle (Some) & 9.0 min & 15.0\% & 35.0\% & 3.471 & 0.149 & $+0.04\%$ \\
+High (A lot) & 5.0 min & 15.0\% & 35.0\% & 4.243 & 0.286 & $-0.12\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As an external diagnostic check (not targeted in calibration), Table~\ref{tab:calib} reports the simulated rival price response to an uncapacitated discounter priced 10\% below local prices. Across dense New York neighborhoods, simulated rival prices shift by $-0.12\%$ to $+0.22\%$, substantially smaller than the $1.0\%$ to $1.2\%$ rival price reductions documented by Basker and Noel (2009) following Walmart Supercenter entry in less dense US markets \cite{basker2009}, consistent with empirical literature on heterogeneous retail entry effects \cite{arcidiacono2020, courtemanche2012}.
+
+% --- SECTION 6 ---
+\section{Key Simulation Findings and Policy Implications}
+
+Evaluating the 120-scenario simulation grid (2 sites $\times$ 5 discounts $\times$ 4 capacity multipliers $\times$ 3 travel settings) yields four primary conclusions for New York City policymakers:
+
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Capacity binds long before market prices move.} At a 30\% discount and middle travel aversion, desired demand at Hunts Point ($7{,}900$ baskets/month) is $2.0\times$ its planned capacity ($3{,}900$), while demand at La Marqueta ($11{,}000$) is $6.3\times$ its capacity ($1{,}750$). Congestion rationing erodes a substantial fraction of the posted discount for shoppers who must wait or face stock-outs.
+\item \textbf{Price spillovers at nearby private stores are negligible.} Across baseline capacity settings, rival basket prices within $1.0\text{ km}$ change by approximately $+0.1\%$ at both sites. Because the municipal store absorbs highly price-elastic demand up to its capacity cap, nearby private grocers optimaly maintain prices for their less price-sensitive residual shoppers.
+\item \textbf{Fiscal efficiency depends heavily on store scale.} Under planned capacities, Hunts Point generates approximately $\$0.68$ in total household benefit per $\$1.00$ of combined discount subsidy and waived rent, whereas the smaller $9{,}000\text{ sq ft}$ La Marqueta facility generates roughly $\$0.30$ per public dollar due to severe capacity bottlenecking.
+\item \textbf{Scaling capacity increases household benefits and disrupts incumbents.} Removing the physical capacity constraint at Hunts Point more than doubles average household benefits across the $2.0\text{ km}$ study area, from $\$2.50$ to $\$5.90$ per month. Simultaneously, 31 competing private stores experience core-basket volume losses of $15\%$ or more---a threshold at which thin-margin grocers face heightened risk of store closure or format contraction.
+\end{enumerate}
+
+\subsection*{Limitations and Structural Caveats}
+These findings reflect simulation outputs under explicit structural assumptions rather than causal empirical forecasts. First, private retailers in the model compete solely through static-myopic price adjustments on a single composite core basket; loss-leader price matching on staple items (e.g., milk, eggs, produce) or uniform chain-wide pricing policies could alter spillover magnitudes. Second, congestion disutility represents a pessimistic rationing mechanism; per-household purchase quotas or membership registration could preserve consumer surplus without queue losses. Third, straight-line detour travel times do not capture localized physical barriers such as expressways or waterways.
+
+% --- SECTION 7 ---
+\section{A Progressive Policy Framework and Evaluation Standard}
+
+A progressive grocery strategy should reject a false choice between immediate household relief and structural market competition. Municipal stores should be evaluated on both objectives, with initial sites treated as the foundation of an expanding public grocery network tied to transparent performance metrics:
+
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Standardized Basket Price Tracking:} Regular public auditing of a standardized core basket at municipal stores and nearby private competitors in both target and comparison neighborhoods.
+\item \textbf{Throughput and Rationing Metrics:} Monthly reporting of actual store sales volumes, households served, stock-out rates, and checkout wait times to identify capacity bottlenecks.
+\item \textbf{Distributional Participation:} Privacy-preserving tracking of utilization and basket shares across neighborhood income tiers to verify progressive reach.
+\item \textbf{Market Structure and Full Fiscal Accounting:} Monitoring of private competitor pricing, promotional activity, and store entry or exit, paired with transparent accounting of total public cost per household served (including capital outlays, operating subsidies, waived property taxes, and municipal real estate).
+\end{itemize}
+
+\textbf{Conclusion.} The strongest case for public grocery stores is that food is a basic necessity and public provision can deliver immediate affordability without requiring a commercial profit margin. However, if New York City also intends for public grocers to discipline private supermarket prices, a handful of capacity-constrained stores will not suffice. Achieving market-wide competitive pressure requires building a well-capitalized, multi-neighborhood public grocery network at a scale commensurate with urban food demand.
+
+% --- REFERENCES ---
+\begin{thebibliography}{9}
+
+\bibitem{arcidiacono2020}
+Arcidiacono, P., Ellickson, P. B., Mela, C. F., \& Singleton, J. D. (2020). The competitive effects of entry: Evidence from supercenter expansion. \textit{American Economic Journal: Applied Economics}, 12(3), 175--206.
+
+\bibitem{basker2009}
+Basker, E., \& Noel, M. (2009). The evolving food chain: Competitive effects of Wal-Mart's entry into the supermarket industry. \textit{Journal of Economics \& Management Strategy}, 18(4), 977--1009.
+
+\bibitem{courtemanche2012}
+Courtemanche, C., \& Carden, A. (2014). Competing with Costco and Sam's Club: Warehouse club entry and grocery prices. \textit{Southern Economic Journal}, 80(3), 565--585.
+
+\bibitem{ftc2024}
+Federal Trade Commission. (2024). \textit{Feeding America in a Time of Crisis: The United States Grocery Supply Chain and the COVID-19 Pandemic}. Washington, DC: FTC Staff Report.
+
+\bibitem{nyc_lamarqueta}
+Office of the Mayor of New York City. (2026, April 14). \textit{Mayor Mamdani Announces La Marqueta as First Site Identified for Municipal Grocery Pilot}. New York, NY.
+
+\bibitem{nyc_peninsula}
+Office of the Mayor of New York City. (2026, May 18). \textit{Mayor Mamdani Announces The Peninsula in the Bronx as the Second Municipal Grocery Site}. New York, NY.
+
+\bibitem{nyc_discount}
+Office of the Mayor of New York City. (2026, July 27). \textit{Mayor Mamdani Unveils 30\% Discount on Core Grocery Basket at Municipal Stores}. New York, NY.
+
+\bibitem{nys_stores}
+New York State Department of Agriculture and Markets. (2026). \textit{Retail Food Stores Database} (Dataset 9a8c-vfzj). Albany, NY: NY Open Data.
+
+\bibitem{acs2023}
+U.S. Census Bureau. (2024). \textit{American Community Survey 2019--2023 5-Year Summary File} (Tables B11001 and B19013). Washington, DC: U.S. Department of Commerce.
+
+\bibitem{gaz2023}
+U.S. Census Bureau. (2023). \textit{2023 U.S. Gazetteer Files and Cartographic Boundary Files: New York Census Tracts}. Washington, DC: U.S. Department of Commerce.
+
+\end{thebibliography}
+
+\end{document}
