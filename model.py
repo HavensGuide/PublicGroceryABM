@@ -23,16 +23,20 @@ SIZE_COST_K = 0.05          # unit cost premium per log-step below 20,000 sq ft
 ETA = 0.5                   # price sensitivity elasticity w.r.t. income
 LOCAL_REF_KM = 1.5          # "typical retail price" = demand-weighted price of stores within this radius
 MONTHS, ADJUST = 24, 0.4
+GAMMA = 1.26                # elasticity of the marginal utility of income (Layard, Mayraz & Nickell 2008)
+VOT_SHARE = 0.50            # value of local personal travel time / hourly household income (USDOT)
+Y_FLOOR = 10000.0           # income floor for marginal utility (transfers, SNAP)
 P_OUT = 1.30                # price index of the outside option: bodegas, online, farther stores (~10% above supermarkets)
 TRIPS_PER_MONTH = 6         # grocery trips per household per month (assumption)
-VOT_SHARE_OF_WAGE = 0.5     # value of travel time as a share of the hourly wage (standard transport rule of thumb)
 
 
-def beta_from_vot(alpha, ref_price=1.37):
-    """Utility per one-way minute implied by the value of time of a household at Y_REF."""
-    wage = Y_REF / 2000
-    dollars_per_min_month = TRIPS_PER_MONTH * 2 * VOT_SHARE_OF_WAGE * wage / 60
-    return alpha * dollars_per_min_month / (BASKET_DOLLARS / ref_price)
+def beta_from_vot(alpha, pbar, vot_share=VOT_SHARE, trips=TRIPS_PER_MONTH):
+    """Travel weight per one-way minute for a household at Y_REF, in the same utility units as alpha.
+    alpha is utility per price-index unit of the whole basket; a price-index unit costs BASKET_DOLLARS/pbar.
+    Each month the household makes `trips` round trips, each costing 2 one-way minutes valued at
+    vot_share x hourly income (income / 2,000 hours, as in USDOT guidance)."""
+    dollars_per_min = trips * 2 * vot_share * (Y_REF / 2000) / 60
+    return alpha * dollars_per_min / (BASKET_DOLLARS / pbar)
 
 
 def hav(lat1, lon1, lat2, lon2):
@@ -57,9 +61,19 @@ class Market:
         lat = np.repeat([t['lat'] for t in tr], 5); lon = np.repeat([t['lon'] for t in tr], 5)
         self.agent_tract = np.repeat(np.arange(len(tr)), 5)
         self.w = np.repeat([t['hh'] / 5 for t in tr], 5).astype(float)
-        self.income = np.concatenate([t['income'] * np.exp(INCOME_SIGMA * Z5)
-                                      for t in tr])
-        self.alpha_rel = np.clip((Y_REF / self.income) ** ETA, 0.35, 3.0)
+        sigma = params.get('sigma', INCOME_SIGMA)
+        self.income = np.concatenate([t['income'] * np.exp(sigma * Z5) for t in tr])
+        if params.get('spec', 'legacy') == 'empirical':
+            # Price sensitivity from the marginal utility of income (elasticity gamma; Layard et al. 2008:
+            # 1.26), time cost from the value of time, a fixed share of hourly income (USDOT guidance), so
+            # travel aversion in money terms rises in proportion to income.
+            y = np.maximum(self.income, params.get('y_floor', Y_FLOOR))
+            self.alpha_rel = (Y_REF / y) ** params.get('gamma', GAMMA)
+            self.beta_rel = self.alpha_rel * (y / Y_REF) ** params.get('phi', 1.0)   # value of time ~ income^phi
+        else:
+            # Legacy: price sensitivity ~ income^-ETA (assumed), the same travel aversion for everyone.
+            self.alpha_rel = np.clip((Y_REF / self.income) ** ETA, 0.35, 3.0)
+            self.beta_rel = np.ones_like(self.alpha_rel)
         # stores: private + public (last column)
         slat = np.array([s['lat'] for s in st] + [site['lat']])
         slon = np.array([s['lon'] for s in st] + [site['lon']])
@@ -73,12 +87,13 @@ class Market:
             self.tmin = travel_min(km)
         self.cost = 1.0 + SIZE_COST_K * np.maximum(0, np.log(20000 / self.sqft))
         self.local = self.store_d[:self.J] <= LOCAL_REF_KM
-        self.cap_base = site['sqft'] * SALES_PER_SQFT_YR / 12 / BASKET_DOLLARS
+        self.sales_sqft = params.get('sales_sqft', SALES_PER_SQFT_YR)
+        self.cap_base = site['sqft'] * self.sales_sqft / 12 / BASKET_DOLLARS
 
     # ---- demand
     def utilities(self, prices, open_mask, extra=None):
         a = self.p['alpha'] * self.alpha_rel[:, None]
-        v = (-a * prices[None, :] - self.p['beta'] * self.tmin
+        v = (-a * prices[None, :] - self.p['beta'] * self.beta_rel[:, None] * self.tmin
              + self.p['theta'] * np.log(self.sqft / 10000)[None, :])
         if extra is not None:
             v = v + extra[None, :]

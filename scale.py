@@ -53,7 +53,7 @@ class NetMarket(Market):
         self.sqft = np.r_[self.sqft[:self.J], [PUB_SQFT] * self.P]
         self.store_d = np.r_[self.store_d, extra_d]
         self.cost = 1.0 + M.SIZE_COST_K * np.maximum(0, np.log(20000 / self.sqft))
-        self.cap_each = PUB_SQFT * M.SALES_PER_SQFT_YR / 12 / M.BASKET_DOLLARS
+        self.cap_each = PUB_SQFT * self.sales_sqft / 12 / M.BASKET_DOLLARS
 
 
 def run(mkt, discount):
