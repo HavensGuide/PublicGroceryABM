@@ -28,6 +28,7 @@ It asks what a city store selling a core basket of groceries 30% below local pri
 | `network.py` | Builds `travel.json`: walking and transit travel times from each tract to each store |
 | `calibrate.py` | Fits the parameters and writes `params.json` |
 | `run.py` | Runs all 240 scenarios and writes `data.json` |
+| `scale.py` | Network experiment: 1–8 public stores per study area at 0–30% discounts; writes `scale.json` |
 | `build_page.py` | Embeds `data.json` into `page_template.html` to make `index.html` |
 | `page_template.html` | The page's source, without the data |
 | `data.json` | All scenario results, plus site, tract and store data |
@@ -53,6 +54,7 @@ python geo.py
 python network.py
 python calibrate.py     # optional: params.json is already included; takes several minutes
 python run.py
+python scale.py       # optional: public network experiment (about 2.5 minutes)
 python build_page.py
 ```
 

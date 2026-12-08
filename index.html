@@ -105,6 +105,13 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 </div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap">
+<h2>Small discounts hold rival prices down; deep ones push them up</h2>
+<p class="note" id="xnote"></p>
+<div class="chart" style="height:280px"><svg id="xover" role="img" aria-label="Rival price change within 1 km against the city store's discount, for both sites"></svg></div>
+<p class="prose" style="margin-top:10px">Two forces pull against each other. As a new competitor, the city store gives every nearby shopper one more good option, so rivals lose more customers if they raise prices and they trim their markups. A deep discount also pulls away the most price-sensitive shoppers, and the customers left at a rival care less about price, so the rival's best price rises. At small discounts the first force wins; somewhere around 20–30% the second takes over.</p>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
 <h2>What real travel times change</h2>
 <p class="note" id="cmpnote"></p>
 <div class="scroll"><table class="stack" id="cmptable"></table></div>
@@ -288,6 +295,32 @@ function table(){
       return `<tr class="${d===st.disc?'on':''}"><td>${d}%</td><td>${fmt(T.baskets)}</td><td>${usd1(T.cv_avg)}</td><td>${usd1(q0)}</td><td>${pct(T.rival_near)}</td><td>${usd(c)}</td><td>${c?'$'+(T.savings_month/c).toFixed(2):'–'}</td><td>${T.at_risk}</td></tr>`}).join('')+'</tbody>';
 }
 
+function crossover(){
+  const svg=$('#xover'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const ds=D.meta.discounts.map(x=>Math.round(x*100)),narrow=W<420;
+  const ser=['hunts_point','east_harlem'].map(s=>({s,v:ds.map(d=>D.runs[`${s}|${(d/100).toFixed(2)}|${st.cap}|${st.tv}|${st.mode}`].tot.rival_near)}));
+  const all=ser.flatMap(x=>x.v);let lo=Math.min(-0.5,...all),hi=Math.max(0.5,...all);lo=Math.floor(lo*4)/4;hi=Math.ceil(hi*4)/4;
+  const L=narrow?50:58,Rm=narrow?84:120,T=12,B=44;
+  const X=d=>L+d/40*(W-L-Rm),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const ink=css('--ink'),mut=css('--muted'),line=css('--line'),mag=css('--mag');
+  let h='';
+  for(let v=lo;v<=hi+1e-9;v+=0.25){const z=Math.abs(v)<1e-9;h+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="${z?mut:line}" stroke-width="${z?1.5:1}"/>`;if(Math.abs(v*2-Math.round(v*2))<1e-9||hi-lo<=1.5)h+=`<text x="${L-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="${mut}">${pct(v,Math.abs(v*2-Math.round(v*2))<1e-9?1:2)}</text>`;}
+  h+=`<text x="${W-Rm+6}" y="${Y(0)-6}" font-size="12" fill="${mut}">${narrow?'':'no change'}</text>`;
+  ds.forEach(d=>h+=`<text x="${X(d)}" y="${H-24}" font-size="12" text-anchor="middle" fill="${mut}">${d}%</text>`);
+  h+=`<text x="${(L+W-Rm)/2}" y="${H-4}" font-size="12" text-anchor="middle" fill="${mut}">City store discount</text>`;
+  h+=`<line x1="${X(st.disc)}" x2="${X(st.disc)}" y1="${T}" y2="${H-B}" stroke="${mag}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  const lab={hunts_point:'Hunts Point',east_harlem:'East Harlem'},ends=[];
+  ser.sort((a,b)=>(a.s===st.site)-(b.s===st.site)).forEach(x=>{const on=x.s===st.site,pts=x.v.map((v,i)=>[X(ds[i]),Y(v)]);
+    h+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${ink}" stroke-opacity="${on?1:.38}" stroke-width="${on?2.5:2}" ${on?'':'stroke-dasharray="6 4"'} stroke-linejoin="round"/>`;
+    pts.forEach((p,i)=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${on?4:3}" fill="${ds[i]===st.disc&&on?mag:css('--panel')}" stroke="${ink}" stroke-opacity="${on?1:.38}" stroke-width="1.5"/>`);
+    ends.push({y:pts[pts.length-1][1],t:lab[x.s],o:on?1:.6});});
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+  ends.forEach(e=>h+=`<text x="${W-Rm+8}" y="${e.y+4}" font-size="12" fill="${ink}" fill-opacity="${e.o}">${e.t}</text>`);
+  svg.innerHTML=h;
+  const capTxt={'0.5':'half capacity','1':'planned capacity','2':'double capacity','none':'no capacity limit'}[st.cap];
+  $('#xnote').textContent=`Change in rival basket prices within 1 km after 24 months, at each discount: ${capTxt}, ${OPT.tv.find(o=>o[0]===st.tv)[1].toLowerCase()} travel aversion, ${st.mode==='network'?'street and transit':'straight-line'} travel times. Solid line: the selected site.`;
+}
+
 function cmp(){
   const S=D.sites[st.site],hh=S.tracts.map(t=>t.hh),tot=hh.reduce((a,b)=>a+b,0);
   const avg=a=>a.reduce((s,v,i)=>s+v*hh[i],0)/tot;
@@ -308,7 +341,7 @@ function staticTables(){
   $('#assump').innerHTML='<thead><tr><th>Assumption</th><th>Value</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'</tbody>';
 }
 
-function render(){if(!D)return;$('#discval').textContent=st.disc+'%';drawMap();kpis();demand();lines();quint();cmp();table();}
+function render(){if(!D)return;$('#discval').textContent=st.disc+'%';drawMap();kpis();demand();lines();quint();crossover();cmp();table();}
 
 function init(){
   seg('site','site');seg('cap','cap');seg('tv','tv');seg('mode','mode');seg('view','view');
@@ -317,6 +350,7 @@ function init(){
   staticTables();render();
   const roMap=new ResizeObserver(()=>drawMap());roMap.observe($('#map'));
   const roLines=new ResizeObserver(()=>lines());roLines.observe(lineSvg);
+  const roX=new ResizeObserver(()=>crossover());roX.observe($('#xover'));
 }
 
 try{D=JSON.parse(document.getElementById('model-data').textContent);init();}catch(e){$('#status').textContent='The model results could not be loaded: '+e.message;}
