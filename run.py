@@ -7,6 +7,8 @@ from model import Market, simulate, baseline
 SITES = json.load(open('sites.json'))
 PARAMS = json.load(open('params.json'))
 GEO = json.load(open('geo.json'))     # shoreline-clipped polygons (geo.py)
+TT = json.load(open('travel.json'))   # street + transit travel times (network.py)
+MODES = ['network', 'straight']
 DISCOUNTS = [0.0, 0.10, 0.20, 0.30, 0.40]
 CAPS = {'0.5': 0.5, '1': 1.0, '2': 2.0, 'none': math.inf}
 TRAVEL = ['low', 'middle', 'high']
@@ -19,7 +21,7 @@ def wq(values, weights, q):
 
 
 out = dict(meta=dict(
-    params=PARAMS, discounts=DISCOUNTS, caps=list(CAPS), travel=TRAVEL,
+    params=PARAMS, discounts=DISCOUNTS, caps=list(CAPS), travel=TRAVEL, modes=MODES, network=TT['meta'],
     assumptions=dict(basket_dollars=M.BASKET_DOLLARS, sales_per_sqft_yr=M.SALES_PER_SQFT_YR,
                      rent_tax_per_sqft_yr=M.RENT_TAX_PER_SQFT_YR,
                      income_sigma=M.INCOME_SIGMA, p_out=M.P_OUT, eta=M.ETA, months=M.MONTHS, adjust=M.ADJUST,
@@ -35,9 +37,16 @@ for skey, sd in SITES.items():
                 for t in sd['tracts']],
         stores=[dict(n=s['name'], lat=round(s['lat'], 5), lon=round(s['lon'], 5), sqft=int(s['sqft']), d=s['d'])
                 for s in sd['stores']])
-    for tv in TRAVEL:
-        P = PARAMS[tv]
-        mkt = Market(sd, dict(alpha=P['alpha'], beta=P['beta'], rho=P['rho'], delta0=P['delta0'], theta=P['theta']))
+    # minutes from each tract to the city store, by method
+    straight_mkt = Market(sd, dict(alpha=1, beta=1, rho=1, delta0=0, theta=0))
+    out['sites'][skey]['tt'] = dict(
+        best=[round(x[-1], 1) for x in TT[skey]['best']],
+        walk=[round(x[-1], 1) for x in TT[skey]['walk']],
+        straight=[round(float(x), 1) for x in straight_mkt.tmin[::5, -1]])
+    for mode, tv in [(m, t) for m in MODES for t in TRAVEL]:
+        P = PARAMS[mode][tv]
+        sdm = dict(sd, tmin=TT[skey]['best'] if mode == 'network' else None)
+        mkt = Market(sdm, dict(alpha=P['alpha'], beta=P['beta'], rho=P['rho'], delta0=P['delta0'], theta=P['theta']))
         J = mkt.J
         cuts = [wq(mkt.income, mkt.w, q) for q in (0.2, 0.4, 0.6, 0.8)]
         quint = np.searchsorted(cuts, mkt.income)
@@ -77,7 +86,7 @@ for skey, sd in SITES.items():
                     rival_all=r1(np.average(dp, weights=r['q0'][:J])),
                     at_risk=int((dq <= -15).sum()),
                     pub_price_dollars=round(float(r['p1'][J] * r['scale']), 2))
-                key = f"{skey}|{disc:.2f}|{ck}|{tv}"
+                key = f"{skey}|{disc:.2f}|{ck}|{tv}|{mode}"
                 out['runs'][key] = dict(
                     tot=tot, q=qs,
                     series=[dict(b=[r1(s['bands'][b]) for b in ('0-0.5', '0.5-1', '1-2', '2-3')],
@@ -85,7 +94,7 @@ for skey, sd in SITES.items():
                                  sub=round(s['subsidy'])) for s in r['series']],
                     dp=[r1(x) for x in dp], dq=[r1(x) for x in dq],
                     tcv=[r1(x) for x in tract_cv], tpub=[r1(100 * x) for x in tract_pub])
-        print(skey, tv, 'done')
+        print(skey, mode, tv, 'done')
 
 json.dump(out, open('data.json', 'w'), separators=(',', ':'))
 import os; print(os.path.getsize('data.json') / 1e6, 'MB')

@@ -66,8 +66,11 @@ class Market:
         self.sqft = np.array([s['sqft'] for s in st] + [site['sqft']], float)
         self.store_d = np.array([s['d'] for s in st] + [0.0])
         self.J = len(st)                     # index of public store
-        km = hav(lat[:, None], lon[:, None], slat[None, :], slon[None, :])
-        self.tmin = travel_min(km)
+        if site_data.get('tmin') is not None:     # network travel times (network.py), tract x store
+            self.tmin = np.repeat(np.asarray(site_data['tmin'], float), 5, axis=0)
+        else:                                     # straight-line estimate
+            km = hav(lat[:, None], lon[:, None], slat[None, :], slon[None, :])
+            self.tmin = travel_min(km)
         self.cost = 1.0 + SIZE_COST_K * np.maximum(0, np.log(20000 / self.sqft))
         self.local = self.store_d[:self.J] <= LOCAL_REF_KM
         self.cap_base = site['sqft'] * SALES_PER_SQFT_YR / 12 / BASKET_DOLLARS
