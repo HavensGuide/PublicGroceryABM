@@ -5,17 +5,21 @@ An agent-based model of New York City's two announced municipal grocery sites en
 - **The Peninsula**, Hunts Point, Bronx (20,000 sq ft)
 - **La Marqueta**, East Harlem, Manhattan (9,000 sq ft)
 
-It asks what a city store selling a core basket of groceries 30% below local prices does for nearby households, for rival stores' prices and sales, and for the city's budget.
+It asks what a city store selling a core basket of groceries 30% below local prices does for nearby households, for rival stores' prices and sales, and for the city's budget, and what a larger network of public stores would do.
 
-**Open `index.html` to explore the results.** It's self-contained, so it works when opened straight from disk. It has a map of the real tracts and stores, plus controls for site, discount, store capacity and how much shoppers mind travel.
+The accompanying policy brief, *The Public Grocery Store Is Not Enough*, is in this repo as a PDF and its LaTeX source.
+
+**Open `index.html` to explore the results.** It's self-contained, so it works when opened straight from disk. It has a map of the real tracts and stores, plus controls for site, discount, store capacity, how much shoppers mind travel and model version.
 
 ## How the model works
 
-- **Households:** each census tract within 2 km of a site is split into five income groups around its median household income (ACS 2023). Each group divides its monthly core basket among nearby stores and an outside option (bodegas, online, farther stores) using a nested-logit choice. Shoppers weigh price, round-trip travel time and store size, and lower-income households are more price-sensitive.
+- **Households:** each census tract within 2 km of a site is split into five income groups around its median household income (ACS 2023). Each group divides its monthly core basket among nearby stores and an outside option (bodegas, online, farther stores) using a nested-logit choice. Shoppers weigh price, travel time and store size. In the **base model**, every household weighs a dollar the same way, and the money value of travel time is proportional to income (as in USDOT value-of-time guidance), so who uses the city store *emerges* from the value of time rather than being assumed. The **stronger sorting** version (the model's earlier form) instead assumes price sensitivity rises with the inverse square root of income.
 - **Travel:** door-to-door times over real networks (`network.py`). Walking follows Census TIGER/Line street centerlines at 4.8 km/h, with expressways and ramps removed so they act as barriers. Transit uses the MTA's GTFS schedules for the subway and Bronx and Manhattan buses on a weekday from 10 am to 2 pm. A ride costs the walk to the stop, half the headway (capped at 20 min), a 2-minute boarding penalty, the scheduled ride and the walk from the stop, plus 2 minutes each way through subway stations; transfers are allowed. Each trip takes the fastest route. The older straight-line estimate (4.8 km/h over 1.3× straight-line distance, or a generic transit trip) is kept as a second travel-time method for comparison.
 - **Private stores:** every licensed food store of 2,000–80,000 sq ft within 3 km. Each month, each store moves 40% of the way toward its profit-maximizing price, given everyone else's prices.
 - **City store:** each month it prices the basket a fixed % below the demand-weighted price of private stores within 1.5 km. Its capacity comes from floor space. When demand exceeds capacity, a congestion cost (lines, stock-outs) rises until demand fits.
-- **Calibration:** for each of three travel-aversion settings and both travel-time methods, three parameters are fitted so the model matches a 15% supermarket price-cost margin, a 35% outside share and an average trip of 15, 9 or 5 minutes. The rival response to a Walmart-style entrant is reported as a check against Basker & Noel (2009).
+- **Model versions:** `network` = base model on street and transit times (main results); `legacy` = stronger sorting; `straight` = base model with straight-line travel times.
+- **Calibration:** for each of three travel-aversion settings and each model version, three parameters are fitted so the model matches a 15% supermarket price-cost margin, a 35% outside share and an average trip of 15, 9 or 5 minutes. Two checks are reported but not targeted: the rival response to a Walmart-style entrant (Basker & Noel 2009), and the income gap in prices paid (Broda, Leibtag & Weinstein 2009).
+- **Robustness:** `robust.py` recalibrates and re-runs the headline findings under 22 one-at-a-time assumption changes and 120 random combinations; `robust_summary.py` turns them into the table shown on the page and in the brief.
 - **Household benefit:** compensating variation from the choice model, split into the direct effect and the spillover from rivals' price changes.
 
 ## Files
@@ -26,9 +30,11 @@ It asks what a city store selling a core basket of groceries 30% below local pri
 | `prep.py` | Builds `sites.json` (tracts and stores around each site) from the raw data |
 | `geo.py` | Builds `geo.json` (shoreline-clipped tract outlines for the map) |
 | `network.py` | Builds `travel.json`: walking and transit travel times from each tract to each store |
-| `calibrate.py` | Fits the parameters and writes `params.json` |
-| `run.py` | Runs all 240 scenarios and writes `data.json` |
-| `scale.py` | Network experiment: 1–8 public stores per study area at 0–30% discounts; writes `scale.json` |
+| `calibrate.py` | Fits the three model versions and writes `params.json` |
+| `run.py` | Runs all 360 scenarios (2 sites × 5 discounts × 4 capacities × 3 travel settings × 3 model versions) and writes `data.json` |
+| `scale.py` | Network experiment: 1–8 public stores per study area at 0–30% discounts; `python scale.py base` writes `scale.json`, `python scale.py legacy` writes `scale_legacy.json` |
+| `robust.py` | Robustness analysis; `python robust.py oat` and `python robust.py mc 120` write `robust_oat.json` and `robust_mc.json` |
+| `robust_summary.py` | Summarizes the robustness runs |
 | `build_page.py` | Embeds `data.json` into `page_template.html` to make `index.html` |
 | `page_template.html` | The page's source, without the data |
 | `data.json` | All scenario results, plus site, tract and store data |
@@ -53,8 +59,10 @@ python prep.py
 python geo.py
 python network.py
 python calibrate.py     # optional: params.json is already included; takes several minutes
+python robust.py oat   # robustness runs (about 4 min); then: python robust.py mc 120 (about 10 min)
 python run.py
-python scale.py       # optional: public network experiment (about 2.5 minutes)
+python scale.py base   # optional: public network experiment (about 2.5 minutes each)
+python scale.py legacy
 python build_page.py
 ```
 
@@ -62,9 +70,9 @@ python build_page.py
 
 ## data.json layout
 
-- `meta`: fitted parameters for each travel-time method and travel setting, assumptions, network settings, and the lists of discounts, capacities, travel settings and methods.
+- `meta`: fitted parameters for each model version and travel setting, the robustness summary, assumptions, network settings, and the lists of discounts, capacities, travel settings and methods.
 - `sites`: for each site, its location and size, its tracts (households, median income, outline), its stores (name, location, sq ft, distance) and `tt`, each tract's minutes to the city store (`best` and `walk` on the networks, `straight` for the estimate).
-- `runs`: 240 scenarios keyed `site|discount|capacity|travel|method`, for example `hunts_point|0.30|1|middle|network`. Method is `network` (streets and transit) or `straight` (straight-line estimate). Capacity is a multiple of planned capacity (`0.5`, `1`, `2`) or `none` for no limit. Each run contains:
+- `runs`: 360 scenarios keyed `site|discount|capacity|travel|version`, for example `hunts_point|0.30|1|middle|network`. Version is `network` (base model), `legacy` (stronger sorting) or `straight` (base model, straight-line travel). Capacity is a multiple of planned capacity (`0.5`, `1`, `2`) or `none` for no limit. Each run contains:
   - `tot`: headline numbers
   - `q`: results by income fifth
   - `series`: monthly rival prices by distance band
@@ -81,6 +89,7 @@ Main limits:
 
 - Travel times are for a weekday midday trip out from each tract's central point; they ignore evening and weekend service, crowding, carrying bags and the trip home.
 - Rivals respond only through ordinary price competition, not price matching on staples or chain-wide pricing.
+- Whether a deep discount raises or lowers nearby private prices depends on how much more price-sensitive lower-income households are, which public data cannot pin down; see the robustness section of the brief.
 - Rationing by congestion is pessimistic compared with per-customer limits or a lottery.
 - Store sizes come from licensing records and contain some errors.
 
@@ -93,4 +102,6 @@ These are model results under stated assumptions, not forecasts.
 - MTA New York City Transit GTFS schedules (subway, Bronx buses, Manhattan buses), December 2026
 - NYC Mayor's Office announcements of La Marqueta, The Peninsula and the 30% discount (2026)
 - FTC, *Feeding America in a Time of Crisis* (2024)
-- Basker & Noel (2009), *Journal of Economics & Management Strategy*; Arcidiacono, Ellickson, Mela & Singleton (2020), *AEJ: Applied*; Courtemanche & Carden (2012)
+- Basker & Noel (2009), *Journal of Economics & Management Strategy*; Arcidiacono, Ellickson, Mela & Singleton (2020), *AEJ: Applied*; Courtemanche & Carden (2014), *Southern Economic Journal*
+- Broda, Leibtag & Weinstein (2009), *Journal of Economic Perspectives*; Aguiar & Hurst (2007), *American Economic Review* (income gradient of prices paid)
+- US DOT, *Revised Departmental Guidance on Valuation of Travel Time* (2016); Layard, Mayraz & Nickell (2008), *Journal of Public Economics*

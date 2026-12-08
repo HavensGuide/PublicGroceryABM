@@ -43,8 +43,8 @@ MC_RANGES = dict(gamma=(0.0, 0.75), phi=(0.5, 1.0), travel_target=(5.0, 15.0), r
                  sigma=(0.6, 1.0), sales_sqft=(500, 1000), margin=(0.10, 0.20), outside=(0.25, 0.45))
 
 
-def site_data(key):
-    return dict(SITES[key], tmin=TT[key]['best'])
+def site_data(key, travel='network'):
+    return dict(SITES[key], tmin=TT[key]['best'] if travel == 'network' else None)
 
 
 def mparams(v, alpha, beta, delta0):
@@ -62,7 +62,7 @@ def solve_beta(v, alpha, delta0, beta=None):
         b = beta_from_vot(alpha, pbar, v['vot_share'], v['trips'])
         num = den = 0.0
         for key in SITES:
-            mkt = Market(site_data(key), mparams(v, alpha, b, delta0))
+            mkt = Market(site_data(key, v.get('travel', 'network')), mparams(v, alpha, b, delta0))
             _, p0, _, q0, _ = baseline(mkt)
             num += (p0[:mkt.J] * q0[:mkt.J]).sum(); den += q0[:mkt.J].sum()
         new = num / den
@@ -76,7 +76,7 @@ def moments(v, alpha, beta, delta0, walmart=False):
     mn = md = on = od = tn = td = 0.0
     wm = []
     for key in SITES:
-        mkt = Market(site_data(key), mparams(v, alpha, beta, delta0))
+        mkt = Market(site_data(key, v.get('travel', 'network')), mparams(v, alpha, beta, delta0))
         _, p0, s0, q0, _ = baseline(mkt)
         J = mkt.J
         big = mkt.sqft[:J] >= 7500
@@ -139,7 +139,7 @@ def zero_cross(xs, ys):
 
 
 def site_metrics(v, cal, key):
-    mkt = Market(site_data(key), mparams(v, cal['alpha'], cal['beta'], cal['delta0']))
+    mkt = Market(site_data(key, v.get('travel', 'network')), mparams(v, cal['alpha'], cal['beta'], cal['delta0']))
     J, w = mkt.J, mkt.w
     cuts = [wq(mkt.income, w, q) for q in (0.2, 0.4, 0.6, 0.8)]
     low = np.searchsorted(cuts, mkt.income) == 0
@@ -170,7 +170,7 @@ def network_metrics(v, cal):
     """Hunts Point, 8 public stores at 0/10/30% (locations from scale.py's greedy placement)."""
     import scale as S
     key = 'hunts_point'
-    sd = site_data(key)
+    sd = site_data(key, v.get('travel', 'network'))
     ex_tt, ex_d = NET
     p = mparams(v, cal['alpha'], cal['beta'], cal['delta0'])
     mkt = S.NetMarket(sd, p, ex_tt, ex_d)
@@ -202,7 +202,7 @@ def evaluate(job):
 def prepare_network():
     """Cache travel times from Hunts Point tracts to the 7 extra network store locations."""
     import network as N, scale as S
-    sc = json.load(open('scale.json'))['hunts_point']['locations']
+    sc = json.load(open('scale_legacy.json'))['hunts_point']['locations']
     G, Gw, snap, *_ = N.build()
     sd = SITES['hunts_point']
     tt = S.tract_to_points(G, Gw, snap, sd, [x['lat'] for x in sc], [x['lon'] for x in sc])
@@ -215,7 +215,7 @@ def price_income_slope(v, alpha, beta, delta0):
     pooled over both sites with a site intercept, at baseline (no public store)."""
     X, Y, Wt = [], [], []
     for i, key in enumerate(SITES):
-        mkt = Market(site_data(key), mparams(v, alpha, beta, delta0))
+        mkt = Market(site_data(key, v.get('travel', 'network')), mparams(v, alpha, beta, delta0))
         _, p0, s0, q0, _ = baseline(mkt)
         J = mkt.J
         s = s0[:, :J]

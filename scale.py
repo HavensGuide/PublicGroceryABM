@@ -6,7 +6,7 @@ their nearest public store (greedy p-median), using the street + transit travel 
 Every public store prices the core basket a fixed % below the local typical price, each month, and is
 rationed by its own congestion cost when full. Private stores best-respond monthly as in model.py.
 
-Output: scale.json (results by site, number of public stores and discount).
+Usage: python scale.py [base|legacy]. Output: scale.json (base) or scale_legacy.json.
 """
 import json
 import numpy as np
@@ -17,7 +17,10 @@ import network as N
 
 SITES = json.load(open('sites.json'))
 TT = json.load(open('travel.json'))
-PARAMS = json.load(open('params.json'))['network']['middle']
+import sys
+VERSION = sys.argv[1] if len(sys.argv) > 1 else 'base'          # 'base' or 'legacy'
+PARAMS = json.load(open('params.json'))[VERSION]['middle']
+OUT = 'scale.json' if VERSION == 'base' else f'scale_{VERSION}.json'
 K_LIST = [1, 2, 3, 4, 6, 8]
 DISCOUNTS = [0.0, 0.10, 0.20, 0.30]
 PUB_SQFT = 20000
@@ -110,7 +113,8 @@ def run(mkt, discount):
 
 if __name__ == '__main__':
     G, Gw, snap, *_ = N.build()
-    params = {k: PARAMS[k] for k in ('alpha', 'beta', 'rho', 'delta0', 'theta')}
+    params = {k: PARAMS[k] for k in ('alpha', 'beta', 'rho', 'delta0', 'theta', 'gamma', 'phi')}
+    params['spec'] = 'empirical' if PARAMS['spec'] == 'calibrated' else 'legacy'
     out = {}
     for key, sd in SITES.items():
         cl = [t['lat'] for t in sd['tracts']]; cn = [t['lon'] for t in sd['tracts']]
@@ -128,4 +132,4 @@ if __name__ == '__main__':
                 r = run(mkt, d)
                 out[key]['runs'][f'{k}|{d:.2f}'] = r
                 print(key, k, d, r)
-    json.dump(out, open('scale.json', 'w'), indent=1)
+    json.dump(out, open(OUT, 'w'), indent=1)

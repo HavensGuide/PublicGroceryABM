@@ -6,6 +6,7 @@
 \usepackage{amsmath, amssymb}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{float}
@@ -42,7 +43,7 @@
 \begin{document}
 
 % --- TITLE BLOCK ---
-{\color{AccentMagenta}\textbf{\small PROGRESSIVE POLICY BRIEF \& TECHNICAL DOCUMENTATION \quad|\quad DECEMBER 2026 (REVISED)}}
+{\color{AccentMagenta}\textbf{\small PROGRESSIVE POLICY BRIEF \& TECHNICAL DOCUMENTATION \quad|\quad DECEMBER 2026}}
 \vspace{0.3em}
 
 {\Huge\bfseries\color{NavyBlue} The Public Grocery Store Is Not Enough}
@@ -56,16 +57,23 @@
 \hrule height 1.2pt
 \vspace{1.0em}
 
-\textit{\small Revision note (December 2026). This version replaces straight-line travel-time estimates with door-to-door walking and transit times over real street and MTA schedule networks, recalibrates the model, adds an analysis of which discount rates work best, and adds a simulation of a multi-store public grocery network. All figures in this version are updated accordingly.}
+\textit{\small Revision note (December 2026). This version uses door-to-door walking and transit times over real street and MTA schedule networks; derives who uses a public store from the value of each household's time rather than from an assumed link between income and price sensitivity; adds an analysis of discount rates, a supply-and-demand framework, a simulation of multi-store public networks, and a robustness analysis of every headline finding across 142 alternative versions of the model. Earlier figures are superseded.}
 
 % --- EXECUTIVE ARGUMENT ---
 \section*{Executive Argument}
 
-Public grocery stores can provide immediate relief from high food prices, but a small number of under-capacity locations is unlikely to discipline the private grocery market. If public stores primarily attract the households most sensitive to price, private grocers may be left serving a residual customer base that is less price-sensitive. That segmentation can weaken competitive pressure on private prices. The answer is not to abandon public provision; rather, it is to build sufficient public capacity across enough neighborhoods to become a meaningful alternative for a substantial share of grocery demand.
+Public grocery stores can provide immediate relief from high food prices, but a small number of under-capacity locations cannot meaningfully discipline the private grocery market. The answer is not to abandon public provision; rather, it is to build sufficient public capacity across enough neighborhoods to become a meaningful alternative for a substantial share of grocery demand.
 
 The case for public grocery provision should therefore be understood in two parts: \textbf{immediate relief} and \textbf{structural competition over time}. A municipal store is valuable even if it does not lower prices at every private competitor. However, if the stated policy goal is to lower market-wide prices, the public option must be designed, capitalized, and funded as a retail network rather than a handful of symbolic pilot locations.
 
-The revised simulations add a second design lesson: \textbf{the size of the discount matters as much as the number of stores}. A public store priced modestly below the market acts as a competitor, and nearby private grocers respond by trimming their markups. A deeply discounted store instead sorts customers: it draws away the most price-sensitive shoppers, and private grocers respond by pricing for the less price-sensitive customers who remain. In the Hunts Point simulation, rival prices within 1~km fall by about 0.4\% at discounts up to 10\%, fall 0.2\% at 20\%, and \emph{rise} 0.1\% at the planned 30\%. At planned capacity, a 20\% discount delivers the same average household benefit as 30\% for less than half the public cost. In a simulated network of up to eight public stores, more stores push private prices down only when those stores price near the market; deep discounts across a large network push private prices up further. A public network built to compete should therefore pair broad coverage with moderate, sustainable pricing, and use targeted tools for the deepest relief.
+Agent-based simulations of the two announced sites, built on real store locations, census incomes, and street and transit travel times, support five conclusions, each tested against 142 alternative versions of the model (Section~\ref{sec:robust}):
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.1em]
+\item \textbf{Capacity binds first.} At the planned 30\% discount, desired demand is about 1.5 times planned capacity at Hunts Point and more than four times at La Marqueta.
+\item \textbf{The best discount is the one that fills the store}---about 20\% at Hunts Point and 10\% at La Marqueta. At Hunts Point, 20\% returns about \$2 of household benefit per public dollar, twice the return at 30\%.
+\item \textbf{A single store's effect on private prices is small}: in the base model nearby private prices fall by about 1\% at most, and no plausible version moves them by more than about 2\% either way.
+\item \textbf{A public network priced near the market lowers private prices, and more so as it grows}: with eight public stores in the Hunts Point area, private prices fall by about 0.6--1.1\%, benefiting every household, not only public-store shoppers.
+\item \textbf{The residual-demand risk is real but conditional.} If public stores draw away the most price-sensitive shoppers, private grocers may price higher for those who remain. In the model this reverses the competitive effect of a deep discount only if lower-income households are assumed to be much more price-sensitive than the available shopping data suggest.
+\end{enumerate}
 
 % --- SECTION 1 ---
 \section{Why a Public Grocery Option Is Justified}
@@ -79,11 +87,11 @@ That analogy is strongest as an argument for direct relief. It does not, by itse
 % --- SECTION 2 ---
 \section{The Scale Problem: Demand Substantially Exceeds Planned Capacity}
 
-Simulation modeling of New York City's two announced municipal grocery sites---The Peninsula in Hunts Point (Bronx) and La Marqueta in East Harlem (Manhattan)---estimates desired monthly demand for a discounted core grocery basket and compares it against planned physical store capacity \cite{nyc_lamarqueta, nyc_peninsula, nyc_discount}. At a 30\% discount under middle travel-aversion assumptions, with door-to-door walking and transit times, modeled monthly demand substantially exceeds the number of baskets the stores are physically sized to serve (Table~\ref{tab:scale}).
+Simulation modeling of New York City's two announced municipal grocery sites---The Peninsula in Hunts Point (Bronx) and La Marqueta in East Harlem (Manhattan)---estimates desired monthly demand for a discounted core grocery basket and compares it against planned physical store capacity \cite{nyc_lamarqueta, nyc_peninsula, nyc_discount}. At a 30\% discount under middle travel-aversion assumptions, modeled monthly demand exceeds the number of baskets the stores are physically sized to serve (Table~\ref{tab:scale}).
 
 \begin{table}[H]
 \centering
-\caption{Modeled desired monthly demand versus planned capacity at announced sites (30\% discount, middle travel aversion, street and transit travel times). Figures are simulation outputs conditional on model assumptions, not observed transactions.}
+\caption{Modeled desired monthly demand versus planned capacity at announced sites (base model, 30\% discount, middle travel aversion). Figures are simulation outputs conditional on model assumptions, not observed transactions.}
 \label{tab:scale}
 \vspace{0.4em}
 \small
@@ -91,38 +99,36 @@ Simulation modeling of New York City's two announced municipal grocery sites---T
 \toprule
 \textbf{Site} & \textbf{\hd{Floor area\\(sq ft)}} & \textbf{\hd{Modeled demand\\(baskets/month)}} & \textbf{\hd{Planned capacity\\(baskets/month)}} & \textbf{\hd{Demand /\\capacity}} \\
 \midrule
-Peninsula, Hunts Point & 20,000 & 6,100 & 3,900 & $1.6\times$ \\
-La Marqueta, East Harlem & 9,000 & 9,900 & 1,750 & $5.7\times$ \\
+Peninsula, Hunts Point & 20,000 & 5,900 & 3,900 & $1.5\times$ \\
+La Marqueta, East Harlem & 9,000 & 7,300 & 1,750 & $4.2\times$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The policy implication is straightforward: even if the municipal stores deliver their intended 30\% discount, physical capacity limits how many households can benefit. Where desired demand is one and a half to six times planned capacity, access is effectively rationed through travel distance, checkout queues, stock-outs, or shopping inconvenience. At Hunts Point, the congestion needed to ration demand is equivalent to about \$36 of the roughly \$87 posted saving on a \$300 basket for a household at the reference income of \$50,000. At La Marqueta it is about \$95, more than the entire saving, so only households more sensitive to price than that find the trip worthwhile. A public option that is too small cannot function as a full competitive alternative to the private sector.
+The policy implication is straightforward: even if the municipal stores deliver their intended 30\% discount, physical capacity limits how many households can benefit. Where desired demand is one and a half to four times planned capacity, access is effectively rationed through travel distance, checkout queues, stock-outs, or shopping inconvenience. In the model, the congestion needed to ration demand costs a typical shopper the equivalent of about \$25 of the roughly \$88 posted saving on a \$300 basket at Hunts Point, and about \$60 of \$90 at La Marqueta. Demand exceeds capacity at 30\% in 85\% of the alternative model versions tested for Hunts Point and in all of them for La Marqueta.
 
-Real travel times reduce, but do not remove, this mismatch. The earlier straight-line version of the model put Hunts Point demand at about 7,900 baskets (Section~\ref{sec:findings}); on real streets the average household is 24 minutes from the store rather than 19, because the Bruckner Expressway, rail yards and industrial blocks force detours, so fewer households make the trip.
+Real travel times matter. On real streets the average household is 24 minutes from the Hunts Point store rather than the 19 a straight-line estimate gives, because the Bruckner Expressway, rail yards and industrial blocks force detours; desired demand is about 17\% lower as a result.
 
 % --- SECTION 3 ---
-\section{The Residual-Demand Problem}
+\section{The Residual-Demand Problem: A Real but Conditional Risk}
 
-A public store offering a materially lower price on a core basket naturally attracts a disproportionate share of the most price-sensitive shoppers. In the Hunts Point simulation, the lowest-income household quintile purchases approximately 11\% of its core basket at the public store, compared with roughly 3\% for the highest-income quintile.
+A public store offering a materially lower price on a core basket attracts a disproportionate share of lower-income shoppers. In the Hunts Point simulation, the lowest-income household quintile purchases approximately 10\% of its core basket at the public store, compared with roughly 2\% for the highest-income quintile. In the base model this pattern is not assumed: it emerges because the money value of travel and waiting time rises with income, so lower-income households are more willing to travel and queue for a saving.
 
-The policy concern is not that lower-income shoppers use the public store---they should. Rather, the concern is how incumbent private grocers respond when the public alternative is too capacity-constrained to compete for a broad share of local demand. If the public store draws away the most price-elastic customers while capacity constraints prevent broader switching, private retailers face a residual customer base that is less responsive to price changes.
-
-In an imperfectly competitive retail market where grocers exercise local pricing power, optimal markups follow the standard Lerner condition:
+The policy concern is not that lower-income shoppers use the public store---they should. Rather, the concern is how incumbent private grocers respond. If the public store draws away the most price-elastic customers while capacity constraints prevent broader switching, private retailers face a residual customer base that is less responsive to price changes. In an imperfectly competitive retail market where grocers exercise local pricing power, optimal markups follow the standard Lerner condition:
 \begin{equation}
 \frac{P_j - MC_j}{P_j} = \frac{1}{|\varepsilon_j|}
 \end{equation}
-where $P_j$ is store $j$'s retail price, $MC_j$ is its marginal cost, and $|\varepsilon_j|$ is the absolute price elasticity of the residual demand facing store $j$. Holding marginal cost and other conditions fixed, a less elastic residual demand (smaller $|\varepsilon_j|$) supports a higher percentage markup over marginal cost. A severely capacity-constrained public pilot could therefore create an unintended distributional outcome: a limited number of shoppers receive direct relief at the city store, while private retailers retain or slightly increase markups on customers who cannot switch. A well-documented parallel is pharmaceutical pricing, where brand-name drug prices have been found to \emph{rise} after cheaper generics enter, as price-sensitive buyers switch to generics and brands price for their loyal remainder \cite{frank1997}.
+where $P_j$ is store $j$'s retail price, $MC_j$ is its marginal cost, and $|\varepsilon_j|$ is the absolute price elasticity of the residual demand facing store $j$. A less elastic residual demand supports a higher markup. A well-documented parallel is pharmaceutical pricing, where brand-name drug prices have been found to \emph{rise} after cheaper generics enter, as price-sensitive buyers switch to generics and brands price for their loyal remainder \cite{frank1997}.
 
-\subsection{Two Opposing Forces, and Where They Cross}
+\subsection{Two Opposing Forces}
 
 A public store affects each nearby private grocer through two channels that pull in opposite directions:
 \begin{enumerate}[leftmargin=1.5em]
 \item \textbf{Competition effect (lowers private prices).} The public store is one more good option for every nearby shopper. A private grocer that raises its price now loses more customers than before, so its residual demand becomes more elastic and its profit-maximizing markup falls. Because the municipal pricing rule follows the local average price, any private price cut is matched by the public store the next month, reinforcing the effect.
-\item \textbf{Sorting effect (raises private prices).} The larger the discount, the more the public store's customers are drawn disproportionately from the most price-sensitive households. The customers who remain at a private grocer care less about price, so its residual demand becomes less elastic and its markup rises. Congestion strengthens sorting: once the store is full, the shoppers willing to queue for the discount are those who value it most.
+\item \textbf{Sorting effect (can raise private prices).} The public store's customers are drawn disproportionately from the most price-sensitive households. If those households are much more price-sensitive than the rest, the customers remaining at a private grocer care noticeably less about price, so its residual demand becomes less elastic and its markup rises. Congestion strengthens sorting: once the store is full, the shoppers willing to queue are those who value the discount most.
 \end{enumerate}
 
-Which effect dominates depends on the discount. Figure~\ref{fig:crossover} and Table~\ref{tab:discount} report the simulated change in private basket prices within 1~km after 24 months at each discount rate. At Hunts Point, the competition effect dominates at discounts up to about 20\%, and the sorting effect dominates beyond roughly 25\%. At La Marqueta, a 9,000~sq~ft store among about 180 private competitors is too small for the competition effect to register, and private prices drift slightly upward at every positive discount.
+Which force dominates depends on how much more price-sensitive lower-income households are---a quantity that is hard to measure. Figure~\ref{fig:crossover} compares two versions of the model. In the \textbf{base model}, every household weighs a dollar the same way, and sorting arises only from the value of time; the competition effect dominates at every discount, and nearby private prices at Hunts Point fall by 0.5--0.9\%. In the \textbf{stronger-sorting} version, which assumes price sensitivity rises with the inverse square root of income, the sorting effect overtakes competition at discounts above about 25\%, and a 40\% discount raises nearby private prices by about 0.5\%.
 
 \begin{figure}[H]
 \centering
@@ -131,35 +137,35 @@ Which effect dominates depends on the discount. Figure~\ref{fig:crossover} and T
   xlabel={Municipal store discount on the core basket},
   ylabel={Change in rival basket prices within 1 km (\%)},
   xtick={0,10,20,30,40}, xticklabels={0\%,10\%,20\%,30\%,40\%},
-  ymin=-0.6, ymax=1.4, ytick={-0.5,0.5,1.0},
+  ymin=-1.05, ymax=0.75, ytick={-1.0,-0.5,0.5},
   yticklabel={\pgfmathprintnumber[showpos, fixed, precision=1]{\tick}\%},
-  legend pos=north west, legend cell align=left,
+  legend style={at={(0.5,-0.24)}, anchor=north, draw=none, fill=none}, legend columns=2, legend cell align=left,
   extra y ticks={0}, extra y tick labels={0\%}, extra y tick style={grid style={draw=SlateGray, line width=0.8pt}}]
-\addplot[NavyBlue, mark=*, mark options={fill=white}] coordinates {(0,-0.4) (10,-0.4) (20,-0.2) (30,0.1) (40,0.5)};
-\addlegendentry{Hunts Point, planned capacity}
-\addplot[NavyBlue, dashed, mark=o] coordinates {(0,-0.4) (10,-0.4) (20,-0.2) (30,0.2) (40,0.9)};
-\addlegendentry{Hunts Point, no capacity limit}
-\addplot[AccentMagenta, mark=square*, mark options={fill=white}] coordinates {(0,0.0) (10,0.0) (20,0.1) (30,0.1) (40,0.2)};
-\addlegendentry{East Harlem, planned capacity}
-\addplot[AccentMagenta, dashed, mark=square] coordinates {(0,0.0) (10,0.0) (20,0.2) (30,0.6) (40,1.3)};
-\addlegendentry{East Harlem, no capacity limit}
+\addplot[NavyBlue, mark=*, mark options={fill=white}] coordinates {(0,-0.5) (10,-0.7) (20,-0.9) (30,-0.9) (40,-0.9)};
+\addlegendentry{Hunts Point, base model}
+\addplot[NavyBlue, dashed, mark=o] coordinates {(0,-0.4) (10,-0.4) (20,-0.2) (30,0.1) (40,0.5)};
+\addlegendentry{Hunts Point, stronger sorting}
+\addplot[AccentMagenta, mark=square*, mark options={fill=white}] coordinates {(0,0.0) (10,0.0) (20,0.0) (30,0.0) (40,0.0)};
+\addlegendentry{East Harlem, base model}
+\addplot[AccentMagenta, dashed, mark=square] coordinates {(0,0.0) (10,0.0) (20,0.1) (30,0.1) (40,0.2)};
+\addlegendentry{East Harlem, stronger sorting}
 \end{axis}
 \end{tikzpicture}
-\caption{The discount crossover. Simulated change in demand-weighted private basket prices within 1~km of the municipal store after 24 months, by discount rate (middle travel aversion, street and transit travel times). Below the zero line, private grocers cut prices in response to the public store; above it, they raise them. Model outputs reported to one decimal place.}
+\caption{Simulated change in demand-weighted private basket prices within 1~km of the municipal store after 24 months, by discount rate (planned capacity, middle travel aversion, street and transit travel times). Below the zero line, private grocers cut prices in response to the public store; above it, they raise them. Model outputs reported to one decimal place.}
 \label{fig:crossover}
 \end{figure}
 
-\textbf{Important qualification.} Less elastic residual demand does not mechanically prove that private grocery prices will rise across New York City. Actual price effects depend on the magnitude of demand diversion, public store capacity, private cost structures, multi-store chain pricing, and strategic responses such as selective price-matching on staple items. All simulated private price effects in this brief are small---under 1.5\% in every scenario---and the residual-demand mechanism represents a structural risk to evaluate empirically, not a guaranteed outcome.
+The available evidence leans toward the base model. In US scanner data, households earning over \$100,000 pay about 2--3\% more than poorer households for identical goods, an income gradient of about 0.011 per log unit of income, of which roughly a third reflects which stores households choose \cite{broda2009}. The base model already produces a gradient of about 0.017, largely because richer and poorer tracts sit near different stores; versions that add a strong income link to price sensitivity overshoot the observed gradient by a factor of three to eight. Across 120 randomized versions of the model, a 30\% discount raises nearby private prices in 28\% of cases, and in 21\% of the versions closest to the scanner data (Section~\ref{sec:robust}). The residual-demand mechanism is therefore best treated as a risk to monitor rather than the expected outcome. In every version, the simulated private price effects of a single store are small relative to the direct relief it provides.
 
 % --- SECTION 4 ---
 \section{Choosing the Discount: Relief, Cost, and Competition}
 \label{sec:discount}
 
-Because the competition and sorting effects cross, and because capacity is fixed, the planned 30\% discount is not the most effective rate at either site under the model's assumptions. Table~\ref{tab:discount} compares discount rates at planned capacity.
+Because capacity is fixed, the planned 30\% discount is not the most effective rate at either site under the model's assumptions. Table~\ref{tab:discount} compares discount rates at planned capacity in the base model.
 
 \begin{table}[H]
 \centering
-\caption{Discount rate comparison at planned capacity (middle travel aversion, street and transit travel times). Benefit is compensating variation per household per month across all households within 2~km. Public cost is the operating price subsidy plus waived rent and property tax. $^\dagger$The city's planned discount.}
+\caption{Discount rate comparison at planned capacity (base model, middle travel aversion). Benefit is compensating variation per household per month across all households within 2~km. Public cost is the operating price subsidy plus waived rent and property tax. $^\dagger$The city's planned discount.}
 \label{tab:discount}
 \vspace{0.4em}
 \footnotesize
@@ -169,25 +175,25 @@ Because the competition and sorting effects cross, and because capacity is fixed
 \textbf{Site} & \textbf{Discount} & \textbf{Baskets} & \textbf{Store} & \textbf{Avg.\ benefit} & \textbf{Lowest-income} & \textbf{Rival prices} & \textbf{Benefit per} \\
  & & \textbf{wanted} & \textbf{utilization} & \textbf{/household} & \textbf{fifth} & \textbf{within 1 km} & \textbf{\$1 of cost} \\
 \midrule
-Hunts Point & 0\%  & 1,100 & 29\%  & \$1.00 & \$0.40 & $-0.4\%$ & \$0.79 \\
-            & 10\% & 2,100 & 53\%  & \$1.80 & \$1.00 & $-0.4\%$ & \$1.40 \\
-            & \textbf{20\%} & \textbf{3,600} & \textbf{92\%} & \textbf{\$3.10} & \textbf{\$2.40} & $\mathbf{-0.2\%}$ & \textbf{\$1.76} \\
-            & 30\%$^\dagger$ & 6,100 & 100\% & \$3.00 & \$3.40 & $+0.1\%$ & \$0.79 \\
-            & 40\% & 9,900 & 100\% & \$2.60 & \$4.20 & $+0.5\%$ & \$0.45 \\
+Hunts Point & 0\%  & 1,100 & 29\%  & \$0.90 & \$0.70 & $-0.5\%$ & \$0.71 \\
+            & 10\% & 2,100 & 54\%  & \$1.80 & \$1.60 & $-0.7\%$ & \$1.38 \\
+            & \textbf{20\%} & \textbf{3,600} & \textbf{92\%} & \textbf{\$3.20} & \textbf{\$3.50} & $\mathbf{-0.9\%}$ & \textbf{\$1.99} \\
+            & 30\%$^\dagger$ & 5,900 & 100\% & \$3.50 & \$4.00 & $-0.9\%$ & \$0.97 \\
+            & 40\% & 9,200 & 100\% & \$3.50 & \$4.00 & $-0.9\%$ & \$0.62 \\
 \midrule
-East Harlem & 0\%  & 1,000 & 57\%  & \$0.40 & \$0.30 & $0.0\%$ & \$1.30 \\
-            & \textbf{10\%} & \textbf{2,200} & \textbf{100\%} & \textbf{\$0.50} & \textbf{\$0.80} & $\mathbf{0.0\%}$ & \textbf{\$1.89} \\
-            & 20\% & 5,000 & 100\% & \$0.40 & \$0.90 & $+0.1\%$ & \$0.77 \\
-            & 30\%$^\dagger$ & 9,900 & 100\% & \$0.30 & \$1.00 & $+0.1\%$ & \$0.31 \\
-            & 40\% & 16,800 & 100\% & \$0.20 & \$1.10 & $+0.2\%$ & \$0.15 \\
+East Harlem & 0\%  & 800 & 45\%  & \$0.20 & \$0.50 & $0.0\%$ & \$0.84 \\
+            & \textbf{10\%} & \textbf{1,800} & \textbf{100\%} & \textbf{\$0.50} & \textbf{\$1.20} & $\mathbf{0.0\%}$ & \textbf{\$1.93} \\
+            & 20\% & 3,800 & 100\% & \$0.50 & \$1.20 & $0.0\%$ & \$1.06 \\
+            & 30\%$^\dagger$ & 7,300 & 100\% & \$0.50 & \$1.20 & $0.0\%$ & \$0.57 \\
+            & 40\% & 12,600 & 100\% & \$0.50 & \$1.20 & $0.0\%$ & \$0.39 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Three patterns stand out:
 \begin{itemize}[leftmargin=1.5em]
-\item \textbf{The best discount is the one that just fills the store.} At Hunts Point, a 20\% discount brings demand to about 92\% of capacity with no queue. It delivers the same average household benefit as 30\% (\$3.10 versus \$3.00 a month) at less than half the public cost (about \$104,000 versus \$223,000 a month), lowers rather than raises nearby private prices, and returns \$1.76 of household benefit per public dollar against \$0.79. At La Marqueta, the small store is already full at 10\%, which is the most cost-effective rate there. Beyond the point where the store fills, a deeper discount mostly lengthens queues: the extra saving is lost to waiting and stock-outs for the shoppers who get in.
-\item \textbf{Deeper discounts are more progressive per user, but cost more per household helped.} The lowest-income fifth gains more from deeper discounts (at Hunts Point, \$3.40 a month at 30\% versus \$2.40 at 20\%), because it is the group most willing to travel and queue for a lower price. A deep discount is therefore a targeting tool as much as a pricing tool, and the same relief could be delivered more cheaply through means-tested mechanisms (for example, an additional discount for SNAP or WIC households) on top of a moderate posted price. This targeted design was not simulated.
+\item \textbf{The best discount is the one that just fills the store.} At Hunts Point, a 20\% discount brings demand to about 92\% of capacity with no queue. Compared with 30\%, it delivers almost the same average household benefit (\$3.20 versus \$3.50 a month) at less than half the public cost (about \$95,000 versus \$214,000 a month), returning \$1.99 of household benefit per public dollar against \$0.97. At La Marqueta, the small store is already full at 10\%, which returns \$1.93 per dollar against \$0.57 at 30\%. Beyond the point where the store fills, a deeper discount is lost almost entirely to waiting and stock-outs. This result holds in every one of the 142 alternative model versions tested for the comparison of 20\% and 30\% at Hunts Point.
+\item \textbf{Deeper discounts help the lowest-income households slightly more, at much higher cost.} The lowest-income fifth gains \$4.00 a month at 30\% versus \$3.50 at 20\% at Hunts Point, because it is the group most willing to travel and queue. The same extra relief could be delivered far more cheaply through means-tested mechanisms (for example, an additional discount for SNAP or WIC households) layered on a moderate posted price. This targeted design was not simulated.
 \item \textbf{Modest discounts cost the city little beyond the site.} Discounts of 10\% or less keep the basket price above the store's marginal cost, so public cost is limited to waived rent and property tax. Much of the benefit at low discounts comes from shorter trips and more choice for nearby households, not only from lower prices.
 \end{itemize}
 
@@ -197,13 +203,13 @@ Three patterns stand out:
 
 \subsection{The Supply-and-Demand Logic}
 
-The residual-demand framework also explains how direct public competition \emph{can} lower private prices. Figure~\ref{fig:sd}(a) shows the textbook case. Private grocers have local pricing power, so the private sector sets its price where marginal revenue on its residual demand equals marginal cost ($MC$), rather than where supply meets demand. The public network acts as an additional source of supply: it will sell the basket at the public price $P_g$ up to its capacity $K$. Every basket the public network supplies is a basket subtracted from the demand facing private grocers, so the private sector's residual demand shifts left from $D$ to $D - K$. With linear demand $P = a - bQ$ and constant marginal cost $c$, the private profit-maximizing price is
+The residual-demand framework also explains how direct public competition lowers private prices. Figure~\ref{fig:sd}(a) shows the textbook case. Private grocers have local pricing power, so the private sector sets its price where marginal revenue on its residual demand equals marginal cost ($MC$), rather than where supply meets demand. The public network acts as an additional source of supply: it will sell the basket at the public price $P_g$ up to its capacity $K$. Every basket the public network supplies is a basket subtracted from the demand facing private grocers, so the private sector's residual demand shifts left from $D$ to $D - K$. With linear demand $P = a - bQ$ and constant marginal cost $c$, the private profit-maximizing price is
 \begin{equation}
 P_{\text{private}}(K) = \frac{a + c}{2} - \frac{b}{2}\,K, \qquad P_{\text{private}}(K) \ge P_g,
 \end{equation}
 so each additional unit of public capacity lowers the private price by $b/2$, until private grocers can charge no more than the public price plus whatever convenience or quality premium their customers will pay. A pilot with small $K$ barely moves the private price; a network with large $K$ moves it substantially. This is the economic case for scale, and it matches the theoretical literature on mixed oligopoly, in which a public firm with enough market presence can be used to regulate the pricing of private competitors \cite{cremer1989, defraja1989}.
 
-Figure~\ref{fig:sd}(b) shows why the textbook case can fail. The parallel shift in panel~(a) assumes the public network's customers are a random cross-section of shoppers. If the public store instead offers a deep discount with limited capacity, it captures the most price-sensitive shoppers first: those least willing to pay a premium to shop at a private store. The private sector's residual demand then loses its lower segment rather than shifting in parallel. Private grocers stop competing for those shoppers and price for the ones who remain, so the private profit-maximizing price rises even though private quantity falls. Whether public competition lowers or raises private prices therefore depends on whether public capacity is broad enough, and its pricing close enough to the market, to compete for the typical shopper rather than only the most price-sensitive one.
+Figure~\ref{fig:sd}(b) shows the risk discussed in Section~3. The parallel shift in panel~(a) assumes the public network's customers are a cross-section of shoppers. If a small, deeply discounted store instead captures only the most price-sensitive shoppers---those least willing to pay a premium at private stores---the private sector's residual demand loses its lower segment rather than shifting in parallel. Private grocers stop competing for those shoppers and price for the ones who remain, so the private price rises even though private quantity falls. Which panel describes New York depends on how broad public capacity is and how strongly shoppers sort by price sensitivity.
 
 \begin{figure}[H]
 \centering
@@ -216,7 +222,6 @@ Figure~\ref{fig:sd}(b) shows why the textbook case can fail. The parallel shift 
   ylabel style={rotate=-90, at={(axis description cs:0,1.0)}, anchor=south east, xshift=-2pt},
   label style={font=\footnotesize}, title style={font=\footnotesize\bfseries, align=center},
   every axis plot/.append style={line width=1.1pt}, clip=false]
-% ---------- panel (a): capacity shift ----------
 \nextgroupplot[title={(a) Competition: public capacity shifts\\private residual demand left}]
 \addplot[NavyBlue, domain=0:100] {1.60 - 0.006*x} node[pos=0.97, above right, font=\scriptsize] {$D$};
 \addplot[NavyBlue, dashed, domain=0:42] {1.60 - 0.012*x} node[pos=1, below right, font=\scriptsize] {$MR$};
@@ -231,8 +236,7 @@ Figure~\ref{fig:sd}(b) shows why the textbook case can fail. The parallel shift 
 \node[left, font=\scriptsize] at (axis cs:0,1.30) {$P_0$};
 \node[left, font=\scriptsize, text=Teal] at (axis cs:0,1.18) {$P_1$};
 \draw[-stealth, AccentMagenta, thick] (axis cs:6,1.29) -- (axis cs:6,1.19);
-% ---------- panel (b): sorting ----------
-\nextgroupplot[title={(b) Sorting: a small, deep discount removes\\the most price-sensitive shoppers}]
+\nextgroupplot[title={(b) Sorting risk: a small, deep discount removes\\the most price-sensitive shoppers}]
 \addplot[NavyBlue!45, domain=0:100] {1.60 - 0.006*x} node[pos=0.97, above right, font=\scriptsize, text=NavyBlue] {$D$};
 \addplot[NavyBlue!45, dashed, domain=0:42] {1.60 - 0.012*x} node[pos=1, below right, font=\scriptsize, text=NavyBlue] {$MR$};
 \addplot[Brown, line width=1.6pt] coordinates {(0,1.60) (40,1.36) (40,0.8)} node[pos=0.97, right, font=\scriptsize, text=Brown] {$D_{\text{res}}$};
@@ -247,13 +251,13 @@ Figure~\ref{fig:sd}(b) shows why the textbook case can fail. The parallel shift 
 \node[left, font=\scriptsize, text=Brown] at (axis cs:0,1.36) {$P_1$};
 \end{groupplot}
 \end{tikzpicture}
-\caption{Illustrative supply-and-demand diagrams of public competition in a grocery market where private grocers have local pricing power (not drawn to the simulation's scale). Private grocers price where marginal revenue on the demand they face equals marginal cost. (a) A public network supplying $K$ baskets at public price $P_g$ removes those baskets from private demand, shifting private residual demand left from $D$ to $D-K$; the private price falls from $P_0$ to $P_1$, and falls further the larger $K$ is. (b) A small, deeply discounted public store captures the most price-sensitive shoppers first---those least willing to pay a premium at private stores---so private residual demand ($D_{\text{res}}$) loses its lower segment; private grocers price for the shoppers who remain, and the private price rises from $P_0$ to $P_1$.}
+\caption{Illustrative supply-and-demand diagrams of public competition in a grocery market where private grocers have local pricing power (not drawn to the simulation's scale). Private grocers price where marginal revenue on the demand they face equals marginal cost. (a) A public network supplying $K$ baskets at public price $P_g$ removes those baskets from private demand, shifting private residual demand left from $D$ to $D-K$; the private price falls from $P_0$ to $P_1$, and falls further the larger $K$ is. (b) A small, deeply discounted public store that captures only the most price-sensitive shoppers truncates private residual demand ($D_{\text{res}}$); private grocers price for the shoppers who remain, and the private price rises from $P_0$ to $P_1$.}
 \label{fig:sd}
 \end{figure}
 
 \subsection{Simulated Public Grocery Networks}
 
-To test which panel of Figure~\ref{fig:sd} describes New York neighborhoods, the agent-based model was extended to networks of one to eight public stores in each study area. Each additional store has the Peninsula's floor area and capacity (20,000~sq~ft; about 3,900 baskets a month). Stores are added one at a time at the census-tract centre that most reduces households' travel time to their nearest public store, using the same street and transit network, and every public store applies the same discount rule and is rationed by its own congestion cost. Figure~\ref{fig:network} and Table~\ref{tab:network} report the results.
+To test which panel describes New York neighborhoods, the agent-based model was extended to networks of one to eight public stores in each study area. Each additional store has the Peninsula's floor area and capacity (20,000~sq~ft; about 3,900 baskets a month). Stores are added one at a time at the census-tract centre that most reduces households' travel time to their nearest public store, using the same street and transit network, and every public store applies the same discount rule and is rationed by its own congestion cost. Figure~\ref{fig:network} and Table~\ref{tab:network} report the results for the base model.
 
 \begin{figure}[H]
 \centering
@@ -261,37 +265,37 @@ To test which panel of Figure~\ref{fig:sd} describes New York neighborhoods, the
 \begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.5cm},
   brief, width=0.47\linewidth, height=6.4cm,
   xlabel={Public share of core-basket spending (\%)},
-  ymin=-0.6, ymax=1.35, ytick={-0.5,0.5,1.0},
+  ymin=-1.25, ymax=0.1, ytick={-1.0,-0.5},
   yticklabel={\pgfmathprintnumber[showpos, fixed, precision=1]{\tick}\%},
   extra y ticks={0}, extra y tick labels={0\%}, extra y tick style={grid style={draw=SlateGray, line width=0.8pt}},
   title style={font=\footnotesize\bfseries}]
 \nextgroupplot[title={Hunts Point area}, ylabel={Change in all rival basket prices (\%)}, xmin=0, xmax=55,
   legend to name=netlegend, legend columns=4, legend style={font=\footnotesize, draw=none}]
-\addplot[Teal, mark=*, mark options={fill=white}] coordinates {(1.9,-0.06) (4.7,-0.13) (8.7,-0.20) (11.9,-0.26) (16.2,-0.36) (20.9,-0.46)};
+\addplot[Teal, mark=*, mark options={fill=white}] coordinates {(1.9,-0.07) (4.6,-0.16) (8.8,-0.25) (12.5,-0.29) (17.3,-0.48) (23.0,-0.57)};
 \addlegendentry{0\% discount}
-\addplot[NavyBlue, mark=square*, mark options={fill=white}] coordinates {(3.5,-0.05) (9.4,-0.07) (15.9,-0.09) (21.2,-0.11) (28.9,-0.18) (35.7,-0.22)};
+\addplot[NavyBlue, mark=square*, mark options={fill=white}] coordinates {(3.5,-0.10) (9.0,-0.25) (15.5,-0.37) (21.0,-0.44) (28.5,-0.70) (36.1,-0.83)};
 \addlegendentry{10\%}
-\addplot[Brown, mark=triangle*, mark options={fill=white}] coordinates {(6.1,0.01) (12.1,0.12) (18.6,0.21) (25.1,0.25) (35.3,0.27) (47.4,0.41)};
+\addplot[Brown, mark=triangle*, mark options={fill=white}] coordinates {(6.1,-0.12) (12.3,-0.28) (18.8,-0.41) (25.2,-0.49) (35.2,-0.85) (47.4,-1.04)};
 \addlegendentry{20\%}
-\addplot[AccentMagenta, mark=diamond*, mark options={fill=white}] coordinates {(6.6,0.11) (13.2,0.34) (19.8,0.54) (26.5,0.65) (38.4,0.85) (51.5,1.18)};
+\addplot[AccentMagenta, mark=diamond*, mark options={fill=white}] coordinates {(6.6,-0.12) (13.2,-0.29) (19.8,-0.42) (26.5,-0.50) (38.2,-0.93) (51.2,-1.14)};
 \addlegendentry{30\% (planned)}
 \nextgroupplot[title={East Harlem area}, xmin=0, xmax=30]
-\addplot[Teal, mark=*, mark options={fill=white}] coordinates {(1.5,-0.01) (4.1,-0.05) (6.3,-0.11) (8.7,-0.13) (12.6,-0.13) (16.1,-0.16)};
-\addplot[NavyBlue, mark=square*, mark options={fill=white}] coordinates {(3.2,0.03) (6.4,0.03) (9.5,0.00) (12.6,0.03) (18.7,0.17) (24.7,0.24)};
-\addplot[Brown, mark=triangle*, mark options={fill=white}] coordinates {(3.2,0.09) (6.4,0.16) (9.5,0.19) (12.7,0.28) (19.1,0.57) (25.5,0.75)};
-\addplot[AccentMagenta, mark=diamond*, mark options={fill=white}] coordinates {(3.2,0.16) (6.4,0.30) (9.5,0.40) (12.7,0.55) (19.1,0.97) (25.5,1.25)};
+\addplot[Teal, mark=*, mark options={fill=white}] coordinates {(1.2,-0.01) (4.0,-0.03) (6.0,-0.09) (8.5,-0.11) (12.5,-0.24) (16.0,-0.36)};
+\addplot[NavyBlue, mark=square*, mark options={fill=white}] coordinates {(2.6,-0.02) (5.7,-0.04) (8.9,-0.12) (12.0,-0.14) (18.0,-0.32) (23.3,-0.48)};
+\addplot[Brown, mark=triangle*, mark options={fill=white}] coordinates {(3.2,-0.02) (6.4,-0.05) (9.5,-0.13) (12.7,-0.15) (19.1,-0.33) (25.5,-0.50)};
+\addplot[AccentMagenta, mark=diamond*, mark options={fill=white}] coordinates {(3.2,-0.02) (6.4,-0.05) (9.5,-0.13) (12.7,-0.15) (19.1,-0.33) (25.5,-0.50)};
 \end{groupplot}
 \end{tikzpicture}
 
 \vspace{0.3em}
 \pgfplotslegendfromname{netlegend}
-\caption{Simulated public grocery networks of 1, 2, 3, 4, 6 and 8 stores (points, left to right on each line). Horizontal axis: share of all households' core-basket spending in the study area that goes to public stores. Vertical axis: change in demand-weighted basket prices at all private stores within 3~km after 24 months (middle travel aversion, street and transit travel times, Peninsula-sized stores at planned capacity).}
+\caption{Simulated public grocery networks of 1, 2, 3, 4, 6 and 8 stores (points, left to right on each line), base model. Horizontal axis: share of all households' core-basket spending in the study area that goes to public stores. Vertical axis: change in demand-weighted basket prices at all private stores within 3~km after 24 months (middle travel aversion, street and transit travel times, Peninsula-sized stores at planned capacity).}
 \label{fig:network}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Selected network results, Hunts Point study area (58,800 households; 105 private stores). Spillover is the change in household welfare from private price changes alone, per household per month.}
+\caption{Selected network results, Hunts Point study area (base model; 58,800 households; 105 private stores). Spillover is the change in household welfare from private price changes alone, per household per month.}
 \label{tab:network}
 \vspace{0.4em}
 \small
@@ -301,23 +305,25 @@ To test which panel of Figure~\ref{fig:sd} describes New York neighborhoods, the
 \textbf{Public stores} & \textbf{Discount} & \textbf{Public share} & \textbf{Rival prices} & \textbf{Price spillover} & \textbf{Avg.\ benefit} & \textbf{Benefit per} \\
  & & \textbf{of spending} & \textbf{(all, 3 km)} & \textbf{/household} & \textbf{/household} & \textbf{\$1 of cost} \\
 \midrule
-1 & 10\% & 3.5\% & $-0.05\%$ & $+\$0.10$ & \$1.79 & \$1.40 \\
-1 & 30\% & 6.6\% & $+0.11\%$ & $-\$0.20$ & \$3.01 & \$0.79 \\
+1 & 10\% & 3.5\% & $-0.10\%$ & $+\$0.21$ & \$1.75 & \$1.38 \\
+1 & 30\% & 6.6\% & $-0.12\%$ & $+\$0.27$ & \$3.52 & \$0.97 \\
 \midrule
-4 & 0\%  & 11.9\% & $-0.26\%$ & $+\$0.47$ & \$6.03 & \$1.18 \\
-4 & 10\% & 21.2\% & $-0.11\%$ & $+\$0.21$ & \$10.37 & \$2.03 \\
-4 & 30\% & 26.5\% & $+0.65\%$ & $-\$1.16$ & \$11.76 & \$0.80 \\
+4 & 0\%  & 12.5\% & $-0.29\%$ & $+\$0.60$ & \$6.63 & \$1.30 \\
+4 & 10\% & 21.0\% & $-0.44\%$ & $+\$0.91$ & \$11.73 & \$2.30 \\
+4 & 30\% & 26.5\% & $-0.50\%$ & $+\$1.05$ & \$15.45 & \$1.04 \\
 \midrule
-8 & 0\%  & 20.9\% & $-0.46\%$ & $+\$0.84$ & \$10.79 & \$1.06 \\
-8 & 10\% & 35.7\% & $-0.22\%$ & $+\$0.44$ & \$18.67 & \$1.83 \\
-8 & 30\% & 51.5\% & $+1.18\%$ & $-\$1.97$ & \$30.11 & \$1.08 \\
+8 & 0\%  & 23.0\% & $-0.57\%$ & $+\$1.19$ & \$13.34 & \$1.31 \\
+8 & 10\% & 36.1\% & $-0.83\%$ & $+\$1.73$ & \$22.69 & \$2.22 \\
+8 & 30\% & 51.2\% & $-1.14\%$ & $+\$2.45$ & \$37.30 & \$1.29 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The simulations support the brief's central claim only in part. Scale does strengthen the competition effect: with public stores priced at or near the market, private prices fall further as the network grows, to about $-0.5\%$ across all private stores in the Hunts Point area with eight public stores, and the resulting price spillover benefits every household, public-store shopper or not. But scale also strengthens the sorting effect. With deep discounts, a larger network captures more of the most price-sensitive demand, and private prices \emph{rise} further, by about 1.2\% with eight stores at 30\% off. A 10\% discount sits between the two: private prices still fall at Hunts Point at every network size, total household benefit grows roughly in proportion to the number of stores, and benefit per public dollar is the highest of any pricing rule (about \$1.70 to \$2.00 with two or more stores).
+The simulations support the brief's central claim. In the base model, private prices fall further as the public network grows, at every discount rate: with eight public stores in the Hunts Point area, prices across all 105 private stores fall by 0.6\% at market prices and 1.1\% at a 30\% discount, and the resulting price spillover benefits every household, public-store shopper or not, by up to about \$2.50 a month. A single store moves prices across the area by only about 0.1\%. Discounts of 10--20\% are the most cost-effective at network scale, returning about \$2.10 to \$2.50 of household benefit per public dollar with four or more stores, against \$1.00 to \$1.30 at 30\%. Across the robustness analysis, eight stores at market prices lower private prices in every model version, and at 10\% off in 91\%.
 
-Three cautions apply to these results. First, the study area is fixed: eight stores within 2~km of Hunts Point is a very dense network, and at four or more stores most private grocers in the model lose 15\% or more of their core-basket sales. The model has no store exit or entry, so outcomes at that scale---closures, consolidation, or private stores repositioning toward goods the public stores do not sell---lie outside what it can predict. Second, private grocers respond only through ordinary price competition; selective price-matching on staples could make the competition effect stronger than modeled. Third, all private price effects remain small relative to the direct relief public stores deliver, so the principal benefit of a larger network is the relief it reaches, with private price effects a secondary consideration.
+Deep discounts are the exception. In the stronger-sorting version of the model, eight stores at 30\% off \emph{raise} private prices by about 1.2\%, and across randomized versions a 30\%-discount network lowers private prices in only about half of cases. A network built to compete is therefore most reliably effective with broad coverage and moderate pricing.
+
+Three cautions apply. First, the study area is fixed: eight stores within 2~km of Hunts Point is a very dense network, and at four or more stores most private grocers in the model lose 15\% or more of their core-basket sales. The model has no store exit or entry, so outcomes at that scale---closures, consolidation, or private stores repositioning toward goods the public stores do not sell---lie outside what it can predict. Second, private grocers respond only through ordinary price competition; selective price-matching on staples could make the competition effect stronger than modeled. Third, private price effects remain modest relative to the direct relief public stores deliver.
 
 % --- SECTION 6 ---
 \section{Agent-Based Model (ABM) Architecture and Mathematical Formulation}
@@ -339,28 +345,26 @@ One-way travel time $\tau_{t,j}$ (in minutes) from each tract's internal point t
 \begin{equation}
 c^{\text{board}}_{r,k} = \min\!\left(\tfrac{1}{2} h_{r,k},\; 20\right) + 2,
 \end{equation}
-where $h_{r,k}$ is the midday headway (window length divided by scheduled departures) of that route and direction at that stop and the 2-minute term is a boarding penalty. Entering or leaving a subway station adds 2 minutes. Transfers occur by alighting and walking.
+where $h_{r,k}$ is the midday headway of that route and direction at that stop and the 2-minute term is a boarding penalty. Entering or leaving a subway station adds 2 minutes. Transfers occur by alighting and walking.
 \end{itemize}
-Shortest paths (Dijkstra's algorithm) over the combined directed network give, for each tract--store pair, the faster of walking or any combination of walking and transit, capped at 120 minutes. At the middle travel setting, the household-weighted average trip to the city store is 24.0 minutes at Hunts Point and 20.2 minutes at East Harlem; transit is faster than walking to the city store for about one tract in five at each site.
+Shortest paths (Dijkstra's algorithm) over the combined directed network give, for each tract--store pair, the faster of walking or any combination of walking and transit, capped at 120 minutes. The household-weighted average trip to the city store is 24.0 minutes at Hunts Point and 20.2 minutes at East Harlem; transit is faster than walking to the city store for about one tract in five at each site. For comparison, the model retains a straight-line estimate,
+$\tau^{\text{straight}}_{t,j} = \min\!\left( 1.3\, d_{t,j}/4.8 \times 60,\; 12.0 + 1.3\, d_{t,j}/14.0 \times 60 \right)$, where $d_{t,j}$ is the Haversine distance in km.
 
-For comparison, the model retains the original straight-line estimate,
-\begin{equation}
-\tau^{\text{straight}}_{t,j} = \min\!\left( \frac{1.3\, d_{t,j}}{4.8} \times 60,\; 12.0 + \frac{1.3\, d_{t,j}}{14.0} \times 60 \right),
-\end{equation}
-where $d_{t,j}$ is the Haversine distance in km. Store marginal cost $c_j$ is normalized to $1.0$ for supermarkets of $20{,}000\text{ sq ft}$ or larger, with a size-disadvantage cost premium for smaller formats:
-\begin{equation}
-c_j = 1.0 + 0.05 \max\!\left(0,\; \ln\!\left(\frac{20{,}000}{A_j}\right)\right)
-\end{equation}
+Store marginal cost $c_j$ is normalized to $1.0$ for supermarkets of $20{,}000\text{ sq ft}$ or larger, with a size-disadvantage cost premium for smaller formats: $c_j = 1.0 + 0.05 \max(0, \ln(20{,}000/A_j))$.
 
-\subsection{Nested-Logit Household Demand}
-Each month, household agent $(t,i)$ allocates a standardized core grocery basket (valued at $B = \$300/\text{month}$, corresponding to the city's estimate of $\$90/\text{month}$ in savings at a 30\% discount on half of a roughly \$600 monthly grocery bill) across open local stores $\mathcal{O}$ and an outside option $j=0$ (bodegas, online delivery, or stores beyond $3.0\text{ km}$). Household price sensitivity scales inversely with the square root of income ($\eta = 0.5$) relative to a reference income $Y_{\text{ref}} = \$50{,}000$:
+\subsection{Nested-Logit Household Demand with Emergent Sorting}
+Each month, household agent $(t,i)$ allocates a standardized core grocery basket (valued at $B = \$300/\text{month}$, corresponding to the city's estimate of $\$90/\text{month}$ in savings at a 30\% discount on half of a roughly \$600 monthly grocery bill) across open local stores $\mathcal{O}$ and an outside option $j=0$ (bodegas, online delivery, or stores beyond $3.0\text{ km}$). The deterministic indirect utility of shopping at store $j \in \mathcal{O}$ is
 \begin{equation}
-\alpha_{t,i} = \alpha \cdot \operatorname{clip}\!\left(\left(\frac{Y_{\text{ref}}}{y_{t,i}}\right)^{0.5},\; 0.35,\; 3.0\right)
+V_{t,i,j} = -\alpha_{t,i} p_j - \beta_{t,i} \tau_{t,j} + \theta \ln\!\left(\frac{A_j}{10{,}000}\right) - \lambda_j,
 \end{equation}
-Conditional on store prices $p_j$, travel times $\tau_{t,j}$, floor areas $A_j$, and an optional congestion penalty $\lambda_j \ge 0$ (where $\lambda_j = 0$ for all private stores), the deterministic indirect utility of shopping at store $j \in \mathcal{O}$ is:
+where $\lambda_j \ge 0$ is a congestion penalty ($\lambda_j = 0$ for private stores). Price and travel weights vary with household income $y_{t,i}$ relative to a reference income $Y_{\text{ref}} = \$50{,}000$:
 \begin{equation}
-V_{t,i,j} = -\alpha_{t,i} p_j - \beta \tau_{t,j} + \theta \ln\!\left(\frac{A_j}{10{,}000}\right) - \lambda_j
+\alpha_{t,i} = \alpha \left(\frac{Y_{\text{ref}}}{\tilde y_{t,i}}\right)^{\gamma}, \qquad
+\beta_{t,i} = \beta \left(\frac{Y_{\text{ref}}}{\tilde y_{t,i}}\right)^{\gamma} \left(\frac{\tilde y_{t,i}}{Y_{\text{ref}}}\right)^{\phi},
 \end{equation}
+where $\tilde y_{t,i} = \max(y_{t,i}, \$10{,}000)$.
+The ratio $\beta_{t,i}/\alpha_{t,i} \propto \tilde y_{t,i}^{\phi}$ is the household's money value of travel time. In the \textbf{base model}, $\gamma = 0$ and $\phi = 1$: every household weighs a dollar the same way, and the money value of travel time is proportional to income, following US Department of Transportation guidance, which values local personal travel time at a fixed share (50\%) of hourly household income \cite{usdot_vot}. Lower-income households are therefore more willing to travel and wait for a saving, so sorting by income emerges from the value of time rather than being assumed. The \textbf{stronger-sorting} version is the model's earlier specification: $\alpha_{t,i} = \alpha \cdot \operatorname{clip}((Y_{\text{ref}}/y_{t,i})^{0.5}, 0.35, 3.0)$ and a common $\beta$ for all households.
+
 The outside option has deterministic utility $V_{t,i,0} = \delta_0 - \alpha_{t,i} p_{\text{out}}$, where $p_{\text{out}} = 1.30$. All brick-and-mortar grocery stores belong to a single nest with dissimilarity parameter $\rho = 0.6$, while the outside option sits in its own nest. The conditional within-nest store share $s_{t,i,j|\text{in}}$, nest inclusive value $I_{t,i}$, and unconditional market share $s_{t,i,j}$ are:
 \begin{equation}
 s_{t,i,j|\text{in}} = \frac{\exp(V_{t,i,j}/\rho)}{\sum_{k \in \mathcal{O}} \exp(V_{t,i,k}/\rho)}, \qquad
@@ -381,79 +385,181 @@ Upon opening, the simulation runs for $M = 24$ monthly time steps. In each month
 \begin{enumerate}[leftmargin=1.5em]
 \item \textbf{Municipal Pricing Rule:} The city store sets its price $p_{J+1}^{(m)} = (1 - \delta) \bar{p}_{\text{local}}^{(m-1)}$ at a fixed discount $\delta \in \{0\%, 10\%, 20\%, 30\%, 40\%\}$ below the demand-weighted average price of private stores within $1.5\text{ km}$ \cite{nyc_discount}.
 \item \textbf{Physical Capacity and Congestion Rationing:} The municipal store's physical throughput capacity is $K = (A_{J+1} \times \$700/\text{sq ft/yr}) / (12 \times \$300/\text{basket})$. Whenever unconstrained demand at $\lambda_{J+1} = 0$ exceeds $K$, the model solves via bisection for the minimum congestion disutility $\lambda_{J+1}^{(m)} > 0$ (representing queues, stock-outs, and crowding) such that $Q_{J+1}(\lambda_{J+1}^{(m)}) = K$.
-\item \textbf{Dynamic Price Adjustment:} Private grocers observe current market shares and adjust their prices partway ($\gamma = 0.40$) toward their static best response for month $m+1$:
-\begin{equation}
-p_j^{(m+1)} = p_j^{(m)} + 0.40 \left( p_j^{\text{BR}}(p^{(m)}) - p_j^{(m)} \right), \quad j = 1,\dots,J
-\end{equation}
+\item \textbf{Dynamic Price Adjustment:} Private grocers adjust their prices partway ($\gamma_{\text{adj}} = 0.40$) toward their static best response: $p_j^{(m+1)} = p_j^{(m)} + 0.40 ( p_j^{\text{BR}}(p^{(m)}) - p_j^{(m)} )$ for $j = 1,\dots,J$.
 \end{enumerate}
 
-\textbf{Network extension.} The multi-store experiment of Section~\ref{sec:network} appends public stores $J+1, \dots, J+N$, each with floor area $20{,}000\text{ sq ft}$, the same pricing rule and its own congestion penalty $\lambda_{J+n}$, solved store by store within each month by repeated bisection until all public stores are within capacity. Additional store locations are chosen greedily among tract internal points to minimize household-weighted travel time to the nearest public store, holding the announced site fixed. With one public store, the extension reproduces the main model's results.
+\textbf{Network extension.} The multi-store experiment of Section~\ref{sec:network} appends public stores $J+1, \dots, J+N$, each with floor area $20{,}000\text{ sq ft}$, the same pricing rule and its own congestion penalty, solved store by store within each month by repeated bisection until all public stores are within capacity. Additional store locations are chosen greedily among tract internal points to minimize household-weighted travel time to the nearest public store, holding the announced site fixed. With one public store, the extension reproduces the main model's results.
 
 \subsection{Welfare and Fiscal Cost Accounting}
-Consumer welfare gains are measured at month 24 using exact nested-logit compensating variation ($\text{CV}_{t,i}$) converted into dollars per household per month via the baseline price-index scale factor $\kappa = \$300 / \bar{p}^{(0)}$:
+Consumer welfare gains are measured at month 24 using exact nested-logit compensating variation converted into dollars per household per month via the baseline price-index scale factor $\kappa = \$300 / \bar{p}^{(0)}$:
 \begin{equation}
 \text{CV}_{t,i}^{\text{total}} = \frac{\mathcal{L}_{t,i}^{(24)} - \mathcal{L}_{t,i}^{(0)}}{\alpha_{t,i}} \kappa, \qquad
 \mathcal{L}_{t,i} = \ln\!\left(\exp(I_{t,i}) + \exp(V_{t,i,0})\right)
 \end{equation}
-Total benefit is decomposed into a \textbf{spillover effect} $\text{CV}_{t,i}^{\text{spill}}$ (evaluating month-24 private prices with the public store closed) and a \textbf{direct relief effect} $\text{CV}_{t,i}^{\text{direct}} = \text{CV}_{t,i}^{\text{total}} - \text{CV}_{t,i}^{\text{spill}}$. Direct relief includes both lower prices and shorter trips or wider choice for households near the new store. Monthly public fiscal cost sums the direct operating price subsidy $Q_{J+1} \max(0, c_{J+1} - p_{J+1})\kappa$ and forgone municipal rent and property taxes valued at $\$45/\text{sq ft/yr}$.
+Total benefit is decomposed into a \textbf{spillover effect} (evaluating month-24 private prices with the public store closed) and a \textbf{direct relief effect} (the remainder), which includes both lower prices and shorter trips or wider choice for households near the new store. Monthly public fiscal cost sums the direct operating price subsidy $Q_{J+1} \max(0, c_{J+1} - p_{J+1})\kappa$ and forgone municipal rent and property taxes valued at $\$45/\text{sq ft/yr}$.
 
 % --- SECTION 7 ---
-\section{Model Calibration and Parameterization}
+\section{Model Calibration and Validation Checks}
 
-Fixed structural parameters are set to $\theta = 0.5$ (store-size preference) and $\rho = 0.6$ (within-nest substitution). To test sensitivity to shopper mobility, the model is calibrated across three travel-aversion regimes---low ($15\text{ min}$ average one-way trip), middle ($9\text{ min}$), and high ($5\text{ min}$)---separately for each travel-time method, by fitting $(\alpha, \beta, \delta_0)$ via nonlinear least squares pooled across both sites to match two empirical targets and the trip-length target: (1) a 15\% demand-weighted supermarket price-cost margin $(p - c)/p = 0.15$ (reflecting the Federal Trade Commission's 6--7\% grocery net profit margin plus store-level occupancy and overhead costs \cite{ftc2024}), and (2) a 35\% outside-option share of core-basket spending. All six calibrations meet their targets.
+Fixed structural parameters are $\theta = 0.5$ (store-size preference) and $\rho = 0.6$ (within-nest substitution). For each model version and each of three travel-aversion regimes---low ($15\text{ min}$ average one-way trip to the chosen store), middle ($9\text{ min}$), and high ($5\text{ min}$)---the parameters $(\alpha, \beta, \delta_0)$ are fitted by nonlinear least squares, pooled across both sites, to three targets: (1) a 15\% demand-weighted supermarket price-cost margin $(p - c)/p = 0.15$ (reflecting the Federal Trade Commission's 6--7\% grocery net profit margin plus store-level occupancy and overhead costs \cite{ftc2024}); (2) a 35\% outside-option share of core-basket spending; and (3) the trip-length target. All nine calibrations meet their targets.
+
+Two quantities are not targeted and serve as validation checks (Table~\ref{tab:calib}). The first is the rival price response to an uncapacitated discounter priced 10\% below local prices, which the model puts at $-0.14\%$ to $+0.18\%$, substantially smaller than the $1.0\%$ to $1.2\%$ rival price reductions documented by Basker and Noel (2009) after Walmart Supercenter entry in less dense US markets \cite{basker2009}, consistent with the literature on heterogeneous retail entry effects \cite{arcidiacono2020, courtemanche2012}. The second is the income gradient of prices paid at the chosen store: a weighted regression, across all household agents, of the log price paid on log income. US scanner data put the corresponding gradient for identical goods at about 0.011, with roughly a third attributable to store choice \cite{broda2009}; consistent with this, households who shop more intensively pay less for identical goods \cite{aguiar2007}. At the middle setting, all three model versions produce a gradient of about 0.017, mostly because richer and poorer tracts sit near different stores.
 
 \begin{table}[H]
 \centering
-\caption{Calibrated ABM parameters and out-of-sample rival price response validation against an uncapacitated discounter priced 10\% below local prices.}
+\caption{Calibrated parameters and validation checks. Margin and outside share hit their targets (15.0\% and 35.0\%) in every row.}
 \label{tab:calib}
 \vspace{0.4em}
 \small
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{llrrrrr}
 \toprule
-\textbf{Travel times} & \textbf{\hd{Travel\\aversion}} & \textbf{\hd{Trip\\target}} & \textbf{Margin} & \textbf{\hd{Price\\$\alpha$}} & \textbf{\hd{Travel\\$\beta$}} & \textbf{\hd{Discounter\\rival $\Delta P$}} \\
+\textbf{Model version} & \textbf{\hd{Travel\\aversion}} & \textbf{\hd{Trip\\target}} & \textbf{\hd{Price\\$\alpha$}} & \textbf{\hd{Travel\\$\beta$}} & \textbf{\hd{Discounter\\rival $\Delta P$}} & \textbf{\hd{Income gap in\\prices paid}} \\
 \midrule
-Street \& transit & Low & 15.0 min & 15.0\% & 3.203 & 0.080 & $+0.18\%$ \\
-Street \& transit & Middle & 9.0 min & 15.0\% & 3.585 & 0.162 & $0.00\%$ \\
-Street \& transit & High & 5.0 min & 15.0\% & 4.806 & 0.369 & $-0.14\%$ \\
+Base (streets \& transit) & Low & 15 min & 3.685 & 0.106 & $-0.05\%$ & 0.006 \\
+ & Middle & 9 min & 4.349 & 0.279 & $-0.07\%$ & 0.018 \\
+ & High & 5 min & 6.425 & 0.815 & $-0.11\%$ & 0.039 \\
 \midrule
-Straight-line & Low & 15.0 min & 15.0\% & 3.145 & 0.076 & $+0.22\%$ \\
-Straight-line & Middle & 9.0 min & 15.0\% & 3.471 & 0.149 & $+0.04\%$ \\
-Straight-line & High & 5.0 min & 15.0\% & 4.243 & 0.286 & $-0.12\%$ \\
+Base (straight-line) & Low & 15 min & 3.590 & 0.084 & $-0.05\%$ & 0.005 \\
+ & Middle & 9 min & 4.176 & 0.238 & $-0.06\%$ & 0.017 \\
+ & High & 5 min & 5.540 & 0.571 & $-0.12\%$ & 0.032 \\
+\midrule
+Stronger sorting & Low & 15 min & 3.203 & 0.080 & $+0.18\%$ & 0.010 \\
+ & Middle & 9 min & 3.585 & 0.162 & $0.00\%$ & 0.017 \\
+ & High & 5 min & 4.806 & 0.369 & $-0.14\%$ & 0.021 \\
+\midrule
+US evidence & & & & & $-1.0\%$ to $-1.2\%$ & 0.011 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-As an external diagnostic check (not targeted in calibration), Table~\ref{tab:calib} reports the simulated rival price response to an uncapacitated discounter priced 10\% below local prices. Across dense New York neighborhoods, simulated rival prices shift by $-0.14\%$ to $+0.22\%$, substantially smaller than the $1.0\%$ to $1.2\%$ rival price reductions documented by Basker and Noel (2009) following Walmart Supercenter entry in less dense US markets \cite{basker2009}, consistent with empirical literature on heterogeneous retail entry effects \cite{arcidiacono2020, courtemanche2012}.
-
 % --- SECTION 8 ---
+\section{Robustness and Sensitivity}
+\label{sec:robust}
+
+Each headline finding was re-checked after changing the model's uncertain assumptions and recalibrating. Three sets of alternative versions were run, 142 in total:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{One at a time (22 versions).} Each assumption moved to the low and high ends of a plausible range: the income link to price sensitivity ($\gamma$ = 0.25, 0.5 and 1.26); how the value of time scales with income ($\phi$ = 0.5, and 0, which removes sorting entirely); average trip length (5 and 15 minutes); nesting ($\rho$ = 0.4, 0.8); store-size preference (0.25, 1.0); within-tract income spread (0.6, 1.0); store throughput, which sets capacity (\$500 and \$1,000 of sales per sq ft per year); target margin (10\%, 20\%); and outside share (25\%, 45\%). Two alternative specifications were also run: the earlier stronger-sorting model, and a version that sets travel costs purely from the USDOT value of time with the marginal utility of income falling with elasticity 1.26, the combined estimate of Layard, Mayraz and Nickell \cite{layard2008}.
+\item \textbf{Randomized (120 versions).} All nine uncertain assumptions drawn at random together from these ranges, with $\gamma$ between 0 and 0.75.
+\item \textbf{Closest to the scanner data (62 versions).} The randomized versions whose income gap in prices paid is within 1.5 times the observed total gradient.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Share of alternative model versions in which each finding holds (Hunts Point unless stated; planned capacity; 30\% discount where not stated).}
+\label{tab:robust}
+\vspace{0.4em}
+\small
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+\textbf{Finding} & \textbf{\hd{All 120\\randomized}} & \textbf{\hd{62 closest to\\scanner data}} & \textbf{\hd{20 one-at-\\a-time}} \\
+\midrule
+Demand exceeds capacity at 30\% off & 85\% & 89\% & 95\% \\
+\quad \ldots{} at La Marqueta & 100\% & 100\% & 100\% \\
+Best discount per public dollar is 10--20\% & 100\% & 100\% & 100\% \\
+\quad \ldots{} and 10\% at La Marqueta & 92\% & 90\% & 85\% \\
+20\% beats 30\% on benefit per public dollar & 100\% & 100\% & 100\% \\
+A 10\% discount lowers rival prices within 1~km & 95\% & 95\% & 95\% \\
+A 30\% discount raises rival prices within 1~km & 28\% & 21\% & 5\% \\
+Eight public stores at market prices lower private prices & 100\% & 100\% & 100\% \\
+\quad \ldots{} at 10\% off & 91\% & 94\% & 95\% \\
+\quad \ldots{} at 30\% off & 49\% & 58\% & 90\% \\
+\midrule
+Rival price change within 1~km at 30\% off: median & $-0.3\%$ & $-0.3\%$ & $-0.8\%$ \\
+\quad range & $-2.1\%$ to $+1.8\%$ & $-2.1\%$ to $+0.9\%$ & $-1.9\%$ to $+5.4\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{One-at-a-time sensitivity, Hunts Point (middle travel aversion unless the trip target is varied). Each row is recalibrated. Demand/capacity at 30\% off; rival prices within 1~km; benefit per public dollar at 20\% and 30\% off; network: eight public stores at 30\% off, all private stores.}
+\label{tab:oat}
+\vspace{0.4em}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xrrrrrrrr}
+\toprule
+\textbf{Version} & \textbf{\hd{Income\\gap}} & \textbf{\hd{Trip\\(min)}} & \textbf{\hd{Demand/\\capacity}} & \textbf{\hd{Rivals\\at 10\%}} & \textbf{\hd{Rivals\\at 30\%}} & \textbf{\hd{Best\\discount}} & \textbf{\hd{Benefit/\$\\20\% / 30\%}} & \textbf{\hd{Network\\at 30\%}} \\
+\midrule
+Base model & 0.018 & 9 & 1.5$\times$ & $-0.70\%$ & $-0.89\%$ & 20\% & \$1.99 / \$0.97 & $-1.14\%$ \\
+\midrule
+Income link $\gamma=0.25$ & 0.023 & 9 & 1.7$\times$ & $-0.65\%$ & $-0.68\%$ & 20\% & \$1.95 / \$0.86 & $-0.53\%$ \\
+Income link $\gamma=0.5$ & 0.031 & 9 & 1.8$\times$ & $-0.56\%$ & $-0.10\%$ & 20\% & \$1.83 / \$0.71 & $+0.86\%$ \\
+Income link $\gamma=1.26$ & 0.087 & 9 & 2.2$\times$ & $+1.84\%$ & $+5.37\%$ & 10\% & \$1.01 / \$0.08 & $+10.99\%$ \\
+Time value $\propto$ income$^{0.5}$ & 0.007 & 9 & 1.4$\times$ & $-0.55\%$ & $-0.76\%$ & 20\% & \$2.02 / \$1.03 & $-1.08\%$ \\
+Time value equal for all (no sorting) & 0.000 & 9 & 1.2$\times$ & $-0.51\%$ & $-0.77\%$ & 20\% & \$1.96 / \$1.11 & $-1.15\%$ \\
+Average trip 5 min & 0.039 & 5 & 0.9$\times$ & $-1.37\%$ & $-1.85\%$ & 20\% & \$1.51 / \$1.11 & $-1.82\%$ \\
+Average trip 15 min & 0.006 & 15 & 1.8$\times$ & $-0.24\%$ & $-0.31\%$ & 20\% & \$2.09 / \$0.90 & $-0.51\%$ \\
+Nesting $\rho=0.4$ & 0.022 & 9 & 1.8$\times$ & $-1.15\%$ & $-1.30\%$ & 20\% & \$1.99 / \$0.94 & $-1.64\%$ \\
+Nesting $\rho=0.8$ & 0.015 & 9 & 1.3$\times$ & $-0.47\%$ & $-0.68\%$ & 20\% & \$1.82 / \$0.99 & $-0.90\%$ \\
+Store-size preference 0.25 & 0.015 & 9 & 1.1$\times$ & $-0.46\%$ & $-0.71\%$ & 20\% & \$1.61 / \$1.02 & $-0.82\%$ \\
+Store-size preference 1.0 & 0.018 & 9 & 2.1$\times$ & $-1.22\%$ & $-1.30\%$ & 10\% & \$1.84 / \$0.91 & $-2.01\%$ \\
+Income spread 0.6 & 0.017 & 9 & 1.5$\times$ & $-0.67\%$ & $-0.87\%$ & 20\% & \$2.07 / \$0.98 & $-1.10\%$ \\
+Income spread 1.0 & 0.019 & 9 & 1.5$\times$ & $-0.73\%$ & $-0.92\%$ & 20\% & \$1.94 / \$0.96 & $-1.11\%$ \\
+Capacity \$500/sq ft & 0.018 & 9 & 2.1$\times$ & $-0.70\%$ & $-0.79\%$ & 20\% & \$1.57 / \$0.81 & $-0.94\%$ \\
+Capacity \$1{,}000/sq ft & 0.018 & 9 & 1.1$\times$ & $-0.70\%$ & $-0.98\%$ & 20\% & \$1.99 / \$1.13 & $-1.30\%$ \\
+Margin 10\% & 0.016 & 9 & 2.9$\times$ & $-0.58\%$ & $-0.65\%$ & 10\% & \$0.91 / \$0.51 & $-0.91\%$ \\
+Margin 20\% & 0.020 & 9 & 1.0$\times$ & $-0.82\%$ & $-1.13\%$ & 20\% & \$2.51 / \$1.72 & $-1.34\%$ \\
+Outside share 25\% & 0.020 & 9 & 1.7$\times$ & $-0.83\%$ & $-1.00\%$ & 20\% & \$2.12 / \$0.96 & $-1.17\%$ \\
+Outside share 45\% & 0.016 & 9 & 1.3$\times$ & $-0.58\%$ & $-0.80\%$ & 20\% & \$1.74 / \$0.98 & $-1.11\%$ \\
+\midrule
+Stronger sorting (earlier model) & 0.017 & 9 & 1.6$\times$ & $-0.38\%$ & $+0.14\%$ & 20\% & \$1.76 / \$0.79 & $+1.18\%$ \\
+Value of time only, $\gamma=1.26$ (rejected) & 0.083 & 22 & 3.9$\times$ & $+0.37\%$ & $+1.00\%$ & 10\% & \$0.04 / $-$\$0.23 & $+13.42\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[brief, height=6.2cm, width=0.9\linewidth,
+  xlabel={Income link to price sensitivity, $\gamma$ (0 = every household weighs a dollar the same)},
+  ylabel={Rival prices within 1 km at 30\% off (\%)},
+  xmin=0, xmax=0.78, ymin=-2.3, ymax=2.0, ytick={-2,-1,1,2},
+  yticklabel={\pgfmathprintnumber[showpos, fixed, precision=0]{\tick}\%},
+  extra y ticks={0}, extra y tick labels={0\%}, extra y tick style={grid style={draw=SlateGray, line width=0.8pt}},
+  legend pos=north west, legend cell align=left]
+\addplot[only marks, mark=*, mark size=2.3pt, Teal, mark options={fill=Teal, fill opacity=0.85, draw=white, line width=0.4pt}] coordinates {(0.282,-0.11) (0.401,-0.27) (0.584,0.28) (0.107,-0.39) (0.254,-0.27) (0.124,-0.62) (0.129,-0.40) (0.174,-1.58) (0.126,-0.38) (0.367,-0.03) (0.234,-0.19) (0.205,-1.53) (0.203,-0.06) (0.364,-0.11) (0.426,0.11) (0.248,-0.21) (0.569,0.36) (0.308,-0.46) (0.424,-0.09) (0.022,-0.27) (0.221,-0.30) (0.026,-0.41) (0.035,-2.12) (0.258,-0.56) (0.623,0.62) (0.395,-0.56) (0.357,0.11) (0.078,-0.20) (0.041,-0.59) (0.001,-0.64) (0.318,-0.34) (0.556,0.85) (0.296,-0.18) (0.540,0.10) (0.523,0.32) (0.095,-0.48) (0.211,-0.54) (0.155,-0.48) (0.050,-0.51) (0.392,-0.11) (0.218,-0.41) (0.074,-0.40) (0.228,-0.12) (0.400,-0.04) (0.212,-0.88) (0.077,-0.96) (0.115,-0.80) (0.236,-0.38) (0.550,0.79) (0.309,-0.18) (0.091,-0.96) (0.381,0.02) (0.585,0.86) (0.308,-0.17) (0.303,-0.24) (0.041,-0.54) (0.565,0.53) (0.252,-0.76) (0.164,-0.78) (0.530,0.20) (0.160,-0.83) (0.094,-0.96)};
+\addlegendentry{Income gap in prices paid close to scanner data}
+\addplot[only marks, mark=triangle*, mark size=2.8pt, Brown, mark options={fill=Brown, fill opacity=0.85, draw=white, line width=0.4pt}] coordinates {(0.687,0.47) (0.333,-0.42) (0.233,-1.05) (0.661,1.78) (0.460,-0.16) (0.739,0.56) (0.547,-0.51) (0.464,0.24) (0.242,-0.97) (0.679,1.66) (0.533,0.46) (0.519,-0.21) (0.635,0.25) (0.714,0.99) (0.593,-0.20) (0.735,1.41) (0.234,-0.85) (0.573,0.51) (0.190,-0.82) (0.467,-0.98) (0.721,0.17) (0.110,-1.71) (0.344,-0.53) (0.563,0.64) (0.523,0.39) (0.334,-1.04) (0.223,-1.32) (0.619,-0.53) (0.360,-0.29) (0.420,-0.92) (0.565,-0.10) (0.357,-0.41) (0.388,-0.91) (0.363,-2.06) (0.599,-0.06) (0.507,-0.71) (0.330,-0.87) (0.664,1.14) (0.233,-1.07) (0.715,1.52) (0.452,0.12) (0.649,1.22) (0.330,-0.73) (0.338,-0.78) (0.458,-0.63) (0.236,-0.73) (0.435,-0.04) (0.598,0.19) (0.390,-0.55) (0.656,0.79) (0.315,-0.45) (0.708,0.92) (0.539,-0.20) (0.679,0.58) (0.520,-0.62) (0.626,-0.07) (0.282,-0.92) (0.621,-0.04)};
+\addlegendentry{Income gap above scanner data}
+\end{axis}
+\end{tikzpicture}
+\caption{Randomized robustness runs (120 versions). Whether a 30\% discount raises or lowers nearby private prices depends mostly on how much more price-sensitive lower-income households are assumed to be ($\gamma$; correlation 0.71). Most versions, and most of those closest to the scanner data, show private prices falling.}
+\label{fig:robust}
+\end{figure}
+
+The robustness analysis sorts the findings into two groups. The \textbf{discount-design} findings hold in every version: the best discount at Hunts Point is 10--20\%, and 20\% beats 30\% on benefit per public dollar in all 142. The \textbf{capacity} finding is nearly as robust: demand exceeds planned capacity at 30\% in 85--95\% of versions at Hunts Point and in all of them at La Marqueta. The findings that \textbf{small discounts and networks priced near the market lower private prices} hold in 91--100\% of versions. What is \emph{not} robust is the direction of the private price response to a \textbf{deep} discount, which depends mostly on the income link to price sensitivity (Figure~\ref{fig:robust}). The specification that sets travel costs purely from the value of time and the happiness-based marginal utility estimate fails two plausibility checks---it implies a 22-minute average grocery trip and an income gap in prices paid about eight times the observed one---and is excluded from Table~\ref{tab:robust}.
+
+% --- SECTION 9 ---
 \section{Key Simulation Findings and Policy Implications}
 \label{sec:findings}
 
-Evaluating the 240-scenario simulation grid (2 sites $\times$ 5 discounts $\times$ 4 capacity multipliers $\times$ 3 travel settings $\times$ 2 travel-time methods), together with the network experiment, yields six primary conclusions for New York City policymakers. Unless stated otherwise, figures use street and transit travel times, middle travel aversion, and a 30\% discount.
+Evaluating the 360-scenario simulation grid (2 sites $\times$ 5 discounts $\times$ 4 capacity multipliers $\times$ 3 travel settings $\times$ 3 model versions), the network experiment, and the robustness analysis yields six primary conclusions. Unless stated otherwise, figures use the base model, middle travel aversion, and a 30\% discount.
 
 \begin{enumerate}[leftmargin=1.5em]
-\item \textbf{Capacity binds long before market prices move.} Desired demand at Hunts Point ($6{,}100$ baskets/month) is $1.6\times$ its planned capacity ($3{,}900$), while demand at La Marqueta ($9{,}900$) is $5.7\times$ its capacity ($1{,}750$). Congestion rationing erodes a substantial fraction of the posted discount for shoppers who must wait or face stock-outs.
-\item \textbf{Price spillovers at nearby private stores are small, and their sign depends on the discount.} At the planned 30\% discount, rival basket prices within $1.0\text{ km}$ change by approximately $+0.1\%$ at both sites. At Hunts Point, discounts of 20\% or less instead lower nearby private prices by 0.2--0.4\% (Figure~\ref{fig:crossover}).
-\item \textbf{The most effective discount is the one that fills the store.} At planned capacity, a 20\% discount at Hunts Point and a 10\% discount at La Marqueta return the most household benefit per public dollar (\$1.76 and \$1.89), against \$0.79 and \$0.31 at 30\% (Table~\ref{tab:discount}).
-\item \textbf{Fiscal efficiency depends heavily on store scale.} At the planned 30\% discount, Hunts Point generates approximately $\$0.79$ in total household benefit per $\$1.00$ of combined discount subsidy and waived rent, whereas the smaller $9{,}000\text{ sq ft}$ La Marqueta facility generates roughly $\$0.31$ per public dollar due to severe capacity bottlenecking.
-\item \textbf{Real travel times shrink the store's reach.} Replacing straight-line estimates with street and transit routes raises the average trip to the Hunts Point store from 19 to 24 minutes and puts 5 of 37 tracts more than 30 minutes away. Demand falls by about a quarter (from 7,900 to 6,100 baskets), which shortens queues and lifts the benefit per public dollar from \$0.68 to \$0.79. Removing the capacity constraint at Hunts Point raises average household benefits across the $2.0\text{ km}$ study area from $\$3.00$ to $\$5.20$ per month, while 17 private stores (31 under straight-line travel) lose core-basket volume of $15\%$ or more---a threshold at which thin-margin grocers face heightened risk of store closure or format contraction.
-\item \textbf{Scale lowers private prices only with moderate pricing.} In simulated networks of up to eight public stores, private prices fall as the network grows when public stores price at or near the market (to about $-0.5\%$), and rise when they apply deep discounts (to about $+1.2\%$ at 30\%). A 10\% discount across a growing network both lowers private prices at Hunts Point and returns the most benefit per public dollar (Section~\ref{sec:network}).
+\item \textbf{Capacity binds long before market prices move.} Desired demand at Hunts Point (about 5,900 baskets/month) is $1.5\times$ its planned capacity (3,900), while demand at La Marqueta (7,300) is $4.2\times$ its capacity (1,750). Congestion erodes much of the posted discount for shoppers who must wait or face stock-outs.
+\item \textbf{The most effective discount is the one that fills the store.} At planned capacity, a 20\% discount at Hunts Point and a 10\% discount at La Marqueta return the most household benefit per public dollar (\$1.99 and \$1.93), against \$0.97 and \$0.57 at 30\%.
+\item \textbf{A single store's price spillovers are small.} Nearby private prices at Hunts Point fall by 0.5--0.9\% across discount rates; at La Marqueta they barely move. A 10\% discount lowers nearby private prices in 95\% of model versions.
+\item \textbf{Lower-income households use the store most.} The lowest-income fifth buys about 10\% of its core basket at the Hunts Point store, against about 2\% for the highest-income fifth, a pattern that emerges from the value of time.
+\item \textbf{Real travel times shrink the store's reach.} Street and transit routes raise the average trip to the Hunts Point store from 19 to 24 minutes and put 5 of 37 tracts more than 30 minutes away. Removing the capacity constraint at Hunts Point raises average household benefits from \$3.50 to \$5.60 per month, while 22 private stores lose core-basket volume of 15\% or more---a threshold at which thin-margin grocers face heightened risk of closure.
+\item \textbf{Scale lowers private prices.} With eight public stores in the Hunts Point area, private prices fall by 0.6\% at market prices and 1.1\% at 30\% off in the base model. At market prices or 10\% off, this holds in more than 90\% of model versions; at 30\% off it depends on how strongly shoppers sort.
 \end{enumerate}
 
 \subsection*{Limitations and Structural Caveats}
-These findings reflect simulation outputs under explicit structural assumptions rather than causal empirical forecasts. First, private retailers in the model compete solely through static-myopic price adjustments on a single composite core basket; loss-leader price matching on staple items (e.g., milk, eggs, produce) or uniform chain-wide pricing policies could alter spillover magnitudes. Second, congestion disutility represents a pessimistic rationing mechanism; per-household purchase quotas or membership registration could preserve consumer surplus without queue losses. Third, travel times are for a weekday midday trip from each tract's internal point to the store; they ignore evening and weekend service, crowding, carrying groceries, and the return trip. Fourth, the model has no store entry or exit, which matters most for the larger simulated networks, where most private stores lose substantial sales. Fifth, capacity, rent, basket size, and the outside-option share are assumptions rather than measurements.
+These findings reflect simulation outputs under explicit structural assumptions rather than causal empirical forecasts. First, private retailers in the model compete solely through static-myopic price adjustments on a single composite core basket; loss-leader price matching on staple items or uniform chain-wide pricing could alter spillover magnitudes. Second, congestion disutility represents a pessimistic rationing mechanism; per-household purchase quotas or membership registration could preserve consumer surplus without queue losses. Third, travel times are for a weekday midday trip from each tract's internal point to the store; they ignore evening and weekend service, crowding, carrying groceries, and the return trip. Fourth, the model has no store entry or exit, which matters most for the larger simulated networks. Fifth, the income link to price sensitivity cannot be identified from public data; the scanner-data gradient constrains it only loosely. Sixth, capacity, rent, basket size, and the outside-option share are assumptions rather than measurements, varied in the robustness analysis.
 
-% --- SECTION 9 ---
+% --- SECTION 10 ---
 \section{A Progressive Policy Framework and Evaluation Standard}
 
 A progressive grocery strategy should reject a false choice between immediate household relief and structural market competition. Municipal stores should be evaluated on both objectives, with initial sites treated as the foundation of an expanding public grocery network. The simulations suggest four design principles:
 
 \begin{itemize}[leftmargin=1.5em]
 \item \textbf{Size the discount to the store.} Set the posted basket discount so that expected demand roughly matches each store's throughput capacity---in the model, about 20\% at a Peninsula-sized store and about 10\% at a 9,000~sq~ft store---and adjust it as observed sales and queues come in.
-\item \textbf{Compete broadly, target deeply.} A moderate posted discount competes for the typical shopper and pressures private prices; deeper relief for the lowest-income households can be layered on through means-tested discounts at the register rather than a deep discount for everyone.
-\item \textbf{Grow coverage, not just depth.} Additional stores sited to minimize travel time extend relief to more households and, with moderate pricing, strengthen competitive pressure on private grocers.
-\item \textbf{Plan for market adjustment.} At network scale, some private grocers will lose substantial sales. Monitoring store exits and the neighborhood coverage of remaining private and public stores should be part of the program from the start.
+\item \textbf{Compete broadly, target deeply.} A moderate posted discount competes for the typical shopper and reliably pressures private prices; deeper relief for the lowest-income households can be layered on through means-tested discounts at the register rather than a deep discount for everyone.
+\item \textbf{Grow coverage, not just depth.} Additional stores sited to minimize travel time extend relief to more households and strengthen competitive pressure on private grocers.
+\item \textbf{Measure the sorting risk.} Whether deep discounts invite private grocers to raise prices depends on how strongly shoppers sort, which public data cannot yet settle. Price tracking at nearby private stores before and after opening would answer it directly.
 \end{itemize}
 
 Municipal stores should also be tied to transparent performance metrics:
@@ -465,16 +571,22 @@ Municipal stores should also be tied to transparent performance metrics:
 \item \textbf{Market Structure and Full Fiscal Accounting:} Monitoring of private competitor pricing, promotional activity, and store entry or exit, paired with transparent accounting of total public cost per household served (including capital outlays, operating subsidies, waived property taxes, and municipal real estate).
 \end{itemize}
 
-\textbf{Conclusion.} The strongest case for public grocery stores is that food is a basic necessity and public provision can deliver immediate affordability without requiring a commercial profit margin. However, if New York City also intends for public grocers to discipline private supermarket prices, a handful of capacity-constrained, deeply discounted stores will not suffice and may modestly work against that goal. Achieving market-wide competitive pressure requires building a well-capitalized, multi-neighborhood public grocery network at a scale commensurate with urban food demand, priced to compete for ordinary shoppers, with deeper relief targeted to the households that need it most.
+\textbf{Conclusion.} The strongest case for public grocery stores is that food is a basic necessity and public provision can deliver immediate affordability without requiring a commercial profit margin. However, if New York City also intends for public grocers to discipline private supermarket prices, a handful of capacity-constrained stores will not suffice: a single store moves prices across its neighborhood by about a tenth of a percent. Achieving market-wide competitive pressure requires building a well-capitalized, multi-neighborhood public grocery network at a scale commensurate with urban food demand, priced to compete for ordinary shoppers, with deeper relief targeted to the households that need it most.
 
 % --- REFERENCES ---
 \begin{thebibliography}{99}
+
+\bibitem{aguiar2007}
+Aguiar, M., \& Hurst, E. (2007). Life-cycle prices and production. \textit{American Economic Review}, 97(5), 1533--1559.
 
 \bibitem{arcidiacono2020}
 Arcidiacono, P., Ellickson, P. B., Mela, C. F., \& Singleton, J. D. (2020). The competitive effects of entry: Evidence from supercenter expansion. \textit{American Economic Journal: Applied Economics}, 12(3), 175--206.
 
 \bibitem{basker2009}
 Basker, E., \& Noel, M. (2009). The evolving food chain: Competitive effects of Wal-Mart's entry into the supermarket industry. \textit{Journal of Economics \& Management Strategy}, 18(4), 977--1009.
+
+\bibitem{broda2009}
+Broda, C., Leibtag, E., \& Weinstein, D. E. (2009). The role of prices in measuring the poor's living standards. \textit{Journal of Economic Perspectives}, 23(2), 77--97.
 
 \bibitem{courtemanche2012}
 Courtemanche, C., \& Carden, A. (2014). Competing with Costco and Sam's Club: Warehouse club entry and grocery prices. \textit{Southern Economic Journal}, 80(3), 565--585.
@@ -490,6 +602,9 @@ Frank, R. G., \& Salkever, D. S. (1997). Generic entry and the pricing of pharma
 
 \bibitem{ftc2024}
 Federal Trade Commission. (2024). \textit{Feeding America in a Time of Crisis: The United States Grocery Supply Chain and the COVID-19 Pandemic}. Washington, DC: FTC Staff Report.
+
+\bibitem{layard2008}
+Layard, R., Mayraz, G., \& Nickell, S. (2008). The marginal utility of income. \textit{Journal of Public Economics}, 92(8--9), 1846--1857.
 
 \bibitem{mta_gtfs}
 Metropolitan Transportation Authority. (2026). \textit{MTA New York City Transit GTFS Static Schedules: Subway, Bronx Bus, and Manhattan Bus} (accessed December 2026). New York, NY.
@@ -514,6 +629,9 @@ U.S. Census Bureau. (2023). \textit{2023 U.S. Gazetteer Files and Cartographic B
 
 \bibitem{tiger2023}
 U.S. Census Bureau. (2023). \textit{TIGER/Line Shapefiles 2023: Roads} (Bronx, New York, and Queens Counties, New York). Washington, DC: U.S. Department of Commerce.
+
+\bibitem{usdot_vot}
+U.S. Department of Transportation. (2016). \textit{Revised Departmental Guidance on Valuation of Travel Time in Economic Analysis}. Washington, DC: Office of the Secretary of Transportation.
 
 \end{thebibliography}
 

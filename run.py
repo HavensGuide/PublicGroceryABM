@@ -8,7 +8,8 @@ SITES = json.load(open('sites.json'))
 PARAMS = json.load(open('params.json'))
 GEO = json.load(open('geo.json'))     # shoreline-clipped polygons (geo.py)
 TT = json.load(open('travel.json'))   # street + transit travel times (network.py)
-MODES = ['network', 'straight']
+MODES = ['network', 'straight', 'legacy']    # base model on street+transit times; base on straight-line; stronger sorting
+PKEY = dict(network='base', straight='straight', legacy='legacy')
 DISCOUNTS = [0.0, 0.10, 0.20, 0.30, 0.40]
 CAPS = {'0.5': 0.5, '1': 1.0, '2': 2.0, 'none': math.inf}
 TRAVEL = ['low', 'middle', 'high']
@@ -28,6 +29,7 @@ out = dict(meta=dict(
                      walk_kmh=M.WALK_KMH, detour=M.DETOUR, transit_access_min=M.TRANSIT_ACCESS_MIN,
                      transit_kmh=M.TRANSIT_KMH, local_ref_km=M.LOCAL_REF_KM, size_cost_k=M.SIZE_COST_K)),
     sites={}, runs={})
+out['meta']['robust'] = __import__('robust_summary').summary()
 
 for skey, sd in SITES.items():
     out['sites'][skey] = dict(
@@ -44,9 +46,10 @@ for skey, sd in SITES.items():
         walk=[round(x[-1], 1) for x in TT[skey]['walk']],
         straight=[round(float(x), 1) for x in straight_mkt.tmin[::5, -1]])
     for mode, tv in [(m, t) for m in MODES for t in TRAVEL]:
-        P = PARAMS[mode][tv]
-        sdm = dict(sd, tmin=TT[skey]['best'] if mode == 'network' else None)
-        mkt = Market(sdm, dict(alpha=P['alpha'], beta=P['beta'], rho=P['rho'], delta0=P['delta0'], theta=P['theta']))
+        P = PARAMS[PKEY[mode]][tv]
+        sdm = dict(sd, tmin=TT[skey]['best'] if mode != 'straight' else None)
+        mkt = Market(sdm, dict(alpha=P['alpha'], beta=P['beta'], rho=P['rho'], delta0=P['delta0'], theta=P['theta'],
+                               spec='empirical' if P['spec'] == 'calibrated' else 'legacy', gamma=P['gamma'], phi=P['phi']))
         J = mkt.J
         cuts = [wq(mkt.income, mkt.w, q) for q in (0.2, 0.4, 0.6, 0.8)]
         quint = np.searchsorted(cuts, mkt.income)

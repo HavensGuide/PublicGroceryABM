@@ -75,7 +75,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <body>
 <header class="band"><div class="wrap">
 <h1>A city grocery store fills up long before it moves the market</h1>
-<p class="dek">An agent-based model of New York's two announced municipal grocery sites, built on the real stores, census tracts and incomes around them. Households choose where to buy their core basket, over real walking routes and the MTA's bus and subway schedules. Private stores reset prices every month to protect their profits. The city store sells the basket below the local price until it runs out of room.</p>
+<p class="dek">An agent-based model of New York's two announced municipal grocery sites, built on the real stores, census tracts and incomes around them. Households choose where to buy their core basket, over real walking routes and the MTA's bus and subway schedules. Private stores reset prices every month to protect their profits. The city store sells the basket below the local price until it runs out of room. Nobody is assumed to be more price-sensitive than anyone else: who uses the city store emerges from travel times and the value of each household's time.</p>
 <p class="note">Model results under stated assumptions, not forecasts. Every setting below is a scenario that has already been run.</p>
 </div></header>
 
@@ -90,7 +90,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
    <input type="range" id="disc" min="0" max="40" step="10" value="30" aria-label="Discount on the core basket"></div>
   <div class="ctrl"><span>Store capacity</span><div class="seg" id="c-cap"></div></div>
   <div class="ctrl"><span>How much shoppers mind travel</span><div class="seg" id="c-tv"></div></div>
-  <div class="ctrl"><span>Travel times from</span><div class="seg" id="c-mode"></div></div>
+  <div class="ctrl"><span>Model version</span><div class="seg" id="c-mode"></div></div>
   <div class="ctrl"><span>Shade the map by</span><div class="seg" id="c-view"></div></div>
   <div class="kpis" id="kpis"></div>
  </aside>
@@ -105,14 +105,14 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 </div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap">
-<h2>Small discounts hold rival prices down; deep ones push them up</h2>
+<h2>Small discounts reliably hold rival prices down; deep ones depend on how shoppers sort</h2>
 <p class="note" id="xnote"></p>
 <div class="chart" style="height:280px"><svg id="xover" role="img" aria-label="Rival price change within 1 km against the city store's discount, for both sites"></svg></div>
-<p class="prose" style="margin-top:10px">Two forces pull against each other. As a new competitor, the city store gives every nearby shopper one more good option, so rivals lose more customers if they raise prices and they trim their markups. A deep discount also pulls away the most price-sensitive shoppers, and the customers left at a rival care less about price, so the rival's best price rises. At small discounts the first force wins; somewhere around 20–30% the second takes over.</p>
+<p class="prose" style="margin-top:10px">Two forces pull against each other. As a new competitor, the city store gives every nearby shopper one more good option, so rivals lose more customers if they raise prices and they trim their markups. A deep discount can also pull away the most price-sensitive shoppers, leaving rivals with customers who care less about price, which pushes their best price up. In the base model, where sorting comes only from the value of time, the first force wins at every discount. Switch to <b>Stronger sorting</b>, which assumes lower-income households are much more price-sensitive, and deep discounts push rival prices up instead. Shopping data cannot yet say which is closer to the truth; see the robustness table below.</p>
 </div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap">
-<h2>What real travel times change</h2>
+<h2>How the model versions compare</h2>
 <p class="note" id="cmpnote"></p>
 <div class="scroll"><table class="stack" id="cmptable"></table></div>
 </div></section>
@@ -126,25 +126,32 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <section class="band"><div class="wrap">
 <h2>What the model finds</h2>
 <div class="findings">
- <div><h3>Capacity binds first</h3><p>At 30% off, with the middle travel setting and real travel times, households would want about 6,100 core baskets a month at Hunts Point, 1.6 times its capacity of about 3,900, and about 9,900 at La Marqueta, nearly six times its 1,750. Lines and stock-outs, not prices, end up rationing the discount.</p></div>
- <div><h3>Spillovers are close to zero</h3><p>Rival basket prices within 1 km move by about +0.1% at both sites. The store pulls away the most price-sensitive shoppers, and rivals answer by pricing for the ones who stay. Even an unlimited Walmart-style discounter moves rival prices only −0.1% to +0.2% here, against 1–1.2% in national studies of less crowded markets.</p></div>
- <div><h3>Hunts Point gets more for each public dollar</h3><p>With the planned capacity, households gain about $0.79 for each $1 of discount subsidy and waived rent at Hunts Point, against about $0.31 at La Marqueta, where the 9,000 sq ft store is swamped. In Hunts Point, the lowest-income fifth buys about 11% of its basket at the city store; the highest-income fifth buys about 3%.</p></div>
- <div><h3>Real routes shrink the store's reach</h3><p>On real streets the average household is 24 minutes from the Hunts Point store, not the 19 the straight-line estimate gave, because the Bruckner Expressway, rail yards and industrial blocks force detours. Midday buses are faster for only about a fifth of tracts. Demand there falls by a quarter, which shortens the lines and lifts the benefit per public dollar from $0.68 to $0.79.</p></div>
- <div><h3>Bigger stores hit rivals</h3><p>Removing the capacity limit at Hunts Point raises the average household gain from $3.00 to $5.20 a month. But 17 rival stores lose at least 15% of their basket sales, roughly where a thin-margin grocer stops covering its costs. With straight-line travel, 31 did.</p></div>
+ <div><h3>Capacity binds first</h3><p>At 30% off, with the middle travel setting, households would want about 5,900 core baskets a month at Hunts Point, 1.5 times its capacity of about 3,900, and about 7,300 at La Marqueta, more than four times its 1,750. Lines and stock-outs, not prices, end up rationing the discount.</p></div>
+ <div><h3>The best discount fills the store</h3><p>A 20% discount at Hunts Point brings demand to about 92% of capacity with no lines and returns $1.99 of household benefit per public dollar, against $0.97 at 30%. At La Marqueta the small store is full at 10%, which returns $1.93 against $0.57 at 30%. Beyond the point where the store fills, a deeper discount is mostly lost to waiting.</p></div>
+ <div><h3>Spillovers are small, and mostly downward</h3><p>Rival basket prices within 1 km of Hunts Point fall by about 0.7% at 10% off and 0.9% at 30%; at La Marqueta they barely move. Even an unlimited Walmart-style discounter moves rival prices only about 0.1% here, against 1–1.2% in national studies of less crowded markets.</p></div>
+ <div><h3>Lower-income households use it most</h3><p>At Hunts Point the lowest-income fifth buys about 10% of its basket at the city store, the highest-income fifth about 2%. That sorting emerges from time: the money value of travel time rises with income, so lower-income households are more willing to travel and wait for the saving.</p></div>
+ <div><h3>Real routes shrink the store's reach</h3><p>On real streets the average household is 24 minutes from the Hunts Point store, not the 19 a straight-line estimate gives, because the Bruckner Expressway, rail yards and industrial blocks force detours. Demand at 30% off is about 17% lower as a result.</p></div>
+ <div><h3>Bigger stores hit rivals</h3><p>Removing the capacity limit at Hunts Point raises the average household gain from $3.50 to $5.60 a month at 30% off. But 22 rival stores lose at least 15% of their basket sales, roughly where a thin-margin grocer stops covering its costs.</p></div>
 </div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<h2>How robust are these findings?</h2>
+<p class="note">Each finding re-checked after changing the model's assumptions and recalibrating: 120 versions with every uncertain assumption drawn at random, the 62 of those whose income gap in prices paid is closest to US scanner data, and 20 versions changing one assumption at a time. Hunts Point unless stated.</p>
+<div class="scroll"><table class="stack" id="robtable"></table></div>
 </div></section>
 
 <section class="band"><div class="wrap prose">
 <h2>How the model works</h2>
 <ul>
-<li><b>Households.</b> Each census tract within 2 km of the site is split into five income groups around its median household income (ACS 2023), with a within-tract spread of 0.8 in log income. Each group divides its monthly core basket among stores and an outside option (bodegas, online, stores farther away) by a nested logit choice. Shoppers weigh price, round-trip travel time and store size. Lower-income households are more price-sensitive, in proportion to the square root of income.</li>
+<li><b>Households.</b> Each census tract within 2 km of the site is split into five income groups around its median household income (ACS 2023), with a within-tract spread of 0.8 in log income. Each group divides its monthly core basket among stores and an outside option (bodegas, online, stores farther away) by a nested logit choice. Shoppers weigh price, travel time and store size. In the base model every household weighs a dollar the same way, and the money value of travel time is proportional to income, as in US Department of Transportation guidance (half the hourly wage for local personal travel). Higher-income households are therefore less willing to travel or wait for a saving, so sorting by income emerges rather than being assumed. The <b>Stronger sorting</b> version is the model's earlier form: lower-income households are assumed to be more price-sensitive, in proportion to the inverse square root of income, and everyone has the same travel aversion.</li>
 <li><b>Travel.</b> Walking follows Census TIGER/Line street centerlines at 4.8 km/h, with expressways and ramps removed, so the Bruckner Expressway, the Harlem River Drive and similar roads can only be crossed where streets pass over or under them. Transit uses the MTA's published schedules for the subway and Bronx and Manhattan buses on a weekday between 10 am and 2 pm. A ride costs the walk to the stop, half the time between buses or trains on that route (capped at 20 minutes), a 2-minute boarding penalty, the scheduled in-vehicle time and the walk from the stop, plus 2 minutes each way through a subway station. Transfers are allowed. Each trip takes whichever route, on foot or by transit, is fastest. The older straight-line estimate (4.8 km/h over 1.3× the straight-line distance, or a generic transit trip of 12 minutes plus 14 km/h) is kept for comparison.</li>
 <li><b>Private stores.</b> Every licensed food store of 2,000 to 80,000 sq ft within 3 km is in the model, excluding pharmacies, dollar stores, wholesalers and delivery depots. Smaller stores have higher unit costs. Each month, each store moves 40% of the way toward the price that maximizes its own profit, given everyone else's prices.</li>
 <li><b>The city store.</b> Each month it sets the basket price a fixed percentage below the demand-weighted price of private stores within 1.5 km, as the city's plan describes. Its capacity is its floor space times $700 of sales per sq ft per year, divided by a $300 basket. When demand exceeds capacity, a congestion cost (lines, empty shelves) rises until demand fits. The city's subsidy is the gap between the store's marginal cost and its discounted price, plus rent and property tax waived at $45 per sq ft per year.</li>
 <li><b>Benefit.</b> Household gains are compensating variation from the choice model, in dollars a month, split into the direct effect of the store and the spillover from rivals' price changes.</li>
 </ul>
 <h3>Calibration</h3>
-<p>For each travel setting and each travel-time method, three parameters are fitted, pooled across both sites. Price sensitivity matches a 15% price-cost margin for supermarkets: the FTC's 6–7% retailer profit plus the occupancy and overhead that a markup must cover. The outside option matches a 35% outside share of core-basket spending. Travel aversion matches an average one-way trip of 15, 9 or 5 minutes. Nesting (0.6) and the store-size preference (0.5) are fixed. The rival response to a Walmart-style entrant is a check, not a target.</p>
+<p>For each travel setting and each model version, three parameters are fitted, pooled across both sites. Price sensitivity matches a 15% price-cost margin for supermarkets: the FTC's 6–7% retailer profit plus the occupancy and overhead that a markup must cover. The outside option matches a 35% outside share of core-basket spending. Travel aversion matches an average one-way trip of 15, 9 or 5 minutes. Nesting (0.6) and the store-size preference (0.5) are fixed. Two checks are not targeted: the rival response to a Walmart-style entrant, and the gap in prices paid between richer and poorer households. US scanner data put that gap at about 1.1% per doubling-and-a-bit of income (0.011 per log unit), about a third of it from which stores people choose (Broda, Leibtag and Weinstein, 2009). Every version of the model overshoots that somewhat, mostly because richer and poorer tracts sit near different stores.</p>
 <div class="scroll"><table class="stack" id="calib"></table></div>
 <h3>Limits</h3>
 <ul>
@@ -175,9 +182,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 {
 const $=s=>document.querySelector(s);
 const st={site:'hunts_point',disc:30,cap:'1',tv:'middle',mode:'network',view:'save'};
-const OPT={site:[['hunts_point','Hunts Point'],['east_harlem','East Harlem']],cap:[['0.5','Half'],['1','As planned'],['2','Double'],['none','No limit']],tv:[['low','Little'],['middle','Some'],['high','A lot']],mode:[['network','Streets and transit'],['straight','Straight-line estimate']],view:[['save','Benefit per household'],['pub','City store share'],['tt','Minutes to city store']]};
+const OPT={site:[['hunts_point','Hunts Point'],['east_harlem','East Harlem']],cap:[['0.5','Half'],['1','As planned'],['2','Double'],['none','No limit']],tv:[['low','Little'],['middle','Some'],['high','A lot']],mode:[['network','Base model'],['legacy','Stronger sorting'],['straight','Straight-line travel']],view:[['save','Benefit per household'],['pub','City store share'],['tt','Minutes to city store']]};
 const VMAX={save:20,pub:40,tt:40};
-const ttv=()=>{const T=D.sites[st.site].tt;return st.mode==='network'?T.best:T.straight;};
+const ttv=()=>{const T=D.sites[st.site].tt;return st.mode==='straight'?T.straight:T.best;};
 const fmt=n=>n==null?'–':Math.round(n).toLocaleString('en-US');
 const usd=n=>n==null?'–':(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:0});
 const usd1=n=>n==null?'–':(n<0?'−$':'$')+Math.abs(n).toFixed(2);
@@ -217,13 +224,13 @@ function drawMap(){
     return `<circle data-s="${i}" cx="${x}" cy="${y}" r="${(2.2+Math.sqrt(s.sqft)/40).toFixed(1)}" fill="${col}" fill-opacity="${Math.abs(dp)<0.05?1:(0.35+0.65*o).toFixed(2)}" stroke="var(--ink)" stroke-width=".8"/>`}).join('');
   h+=`<g><circle cx="${sx}" cy="${sy}" r="11" fill="var(--mag)" stroke="var(--panel)" stroke-width="3"/><rect x="${sx-4}" y="${sy-4}" width="8" height="8" fill="var(--panel)"/></g>`;
   svg.innerHTML=h;
-  const ltxt={save:'Benefit per household a month',pub:'Share of basket bought at the city store',tt:st.mode==='network'?'Minutes to the city store, fastest of walking and transit':'Minutes to the city store, straight-line estimate'}[st.view];
+  const ltxt={save:'Benefit per household a month',pub:'Share of basket bought at the city store',tt:st.mode!=='straight'?'Minutes to the city store, fastest of walking and transit':'Minutes to the city store, straight-line estimate'}[st.view];
   const lmax={save:'$'+vmax+'+',pub:vmax+'%+',tt:vmax+'+ min'}[st.view];
   $('#maplegend').innerHTML=`<b>${S.site.name}</b><div class="ramp">${ltxt}</div><div class="ramp"><span>0</span><i style="background:linear-gradient(90deg,var(--land),${fillc||'var(--mag)'})"></i><span>${lmax}</span></div><div class="ramp"><span class="dot" style="background:var(--blue)"></span>rival cut price <span class="dot" style="background:var(--brown);margin-left:8px"></span>raised price <span class="dot" style="background:var(--panel);border:1px solid var(--ink);margin-left:8px"></span>no change</div>`;
 }
 
 function ttline(i){const T=D.sites[st.site].tt;
-  if(st.mode!=='network')return `${Math.round(T.straight[i])} min to the city store (straight-line estimate)`;
+  if(st.mode==='straight')return `${Math.round(T.straight[i])} min to the city store (straight-line estimate)`;
   const b=T.best[i],w=T.walk[i];return w-b>0.5?`${Math.round(b)} min to the city store by transit (${Math.round(w)} on foot)`:`${Math.round(w)} min walk to the city store`;}
 
 function tip(e){
@@ -289,7 +296,7 @@ function quint(){
 function table(){
   const ds=D.meta.discounts.map(x=>Math.round(x*100));
   const capTxt={'0.5':'half capacity','1':'planned capacity','2':'double capacity','none':'no capacity limit'}[st.cap];
-  $('#tablenote').textContent=`${D.sites[st.site].site.name}, ${capTxt}, ${OPT.tv.find(o=>o[0]===st.tv)[1].toLowerCase()} travel aversion, ${st.mode==='network'?'street and transit':'straight-line'} travel times. Public cost is the discount subsidy plus waived rent and property tax.`;
+  $('#tablenote').textContent=`${D.sites[st.site].site.name}, ${capTxt}, ${OPT.tv.find(o=>o[0]===st.tv)[1].toLowerCase()} travel aversion, ${mname()}. Public cost is the discount subsidy plus waived rent and property tax.`;
   $('#disctable').innerHTML='<thead><tr><th>Discount</th><th>Baskets served a month</th><th>Average benefit per household</th><th>Lowest-income fifth</th><th>Rival prices within 1 km</th><th>Public cost a month</th><th>Benefit per $1 of cost</th><th>Rivals losing 15%+</th></tr></thead><tbody>'+
     ds.map(d=>{const R=D.runs[key(d)],T=R.tot,c=T.subsidy_month+T.rent_waived_month,q0=(R.q[0].direct||0)+(R.q[0].spill||0);
       return `<tr class="${d===st.disc?'on':''}"><td>${d}%</td><td>${fmt(T.baskets)}</td><td>${usd1(T.cv_avg)}</td><td>${usd1(q0)}</td><td>${pct(T.rival_near)}</td><td>${usd(c)}</td><td>${c?'$'+(T.savings_month/c).toFixed(2):'–'}</td><td>${T.at_risk}</td></tr>`}).join('')+'</tbody>';
@@ -318,26 +325,33 @@ function crossover(){
   ends.forEach(e=>h+=`<text x="${W-Rm+8}" y="${e.y+4}" font-size="12" fill="${ink}" fill-opacity="${e.o}">${e.t}</text>`);
   svg.innerHTML=h;
   const capTxt={'0.5':'half capacity','1':'planned capacity','2':'double capacity','none':'no capacity limit'}[st.cap];
-  $('#xnote').textContent=`Change in rival basket prices within 1 km after 24 months, at each discount: ${capTxt}, ${OPT.tv.find(o=>o[0]===st.tv)[1].toLowerCase()} travel aversion, ${st.mode==='network'?'street and transit':'straight-line'} travel times. Solid line: the selected site.`;
+  $('#xnote').textContent=`Change in rival basket prices within 1 km after 24 months, at each discount: ${capTxt}, ${OPT.tv.find(o=>o[0]===st.tv)[1].toLowerCase()} travel aversion, ${mname()}. Solid line: the selected site.`;
+}
+
+const mname=()=>({network:'base model',legacy:'stronger sorting',straight:'base model with straight-line travel'})[st.mode];
+function robtable(){
+  const R=D.meta.robust,a=R.mc,b=R.mc_plausible,o=R.oat;
+  const rows=[['Demand exceeds capacity at 30% off','demand_over_cap_hp'],['… and at La Marqueta','demand_over_cap_eh'],['Best discount per public dollar is 10–20%','best_hp_10_20'],['… and 10% at La Marqueta','best_eh_10'],['20% beats 30% on benefit per public dollar','beats_20_30'],['A 10% discount lowers rival prices within 1 km','small_lowers'],['A 30% discount raises rival prices within 1 km','deep_raises'],['Eight public stores at market prices lower private prices','net0_lowers'],['… at 10% off','net10_lowers'],['… at 30% off','net30_lowers']];
+  $('#robtable').innerHTML=`<thead><tr><th>Finding</th><th>All ${a.n} random versions</th><th>${b.n} closest to scanner data</th><th>${o.n} one-at-a-time</th></tr></thead><tbody>`+rows.map(([t,k])=>`<tr><td>${t}</td><td>${a[k]}%</td><td>${b[k]}%</td><td>${o[k]}%</td></tr>`).join('')+`<tr><td>Rival price change within 1 km at 30% off (median, range)</td><td>${pct(a.hp30_median,1)} (${pct(a.hp30_lo,1)} to ${pct(a.hp30_hi,1)})</td><td>${pct(b.hp30_median,1)} (${pct(b.hp30_lo,1)} to ${pct(b.hp30_hi,1)})</td><td>${pct(o.hp30_median,1)} (${pct(o.hp30_lo,1)} to ${pct(o.hp30_hi,1)})</td></tr></tbody>`;
 }
 
 function cmp(){
   const S=D.sites[st.site],hh=S.tracts.map(t=>t.hh),tot=hh.reduce((a,b)=>a+b,0);
   const avg=a=>a.reduce((s,v,i)=>s+v*hh[i],0)/tot;
   const capTxt={'0.5':'half capacity','1':'planned capacity','2':'double capacity','none':'no capacity limit'}[st.cap];
-  $('#cmpnote').textContent=`${S.site.name} at ${st.disc}% off, ${capTxt}, ${OPT.tv.find(o=>o[0]===st.tv)[1].toLowerCase()} travel aversion: the same scenario with each way of measuring travel time.`;
+  $('#cmpnote').textContent=`${S.site.name} at ${st.disc}% off, ${capTxt}, ${OPT.tv.find(o=>o[0]===st.tv)[1].toLowerCase()} travel aversion: the same scenario in each model version.`;
   const row=(m)=>{const T=D.runs[key(st.disc,st.cap,m)].tot,W=D.runs[key(st.disc,'none',m)].tot,c=T.subsidy_month+T.rent_waived_month;
-    const t=m==='network'?S.tt.best:S.tt.straight,far=t.filter(x=>x>30).length;
-    return `<tr class="${m===st.mode?'on':''}"><td>${m==='network'?'Streets and transit':'Straight-line estimate'}</td><td>${Math.round(avg(t))} min</td><td>${far} of ${t.length}</td><td>${fmt(W.baskets)}</td><td>${fmt(T.baskets)}</td><td>${usd1(T.cv_avg)}</td><td>${c?'$'+(T.savings_month/c).toFixed(2):'–'}</td><td>${pct(T.rival_near)}</td><td>${T.at_risk}</td></tr>`;};
-  $('#cmptable').innerHTML='<thead><tr><th>Travel times</th><th>Average trip to the city store</th><th>Tracts over 30 min away</th><th>Baskets wanted</th><th>Baskets served</th><th>Average benefit per household</th><th>Benefit per $1 of cost</th><th>Rival prices within 1 km</th><th>Rivals losing 15%+</th></tr></thead><tbody>'+row('network')+row('straight')+'</tbody>';
+    const t=m==='straight'?S.tt.straight:S.tt.best,far=t.filter(x=>x>30).length;
+    return `<tr class="${m===st.mode?'on':''}"><td>${OPT.mode.find(o=>o[0]===m)[1]}</td><td>${Math.round(avg(t))} min</td><td>${far} of ${t.length}</td><td>${fmt(W.baskets)}</td><td>${fmt(T.baskets)}</td><td>${usd1(T.cv_avg)}</td><td>${c?'$'+(T.savings_month/c).toFixed(2):'–'}</td><td>${pct(T.rival_near)}</td><td>${T.at_risk}</td></tr>`;};
+  $('#cmptable').innerHTML='<thead><tr><th>Model version</th><th>Average trip to the city store</th><th>Tracts over 30 min away</th><th>Baskets wanted</th><th>Baskets served</th><th>Average benefit per household</th><th>Benefit per $1 of cost</th><th>Rival prices within 1 km</th><th>Rivals losing 15%+</th></tr></thead><tbody>'+row('network')+row('legacy')+row('straight')+'</tbody>';
 }
 
 function staticTables(){
-  const PM=D.meta.params,lab={low:'Little',middle:'Some',high:'A lot'},mlab={network:'Streets and transit',straight:'Straight-line'};
-  $('#calib').innerHTML='<thead><tr><th>Travel times</th><th>Travel aversion</th><th>Average trip target</th><th>Price-cost margin</th><th>Outside share</th><th>Price weight α</th><th>Travel weight β per minute</th><th>Rival response to a Walmart-style entrant</th></tr></thead><tbody>'+
-   Object.entries(PM).flatMap(([m,P])=>Object.entries(P).map(([k,p])=>[m,k,p])).map(([m,k,p])=>`<tr><td>${mlab[m]}</td><td>${lab[k]}</td><td>${p.travel_target} min</td><td>${(100*p.achieved.margin).toFixed(1)}%</td><td>${(100*p.achieved.outside).toFixed(1)}%</td><td>${p.alpha.toFixed(2)}</td><td>${p.beta.toFixed(3)}</td><td>${pct(100*p.achieved.walmart_rival_change,2)}</td></tr>`).join('')+'<tr><td>National studies</td><td></td><td></td><td></td><td></td><td></td><td></td><td>−1.0% to −1.2%</td></tr></tbody>';
+  const PM=D.meta.params,lab={low:'Little',middle:'Some',high:'A lot'},mlab={base:'Base model',legacy:'Stronger sorting',straight:'Straight-line travel'};
+  $('#calib').innerHTML='<thead><tr><th>Model version</th><th>Travel aversion</th><th>Average trip target</th><th>Price-cost margin</th><th>Outside share</th><th>Price weight α</th><th>Travel weight β per minute</th><th>Rival response to a Walmart-style entrant</th><th>Income gap in prices paid (per log income)</th></tr></thead><tbody>'+
+   Object.entries(PM).flatMap(([m,P])=>Object.entries(P).map(([k,p])=>[m,k,p])).map(([m,k,p])=>`<tr><td>${mlab[m]}</td><td>${lab[k]}</td><td>${p.travel_target} min</td><td>${(100*p.achieved.margin).toFixed(1)}%</td><td>${(100*p.achieved.outside).toFixed(1)}%</td><td>${p.alpha.toFixed(2)}</td><td>${p.beta.toFixed(3)}</td><td>${pct(100*p.achieved.walmart,2)}</td><td>${p.achieved.slope.toFixed(3)}</td></tr>`).join('')+'<tr><td>US evidence</td><td></td><td></td><td></td><td></td><td></td><td></td><td>−1.0% to −1.2%</td><td>0.011 (≈0.004 from store choice)</td></tr></tbody>';
   const A=D.meta.assumptions;
-  const rows=[['Core basket per household a month','$'+A.basket_dollars],['Store sales per sq ft a year (sets capacity)','$'+A.sales_per_sqft_yr],['Rent and property tax waived per sq ft a year','$'+A.rent_tax_per_sqft_yr],['Outside option price relative to store marginal cost',A.p_out.toFixed(2)+'×'],['Within-tract spread of log income',A.income_sigma],['Price sensitivity vs income (elasticity)',A.eta],['Walking speed on streets',D.meta.network.walk_kmh+' km/h'],['Transit wait','half the time between buses or trains, at most '+D.meta.network.wait_cap_min+' min'],['Boarding penalty and subway station access',D.meta.network.board_penalty_min+' min; '+D.meta.network.station_access_min+' min each way'],['Straight-line estimate: detour factor; transit access and speed',A.detour+'×; '+A.transit_access_min+' min, '+A.transit_kmh+' km/h'],['Radius for the "typical retail price"',A.local_ref_km+' km'],['Monthly price adjustment toward best response',Math.round(A.adjust*100)+'%']];
+  const rows=[['Core basket per household a month','$'+A.basket_dollars],['Store sales per sq ft a year (sets capacity)','$'+A.sales_per_sqft_yr],['Rent and property tax waived per sq ft a year','$'+A.rent_tax_per_sqft_yr],['Outside option price relative to store marginal cost',A.p_out.toFixed(2)+'×'],['Within-tract spread of log income',A.income_sigma],['Price sensitivity vs income','base: none; stronger sorting: income^−'+A.eta],['Money value of travel time vs income (base)','proportional to income'],['Walking speed on streets',D.meta.network.walk_kmh+' km/h'],['Transit wait','half the time between buses or trains, at most '+D.meta.network.wait_cap_min+' min'],['Boarding penalty and subway station access',D.meta.network.board_penalty_min+' min; '+D.meta.network.station_access_min+' min each way'],['Straight-line estimate: detour factor; transit access and speed',A.detour+'×; '+A.transit_access_min+' min, '+A.transit_kmh+' km/h'],['Radius for the "typical retail price"',A.local_ref_km+' km'],['Monthly price adjustment toward best response',Math.round(A.adjust*100)+'%']];
   $('#assump').innerHTML='<thead><tr><th>Assumption</th><th>Value</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'</tbody>';
 }
 
@@ -347,7 +361,7 @@ function init(){
   seg('site','site');seg('cap','cap');seg('tv','tv');seg('mode','mode');seg('view','view');
   $('#disc').addEventListener('input',e=>{st.disc=+e.target.value;render();});
   const fig=$('#fig');fig.addEventListener('mousemove',tip);fig.addEventListener('mouseleave',()=>$('#tip').style.display='none');fig.addEventListener('click',tip);
-  staticTables();render();
+  staticTables();robtable();render();
   const roMap=new ResizeObserver(()=>drawMap());roMap.observe($('#map'));
   const roLines=new ResizeObserver(()=>lines());roLines.observe(lineSvg);
   const roX=new ResizeObserver(()=>crossover());roX.observe($('#xover'));
