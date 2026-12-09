@@ -57,8 +57,6 @@
 \hrule height 1.2pt
 \vspace{1.0em}
 
-\textit{\small Revised December 2026: real street and transit travel times; who uses a public store now emerges from the value of time rather than an assumed income link; new analyses of discount rates, multi-store networks and robustness across 142 model versions. Earlier figures are superseded.}
-
 % --- EXECUTIVE ARGUMENT ---
 \section*{Executive Argument}
 
@@ -68,10 +66,10 @@ The case for public grocery provision should therefore be understood in two part
 
 Agent-based simulations of the two announced sites, built on real store locations, census incomes, and street and transit travel times, support five conclusions, each tested against 142 alternative versions of the model (Section~\ref{sec:robust}):
 \begin{enumerate}[leftmargin=1.5em, itemsep=0.1em]
-\item \textbf{Capacity binds first.} At the planned 30\% discount, desired demand is about 1.5 times planned capacity at Hunts Point and more than four times at La Marqueta.
-\item \textbf{The best discount is the one that fills the store}---about 20\% at Hunts Point and 10\% at La Marqueta. At Hunts Point, 20\% returns about \$2 of household benefit per public dollar, twice the return at 30\%.
-\item \textbf{A single store's effect on private prices is small}: nearby private prices fall by about 1\% at most in the base model, and move by no more than about 2\% either way in any plausible version.
-\item \textbf{A public network priced near the market lowers private prices, and more so as it grows}: with eight public stores in the Hunts Point area, private prices fall by about 0.6--1.1\%, benefiting every household, not only public-store shoppers.
+\item \textbf{Capacity binds first.} At the planned 30\% discount, both stores would face more demand than they can serve---several times more at La Marqueta.
+\item \textbf{The best discount is the one that fills the store}---about 20\% at Hunts Point and 10\% at La Marqueta---and at Hunts Point it delivers about twice the household benefit per public dollar of the planned discount.
+\item \textbf{A single store barely moves private prices}, in either direction, in every plausible version of the model.
+\item \textbf{A public network priced near the market lowers private prices, and more so as it grows}, benefiting every household, not only public-store shoppers.
 \item \textbf{The residual-demand risk is real but conditional.} If public stores draw away the most price-sensitive shoppers, private grocers may raise prices for those who remain---but in the model only if lower-income households are much more price-sensitive than shopping data suggest.
 \end{enumerate}
 
@@ -151,7 +149,7 @@ Which force dominates depends on how much more price-sensitive lower-income hous
 \addlegendentry{East Harlem, stronger sorting}
 \end{axis}
 \end{tikzpicture}
-\caption{Simulated change in demand-weighted private basket prices within 1~km of the municipal store after 24 months, by discount rate (planned capacity, middle travel aversion, street and transit travel times). Below the zero line, private grocers cut prices in response to the public store; above it, they raise them. Model outputs reported to one decimal place.}
+\caption{At Hunts Point the city store lowers nearby private prices at every discount in the base model; only under stronger sorting do deep discounts push them up. La Marqueta, too small for its market, barely moves them either way. Simulated change in demand-weighted private basket prices within 1~km of the municipal store after 24 months, by discount rate (planned capacity, middle travel aversion, street and transit travel times). Below the zero line, private grocers cut prices in response to the public store; above it, they raise them. Model outputs reported to one decimal place.}
 \label{fig:crossover}
 \end{figure}
 
@@ -251,7 +249,7 @@ Figure~\ref{fig:sd}(b) shows the risk discussed in Section~3. The parallel shift
 \node[left, font=\scriptsize, text=Brown] at (axis cs:0,1.36) {$P_1$};
 \end{groupplot}
 \end{tikzpicture}
-\caption{Illustrative supply-and-demand diagrams of public competition in a grocery market where private grocers have local pricing power (not drawn to the simulation's scale). Private grocers price where marginal revenue on the demand they face equals marginal cost. (a) A public network supplying $K$ baskets at public price $P_g$ removes those baskets from private demand, shifting private residual demand left from $D$ to $D-K$; the private price falls from $P_0$ to $P_1$, and falls further the larger $K$ is. (b) A small, deeply discounted public store that captures only the most price-sensitive shoppers truncates private residual demand ($D_{\text{res}}$); private grocers price for the shoppers who remain, and the private price rises from $P_0$ to $P_1$.}
+\caption{Public supply large enough to serve a broad cross-section of shoppers lowers private prices; a small, deeply discounted store that captures only the most price-sensitive shoppers can raise them. Illustrative supply-and-demand diagrams of public competition in a grocery market where private grocers have local pricing power (not drawn to the simulation's scale). Private grocers price where marginal revenue on the demand they face equals marginal cost. (a) A public network supplying $K$ baskets at public price $P_g$ removes those baskets from private demand, shifting private residual demand left from $D$ to $D-K$; the private price falls from $P_0$ to $P_1$, and falls further the larger $K$ is. (b) A small, deeply discounted public store that captures only the most price-sensitive shoppers truncates private residual demand ($D_{\text{res}}$); private grocers price for the shoppers who remain, and the private price rises from $P_0$ to $P_1$.}
 \label{fig:sd}
 \end{figure}
 
@@ -289,7 +287,7 @@ To test which panel describes New York neighborhoods, the agent-based model was 
 
 \vspace{0.3em}
 \pgfplotslegendfromname{netlegend}
-\caption{Simulated public grocery networks of 1, 2, 3, 4, 6 and 8 stores (points, left to right on each line), base model. Horizontal axis: share of all households' core-basket spending in the study area that goes to public stores. Vertical axis: change in demand-weighted basket prices at all private stores within 3~km after 24 months (middle travel aversion, street and transit travel times, Peninsula-sized stores at planned capacity).}
+\caption{The larger the public network, the further private prices fall, at every discount rate. Simulated public grocery networks of 1, 2, 3, 4, 6 and 8 stores (points, left to right on each line), base model. Horizontal axis: share of all households' core-basket spending in the study area that goes to public stores. Vertical axis: change in demand-weighted basket prices at all private stores within 3~km after 24 months (middle travel aversion, street and transit travel times, Peninsula-sized stores at planned capacity).}
 \label{fig:network}
 \end{figure}
 
@@ -526,7 +524,7 @@ Value of time only, $\gamma=1.26$ (rejected) & 0.083 & 22 & 3.9$\times$ & $+0.37
 \addlegendentry{Income gap above scanner data}
 \end{axis}
 \end{tikzpicture}
-\caption{Randomized robustness runs (120 versions). Whether a 30\% discount raises or lowers nearby private prices depends mostly on how much more price-sensitive lower-income households are assumed to be ($\gamma$; correlation 0.71). Most versions, and most of those closest to the scanner data, show private prices falling.}
+\caption{In most versions of the model, and most of those closest to the scanner data, a 30\% discount lowers nearby private prices; whether it raises them instead depends mostly on how much more price-sensitive lower-income households are assumed to be ($\gamma$; correlation 0.71). Randomized robustness runs, 120 versions.}
 \label{fig:robust}
 \end{figure}
 
@@ -601,6 +599,10 @@ The model's main uncertainty comes down to how much each income group trades mon
 \end{itemize}
 
 \textbf{Scale and timeline.} A study of this kind typically takes three to six months from design to results. Its cost would be a small fraction of operating one store: the model puts the Peninsula's public cost at a 30\% discount at about \$2.6 million a year, including waived rent and property tax. The agent-based model can simulate the survey beforehand to confirm the sample size needed. A low-cost pilot---a 100--200 person online choice experiment and a price audit at 15--20 stores near the Peninsula---can test the instruments first.
+
+% --- REVISION NOTE ---
+\section*{Revision Note}
+{\small This version (December 2026) replaces straight-line distances with real street and transit travel times; lets who uses a public store emerge from the value of time rather than an assumed link between income and price sensitivity; and adds analyses of discount rates, multi-store networks and robustness across 142 model versions. Figures in earlier versions are superseded.\par}
 
 % --- REFERENCES ---
 \begin{thebibliography}{99}
