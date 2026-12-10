@@ -1,5 +1,6 @@
 \documentclass[11pt, a4paper]{article}
 \usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{graphicx}
 \usepackage{fontspec}
 \usepackage[english]{babel}
 \setmainfont{Noto Sans}   % compiles with XeLaTeX or LuaLaTeX
@@ -151,6 +152,15 @@ Which force dominates depends on how much more price-sensitive lower-income hous
 \end{tikzpicture}
 \caption{At Hunts Point the city store lowers nearby private prices at every discount in the base model; only under stronger sorting do deep discounts push them up. La Marqueta, too small for its market, barely moves them either way. Simulated change in demand-weighted private basket prices within 1~km of the municipal store after 24 months, by discount rate (planned capacity, middle travel aversion, street and transit travel times). Below the zero line, private grocers cut prices in response to the public store; above it, they raise them. Model outputs reported to one decimal place.}
 \label{fig:crossover}
+\end{figure}
+
+Averages within 1~km hide a pattern across individual stores (Figure~\ref{fig:maps}). In the base model at Hunts Point, seven private stores cut prices; most lie within about half a kilometer of the city store and lose about a third of their basket sales, because the city store is a real alternative for all of their customers. Six stores farther out, mostly 1.5--2~km away, raise prices slightly, by 0.2\% at most. Their customers are not equally attached to them: some live next door and shop nowhere else, while others live between the two stores or already split their shopping. The city store draws away mostly the second group, leaving the captive neighbors, who are less likely to leave over a small increase. This is sorting by location rather than by income. Because the stores that cut are the ones most nearby households use, the sales-weighted effect is still a fall. At La Marqueta the city store is too small to matter beyond its immediate neighbors. Under stronger sorting, by contrast, most stores in both areas raise prices.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_maps.pdf}
+\caption{The city store's benefit is concentrated in the tracts closest to it. In the base model it cuts prices at its closest rivals and nudges a few farther ones up slightly; under stronger sorting most rivals raise prices. Simulated household benefit (compensating variation, dollars a month) by census tract, and change in each private store's basket price, after 24 months at a 30\% discount (planned capacity, middle travel aversion, street and transit travel times). Star: city store; dashed circle: the 1~km radius used for the averages in Figure~\ref{fig:crossover}; marker area scales with floor area. Price changes are binned because most are fractions of a percent. Stores that barely move changed by less than 0.05\%.}
+\label{fig:maps}
 \end{figure}
 
 The available evidence leans toward the base model. In US scanner data, households earning over \$100,000 pay about 2--3\% more than poorer households for identical goods, an income gradient of about 0.011 per log unit of income, of which roughly a third reflects which stores households choose \cite{broda2009}. The base model already produces a gradient of about 0.017, largely because richer and poorer tracts sit near different stores; versions that add a strong income link to price sensitivity overshoot the observed gradient by a factor of three to eight. Across 120 randomized versions of the model, a 30\% discount raises nearby private prices in 28\% of cases, and in 21\% of the versions closest to the scanner data (Section~\ref{sec:robust}). The residual-demand mechanism is therefore best treated as a risk to monitor rather than the expected outcome. In every version, the simulated private price effects of a single store are small relative to the direct relief it provides.

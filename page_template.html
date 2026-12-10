@@ -355,7 +355,14 @@ function staticTables(){
   $('#assump').innerHTML='<thead><tr><th>Assumption</th><th>Value</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'</tbody>';
 }
 
-function render(){if(!D)return;$('#discval').textContent=st.disc+'%';drawMap();kpis();demand();lines();quint();crossover();cmp();table();}
+function storeNote(){const R=D.runs[key()],dp=R.dp,n=dp.length,up=dp.filter(v=>v>=0.05).length,dn=dp.filter(v=>v<=-0.05).length;
+  let why='';
+  const close=dn===1?' The closest rival cuts because the city store is a real alternative for all its customers.':' The closest rivals cut because the city store is a real alternative for all their customers.';
+  if(dn&&up)why=st.mode==='legacy'?close+' Farther out, prices edge up because the city store draws away the lowest-income shoppers, assumed in this version to be the most price-sensitive, and leaves rivals with customers who care less about price.':close+' A rival farther out can edge up instead: the city store draws away its footloose customers, those living between the two stores or already splitting their shopping, and leaves its captive neighbors, who are less likely to leave over a small increase.'+(R.tot.rival_near<0?' Weighted by sales, prices within 1 km still fall, because the stores that cut are the ones most nearby households use.':'');
+  else if(up)why=' The city store draws away the shoppers most willing to switch, and rivals price for the customers who remain.';
+  else if(dn)why=' The city store is a real alternative for the customers of its closest rivals, so they cut.';
+  $('#status').textContent=`At this setting, ${dn} of ${n} rival stores ${dn===1?'cuts its':'cut their'} basket price, ${up} ${up===1?'raises':'raise'} it and ${n-dn-up} barely ${n-dn-up===1?'moves':'move'} (under 0.05% either way).`+why;}
+function render(){if(!D)return;$('#discval').textContent=st.disc+'%';drawMap();storeNote();kpis();demand();lines();quint();crossover();cmp();table();}
 
 function init(){
   seg('site','site');seg('cap','cap');seg('tv','tv');seg('mode','mode');seg('view','view');
