@@ -120,6 +120,15 @@ These are model results under stated assumptions, not forecasts.
 - Broda, Leibtag & Weinstein (2009), *Journal of Economic Perspectives*; Aguiar & Hurst (2007), *American Economic Review* (income gradient of prices paid)
 - US DOT, *Revised Departmental Guidance on Valuation of Travel Time* (2016); Layard, Mayraz & Nickell (2008), *Journal of Public Economics*
 
+## Website
+
+`site/` is a ready-to-host website: `index.html` is a short essay for general readers with figures (drawn by `site_figs.py`), and `simulation.html` and `explainer.html` are copies of the two interactive pages (made by `build_site.py`, which also points their links at each other). The three pages link to each other by relative address, so the folder works on any static host. `vercel.json` tells Vercel to serve `site/` with no build step: import the repository in Vercel and it deploys on every push.
+
+```
+python site_figs.py    # figures for the essay
+python build_site.py   # copy the two interactive pages into site/
+```
+
 ## Notebook
 
 `notebooks/model_notebook.py` is a [marimo](https://marimo.io) notebook that imports `model.py` and `scale.py` and runs them live:
