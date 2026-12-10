@@ -1,6 +1,9 @@
 # Public grocery store agent-based model
 
-**Interactive simulation:** https://havensguide.github.io/PublicGroceryABM/ · **How the model works:** https://havensguide.github.io/PublicGroceryABM/explainer.html · **Policy brief:** [PDF](The%20Public%20Grocery%20Store%20Is%20Not%20Enough%20Policy%20Brief%20and%20Agent-Based%20Model%20Documentation.pdf)
+- **[Interactive simulation](https://havensguide.github.io/PublicGroceryABM/)**: explore every scenario on a map of each site
+- **[How the model works](https://havensguide.github.io/PublicGroceryABM/explainer.html)**: a visual walk-through of the math, with numbers you can change
+- **[Policy brief (PDF)](The%20Public%20Grocery%20Store%20Is%20Not%20Enough%20Policy%20Brief%20and%20Agent-Based%20Model%20Documentation.pdf)**: the findings, methods and policy recommendations
+- **[Notebook](notebooks/model_notebook.py)**: a marimo notebook that runs the model live ([how to run it](#notebook))
 
 An agent-based model of New York City's two announced municipal grocery sites entering their local grocery markets:
 
