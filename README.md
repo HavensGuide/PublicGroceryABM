@@ -115,6 +115,20 @@ These are model results under stated assumptions, not forecasts.
 - Broda, Leibtag & Weinstein (2009), *Journal of Economic Perspectives*; Aguiar & Hurst (2007), *American Economic Review* (income gradient of prices paid)
 - US DOT, *Revised Departmental Guidance on Valuation of Travel Time* (2016); Layard, Mayraz & Nickell (2008), *Journal of Public Economics*
 
+## Notebook
+
+`notebooks/model_notebook.py` is a [marimo](https://marimo.io) notebook that imports `model.py` and `scale.py` and runs them live:
+
+1. **Run the model:** one city store at either site, with every scenario control, including a deeper discount for SNAP households and private store closures. It shows the summary figures, a map of benefit by tract and price change by store, price paths by distance and benefit by income fifth.
+2. **The equations, live:** pick a census tract and income fifth, and the notebook works through that household's utilities, choice shares, its grocer's best-response markup and its benefit, in its own numbers.
+3. **Networks and closures:** one to eight public stores around Hunts Point, with and without closures at a chosen margin.
+
+```
+pip install -r requirements.txt
+marimo edit notebooks/model_notebook.py   # edit and explore
+marimo run notebooks/model_notebook.py    # use it as an app, code hidden
+```
+
 ## Model explainer
 
 `explainer.html` is a self-contained interactive explainer of how the model works: travel times on the street and transit network, household agents, nested-logit choice and its link to kernel density estimation, best-response pricing, capacity rationing and welfare. A one-street toy town runs the same equations as `model.py` in the browser, and annotated formulas have numbers you can drag. Open it in any browser; it loads KaTeX and a web font from public CDNs for the equations.
