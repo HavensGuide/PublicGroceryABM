@@ -36,7 +36,7 @@ The accompanying policy brief, *The Public Grocery Store Is Not Enough*, is in t
 | `robust.py` | Robustness analysis; `python robust.py oat` and `python robust.py mc 120` write `robust_oat.json` and `robust_mc.json` |
 | `robust_summary.py` | Summarizes the robustness runs |
 | `build_page.py` | Embeds `data.json` into `page_template.html` to make `index.html` |
-| `maps.py` | Draws the brief's map figure (`fig_maps.pdf`): household benefit by tract and price change by private store, base model and stronger sorting, both sites; `python maps.py [discount] [capacity] [travel]`, default `0.30 1 middle` |
+| `maps.py` | Draws the brief's map figures: household benefit by tract and price change by private store, base model and stronger sorting. `fig_maps.pdf` shows both sites at one discount; `fig_maps_discount.pdf` shows Hunts Point at 0%, 20% and 40%; `python maps.py [discount] [capacity] [travel]`, default `0.30 1 middle` |
 | `page_template.html` | The page's source, without the data |
 | `data.json` | All scenario results, plus site, tract and store data |
 | `index.html` | The interactive results page (built, self-contained) |
@@ -65,7 +65,7 @@ python run.py
 python scale.py base   # optional: public network experiment (about 2.5 minutes each)
 python scale.py legacy
 python build_page.py
-python maps.py         # map figure for the brief
+python maps.py         # map figures for the brief
 ```
 
 `sites.json`, `geo.json`, `travel.json` and `params.json` are committed, so you can skip straight to `run.py` without downloading anything.
