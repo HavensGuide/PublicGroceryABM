@@ -63,14 +63,14 @@
 
 Public grocery stores can provide immediate relief from high food prices, but a small number of under-capacity locations cannot meaningfully discipline the private grocery market. The answer is not to abandon public provision; rather, it is to build sufficient public capacity across enough neighborhoods to become a meaningful alternative for a substantial share of grocery demand.
 
-The case for public grocery provision should therefore be understood in two parts: \textbf{immediate relief} and \textbf{structural competition over time}. A municipal store is valuable even if it does not lower prices at every private competitor. However, if the stated policy goal is to lower market-wide prices, the public option must be designed, capitalized, and funded as a retail network rather than a handful of symbolic pilot locations.
+The case for public grocery provision should therefore be understood in two parts: \textbf{immediate relief} and \textbf{structural competition over time}. A municipal store is valuable even if it does not lower prices at every private competitor. However, if the stated policy goal is to lower market-wide prices, the public option must be designed, capitalized, and funded as a retail network rather than a handful of symbolic pilot locations---and sited and paced so that it competes with private grocers rather than simply replacing them.
 
-Agent-based simulations of the two announced sites, built on real store locations, census incomes, and street and transit travel times, support five conclusions, each tested against 142 alternative versions of the model (Section~\ref{sec:robust}):
+Agent-based simulations of the two announced sites, built on real store locations, census incomes, and street and transit travel times, support five conclusions, tested against 142 alternative versions of the model (Section~\ref{sec:robust}) and, at network scale, against private store closures (Section~\ref{sec:exit}):
 \begin{enumerate}[leftmargin=1.5em, itemsep=0.1em]
 \item \textbf{Capacity binds first.} At the planned 30\% discount, both stores would face more demand than they can serve---several times more at La Marqueta.
-\item \textbf{The best discount is the one that fills the store}---about 20\% at Hunts Point and 10\% at La Marqueta---and at Hunts Point it delivers about twice the household benefit per public dollar of the planned discount.
+\item \textbf{The best discount is the one that fills the store}---about 20\% at Hunts Point and 10\% at La Marqueta---and at Hunts Point it delivers about twice the household benefit per public dollar of the planned discount. Once a store is full, a deeper discount for SNAP households alone steers it toward lower-income shoppers at no extra cost.
 \item \textbf{A single store barely moves private prices}, in either direction, in every plausible version of the model.
-\item \textbf{A public network priced near the market lowers private prices, and more so as it grows}, benefiting every household, not only public-store shoppers.
+\item \textbf{A public network lowers private prices only if private grocers can absorb the lost sales.} If grocers earn the 6--7\% margins the FTC reports, a large network priced near the market lowers prices across the area and closes few stores. At the industry's typical 1.7\%, dozens of stores close and prices among the survivors stop falling.
 \item \textbf{The residual-demand risk is real but conditional.} If public stores draw away the most price-sensitive shoppers, private grocers may raise prices for those who remain---but in the model only if lower-income households are much more price-sensitive than shopping data suggest.
 \end{enumerate}
 
@@ -214,6 +214,47 @@ Figure~\ref{fig:mapsdisc} shows how the picture around the Hunts Point store cha
 \label{fig:mapsdisc}
 \end{figure}
 
+\subsection{Targeting the Discount to SNAP Households}
+\label{sec:snap}
+
+A deeper discount for everyone is an expensive way to reach the lowest-income households. An alternative is a moderate posted discount for all shoppers plus a deeper one for households paying with SNAP benefits, applied at the register as EBT-linked incentive programs already do for fruit and vegetables \cite{fns_fini}. To test it, each household agent is split into SNAP and non-SNAP households using each tract's SNAP participation rate from the ACS (Table B22003): about 46\% of households in the Hunts Point study area and 21\% around La Marqueta receive SNAP \cite{acs2023}. Table~\ref{tab:snap} compares uniform and targeted designs at planned capacity.
+
+\begin{table}[H]
+\centering
+\caption{Uniform versus SNAP-targeted discounts at planned capacity (middle travel aversion). Benefit is compensating variation per household per month; SNAP share is the share of the city store's baskets bought by SNAP households. Rival prices are within 1~km after 24 months, base model / stronger sorting. $^\dagger$Planned design.}
+\label{tab:snap}
+\vspace{0.4em}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & \textbf{Discount:} & \multicolumn{4}{c}{\textbf{Benefit per household (\$/month)}} & \textbf{Public cost} & \textbf{SNAP} & \textbf{Rival prices} \\
+\cmidrule(lr){3-6}
+\textbf{Site} & \textbf{all / SNAP} & \textbf{SNAP} & \textbf{Lowest fifth} & \textbf{Others} & \textbf{All} & \textbf{(\$/month)} & \textbf{share} & \textbf{base / sorting} \\
+\midrule
+Hunts Point & 20\% / 20\% & 4.13 & 4.90 & 2.41 & 3.21 & 95,000 & 64\% & $-0.9\%$ / $-0.2\%$ \\
+ & 30\% / 30\%$^\dagger$ & 4.56 & 5.46 & 2.62 & 3.52 & 214,000 & 65\% & $-0.9\%$ / $+0.1\%$ \\
+ & 0\% / 20\% & 4.05 & 4.76 & 0.74 & 2.27 & 87,000 & 83\% & $-0.6\%$ / $+0.2\%$ \\
+ & 10\% / 30\% & 5.87 & 7.15 & 1.07 & 3.29 & 190,000 & 83\% & $-0.7\%$ / $+0.6\%$ \\
+ & 0\% / 30\% & 6.36 & 7.80 & 0.59 & 3.27 & 199,000 & 90\% & $-0.5\%$ / $+0.8\%$ \\
+\midrule
+East Harlem & 10\% / 10\% & 1.13 & 0.75 & 0.37 & 0.53 & 34,000 & 46\% & $0.0\%$ / $0.0\%$ \\
+ & 30\% / 30\%$^\dagger$ & 1.13 & 0.75 & 0.37 & 0.53 & 114,000 & 46\% & $0.0\%$ / $+0.1\%$ \\
+ & 0\% / 20\% & 1.97 & 1.25 & 0.10 & 0.50 & 56,000 & 81\% & $0.0\%$ / $+0.1\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four results stand out:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Targeting matters when the store is full.} Below capacity, a SNAP-only discount does no better for SNAP households than the same discount for everyone: at Hunts Point, 20\% for SNAP households alone gives them \$4.05 a month, against \$4.13 when everyone gets 20\%, at similar cost. Once the store is full, the discount structure decides who gets in. Replacing the planned 30\% for everyone with 30\% for SNAP households alone raises SNAP households' gain from \$4.56 to \$6.36 a month and the lowest-income fifth's from \$5.46 to \$7.80, at about 7\% lower public cost.
+\item \textbf{It is a transfer, not a larger pie.} Average benefit barely changes (\$3.27 against \$3.52), because the store sells the same number of baskets. Other households gain less, \$0.59 instead of \$2.62 a month, and SNAP households' share of the store's baskets rises from 65\% to 90\%.
+\item \textbf{At a full store, only the gap matters.} When capacity binds, raising every discount by the same amount buys nothing: queues absorb it. In the model, 10\% for everyone with 40\% for SNAP households gives exactly the same benefits as 0\% with 30\%, at \$305,000 a month instead of \$199,000.
+\item \textbf{Targeting concentrates the sorting risk.} A SNAP discount draws the households most likely to be price-sensitive. In the base model nearby private prices still fall, but by less. Under stronger sorting, a 30\% SNAP-only discount raises them by about 0.8\%, against 0.1\% for the uniform 30\% design.
+\end{itemize}
+
+At La Marqueta, which fills at a 10\% discount, the same logic applies: a 20\% SNAP-only discount nearly doubles SNAP households' gain relative to 10\% for everyone (\$1.97 against \$1.13), at about \$22,000 a month more. Two caveats apply. SNAP receipt is assigned within each tract from the lowest income fifth upward, since the ACS does not cross-tabulate it with the model's income fifths. And the model treats every SNAP household as able to use the discount; enrollment, stigma and how benefits are loaded will reduce take-up in practice.
+
 % --- SECTION 5 ---
 \section{Scaling Up: How a Public Network Can Lower Private Prices}
 \label{sec:network}
@@ -306,7 +347,7 @@ To test which panel describes New York neighborhoods, the agent-based model was 
 
 \vspace{0.3em}
 \pgfplotslegendfromname{netlegend}
-\caption{The larger the public network, the further private prices fall, at every discount rate. Simulated public grocery networks of 1, 2, 3, 4, 6 and 8 stores (points, left to right on each line), base model. Horizontal axis: share of all households' core-basket spending in the study area that goes to public stores. Vertical axis: change in demand-weighted basket prices at all private stores within 3~km after 24 months (middle travel aversion, street and transit travel times, Peninsula-sized stores at planned capacity).}
+\caption{If no private store closes, the larger the public network, the further private prices fall, at every discount rate. Simulated public grocery networks of 1, 2, 3, 4, 6 and 8 stores (points, left to right on each line), base model. Horizontal axis: share of all households' core-basket spending in the study area that goes to public stores. Vertical axis: change in demand-weighted basket prices at all private stores within 3~km after 24 months (middle travel aversion, street and transit travel times, Peninsula-sized stores at planned capacity).}
 \label{fig:network}
 \end{figure}
 
@@ -336,11 +377,46 @@ To test which panel describes New York neighborhoods, the agent-based model was 
 \end{tabular}
 \end{table}
 
-The simulations support the brief's central claim. In the base model, private prices fall further as the public network grows, at every discount rate: with eight public stores in the Hunts Point area, prices across all 105 private stores fall by 0.6\% at market prices and 1.1\% at a 30\% discount, and the resulting price spillover benefits every household, public-store shopper or not, by up to about \$2.50 a month. A single store moves prices across the area by only about 0.1\%. Discounts of 10--20\% are the most cost-effective at network scale, returning about \$2.10 to \$2.50 of household benefit per public dollar with four or more stores, against \$1.00 to \$1.30 at 30\%. Across the robustness analysis, eight stores at market prices lower private prices in every model version, and at 10\% off in 91\%.
+Holding the number of private stores fixed, the simulations support the brief's central claim. In the base model, private prices fall further as the public network grows, at every discount rate: with eight public stores in the Hunts Point area, prices across all 105 private stores fall by 0.6\% at market prices and 1.1\% at a 30\% discount, and the resulting price spillover benefits every household, public-store shopper or not, by up to about \$2.50 a month. A single store moves prices across the area by only about 0.1\%. Discounts of 10--20\% are the most cost-effective at network scale, returning about \$2.10 to \$2.50 of household benefit per public dollar with four or more stores, against \$1.00 to \$1.30 at 30\%. Across the robustness analysis, eight stores at market prices lower private prices in every model version, and at 10\% off in 91\%.
 
 Deep discounts are the exception. In the stronger-sorting version of the model, eight stores at 30\% off \emph{raise} private prices by about 1.2\%, and across randomized versions a 30\%-discount network lowers private prices in only about half of cases. A network built to compete is therefore most reliably effective with broad coverage and moderate pricing.
 
-Three cautions apply. First, the study area is fixed: eight stores within 2~km of Hunts Point is a very dense network, and at four or more stores most private grocers in the model lose 15\% or more of their core-basket sales. The model has no store exit or entry, so outcomes at that scale---closures, consolidation, or private stores repositioning toward goods the public stores do not sell---lie outside what it can predict. Second, private grocers respond only through ordinary price competition; selective price-matching on staples could make the competition effect stronger than modeled. Third, private price effects remain modest relative to the direct relief public stores deliver.
+Three cautions apply. First, the study area is fixed: eight stores within 2~km of Hunts Point is a very dense network, and at four or more stores most private grocers in the model lose 15\% or more of their core-basket sales. Section~\ref{sec:exit} lets those grocers close. Second, private grocers respond only through ordinary price competition; selective price-matching on staples could make the competition effect stronger than modeled. Third, private price effects remain modest relative to the direct relief public stores deliver.
+
+
+\subsection{When Private Stores Can Close}
+\label{sec:exit}
+
+The results above hold the number of private grocers fixed. In practice a grocer that loses a large share of its sales may close. To test this, each private store is given a fixed cost (rent, salaried labor, utilities) equal to its pre-opening operating profit minus a net profit margin $m$ times its revenue, so that every store just earns $m$ before the city store opens. A store that fails to cover its fixed cost for six consecutive months closes; at most one store closes per month, the one furthest below break-even, and each run lasts 48 months so that closures can finish. Three margins span the evidence: 1.7\%, FMI's average net profit for food retailers in 2024 \cite{fmi2024}; 6.5\%, the FTC figure the calibration uses \cite{ftc2024}; and 4\% in between. Closed stores leave every household's choice set, so the benefit measure counts lost access as well as price changes. Table~\ref{tab:exit} reports the Hunts Point network.
+
+\begin{table}[H]
+\centering
+\caption{Public networks around Hunts Point with and without private store closures (base model, middle travel aversion, 48 months). Rival prices are the demand-weighted change at private stores that remain open within 3~km; benefit is per household per month.}
+\label{tab:exit}
+\vspace{0.4em}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlrrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{No closures}} & \multicolumn{3}{c}{\textbf{6.5\% net margin}} & \multicolumn{3}{c}{\textbf{1.7\% net margin}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Stores} & \textbf{Discount} & \textbf{Rival prices} & \textbf{Benefit} & \textbf{Closed} & \textbf{Rival prices} & \textbf{Benefit} & \textbf{Closed} & \textbf{Rival prices} & \textbf{Benefit} \\
+\midrule
+1 & 10\% & $-0.10\%$ & \$1.75 & 1 & $-0.02\%$ & \$1.37 & 5 & $0.00\%$ & \$1.04 \\
+2 & 10\% & $-0.25\%$ & \$4.28 & 1 & $-0.17\%$ & \$3.91 & 8 & $-0.01\%$ & \$1.86 \\
+4 & 0\% & $-0.29\%$ & \$6.63 & 0 & $-0.29\%$ & \$6.63 & 13 & $+0.05\%$ & \$1.11 \\
+4 & 10\% & $-0.44\%$ & \$11.73 & 3 & $-0.36\%$ & \$11.19 & 21 & $+0.08\%$ & \$4.10 \\
+8 & 0\% & $-0.57\%$ & \$13.34 & 2 & $-0.39\%$ & \$12.06 & 20 & $+0.11\%$ & \$4.17 \\
+8 & 10\% & $-0.83\%$ & \$22.69 & 9 & $-0.29\%$ & \$18.30 & 41 & $+0.21\%$ & \$9.39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Closures change the network result. With FTC-level margins, private grocers absorb most of the lost sales: eight public stores at market prices close two of 105 private stores and still lower prices among the rest by 0.4\%. At the 1.7\% industry average, the same network closes 20 stores, and at a 10\% discount it closes 41. Prices among the survivors then rise slightly rather than fall, and the average household's benefit drops from \$22.69 to \$9.39 a month, because closures take away nearby options; 63\% of households lose their nearest private store. At 4\% the eight-store network at 10\% closes 22 stores and private prices barely move ($-0.05\%$).
+
+A single store triggers closures too. At Hunts Point at planned capacity and a 20--30\% discount, two (6.5\% margin), four (4\%) or seven (1.7\%) nearby private stores close, mostly within 1~km. The nearby price cut shrinks from about 0.9\% to 0.1\%, or turns into a rise of about 0.5\% at the thinnest margin, and average household benefit falls from \$3.20--\$3.50 to \$2.70--\$2.85 a month, or to \$1.33. No store closes around La Marqueta, which is too small to take enough sales from any one grocer.
+
+These results are stylized. Every store is assumed to earn the same margin before entry, owners cannot cut costs or change what they sell, and no new store opens. The logit benefit measure also values each closed store as a distinct option, which overstates the loss when a similar store survives nearby. Still, the direction is clear: a public network large enough to discipline prices is also large enough to push thin-margin grocers out, and whether it lowers prices for long depends on how much margin they have to give up. Networks should be phased in, sited where private supply is thin rather than among existing stores, and paired with monitoring of closures (Section~\ref{sec:proposal}).
 
 % --- SECTION 6 ---
 \section{Agent-Based Model (ABM) Architecture and Mathematical Formulation}
@@ -352,7 +428,7 @@ For each site $s \in \{\text{Hunts Point}, \text{East Harlem}\}$, the model inge
 \begin{equation}
 y_{t,i} = Y_t \exp(\sigma_Y z_i), \quad z \in \{-1.2816, -0.5244, 0.0, 0.5244, 1.2816\}
 \end{equation}
-with agent weight $w_{t,i} = H_t / 5$. On the supply side, the model incorporates all licensed retail food stores $j \in \{1,\dots,J\}$ from the New York State Department of Agriculture and Markets database within $3.0\text{ km}$ of the site having floor area $A_j \in [2{,}000,\; 80{,}000]\text{ sq ft}$, excluding pharmacies, dollar stores, convenience chains, wholesalers, and non-retail institutions \cite{nys_stores}. The municipal store is indexed as $j = J+1$ at the site coordinates with planned floor area $A_{J+1}$ ($20{,}000\text{ sq ft}$ at The Peninsula; $9{,}000\text{ sq ft}$ at La Marqueta).
+with agent weight $w_{t,i} = H_t / 5$. For the SNAP experiment (Section~\ref{sec:snap}), each agent is split into SNAP and non-SNAP households using the tract's SNAP participation rate $f_t$ (ACS Table B22003), filled from the lowest income fifth upward: in fifth $i = 1,\dots,5$ a share $\min(1, \max(0, 5f_t - i + 1))$ of households receive SNAP. SNAP households pay $p_{J+1}(1-e)$ at the city store, where $e$ is the extra discount. On the supply side, the model incorporates all licensed retail food stores $j \in \{1,\dots,J\}$ from the New York State Department of Agriculture and Markets database within $3.0\text{ km}$ of the site having floor area $A_j \in [2{,}000,\; 80{,}000]\text{ sq ft}$, excluding pharmacies, dollar stores, convenience chains, wholesalers, and non-retail institutions \cite{nys_stores}. The municipal store is indexed as $j = J+1$ at the site coordinates with planned floor area $A_{J+1}$ ($20{,}000\text{ sq ft}$ at The Peninsula; $9{,}000\text{ sq ft}$ at La Marqueta).
 
 \subsection{Door-to-Door Travel Times over Street and Transit Networks}
 One-way travel time $\tau_{t,j}$ (in minutes) from each tract's internal point to each store is the shortest path through a combined walking and transit network:
@@ -404,6 +480,8 @@ Upon opening, the simulation runs for $M = 24$ monthly time steps. In each month
 \item \textbf{Physical Capacity and Congestion Rationing:} The municipal store's physical throughput capacity is $K = (A_{J+1} \times \$700/\text{sq ft/yr}) / (12 \times \$300/\text{basket})$. Whenever unconstrained demand at $\lambda_{J+1} = 0$ exceeds $K$, the model solves via bisection for the minimum congestion disutility $\lambda_{J+1}^{(m)} > 0$ (representing queues, stock-outs, and crowding) such that $Q_{J+1}(\lambda_{J+1}^{(m)}) = K$.
 \item \textbf{Dynamic Price Adjustment:} Private grocers adjust their prices partway ($\gamma_{\text{adj}} = 0.40$) toward their static best response: $p_j^{(m+1)} = p_j^{(m)} + 0.40 ( p_j^{\text{BR}}(p^{(m)}) - p_j^{(m)} )$ for $j = 1,\dots,J$.
 \end{enumerate}
+
+\textbf{Store exit.} In the closure experiment (Section~\ref{sec:exit}), private store $j$ has fixed cost $F_j = \max\big(0,\ (p_j^{(0)} - c_j) Q_j^{(0)} - m\, p_j^{(0)} Q_j^{(0)}\big)$, where $m$ is the net profit margin. A store with $(p_j^{(m)} - c_j) Q_j^{(m)} < F_j$ for six consecutive months closes; at most one store closes per month, the one with the largest shortfall relative to $F_j$, and closed stores are removed from every choice set. These runs last 48 months.
 
 \textbf{Network extension.} The multi-store experiment of Section~\ref{sec:network} appends public stores $J+1, \dots, J+N$, each with floor area $20{,}000\text{ sq ft}$, the same pricing rule and its own congestion penalty, solved store by store within each month by repeated bisection until all public stores are within capacity. Additional store locations are chosen greedily among tract internal points to minimize household-weighted travel time to the nearest public store, holding the announced site fixed. With one public store, the extension reproduces the main model's results.
 
@@ -556,7 +634,7 @@ The robustness analysis sorts the findings into two groups. The \textbf{discount
 \section{Key Simulation Findings and Policy Implications}
 \label{sec:findings}
 
-Evaluating the 360-scenario simulation grid (2 sites $\times$ 5 discounts $\times$ 4 capacity multipliers $\times$ 3 travel settings $\times$ 3 model versions), the network experiment, and the robustness analysis yields six primary conclusions. Unless stated otherwise, figures use the base model, middle travel aversion, and a 30\% discount.
+Evaluating the 360-scenario simulation grid (2 sites $\times$ 5 discounts $\times$ 4 capacity multipliers $\times$ 3 travel settings $\times$ 3 model versions), the network, store-closure and SNAP experiments, and the robustness analysis yields eight primary conclusions. Unless stated otherwise, figures use the base model, middle travel aversion, and a 30\% discount.
 
 \begin{enumerate}[leftmargin=1.5em]
 \item \textbf{Capacity binds long before market prices move.} Desired demand at Hunts Point (about 5,900 baskets/month) is $1.5\times$ its planned capacity (3,900), while demand at La Marqueta (7,300) is $4.2\times$ its capacity (1,750). Congestion erodes much of the posted discount for shoppers who must wait or face stock-outs.
@@ -564,11 +642,13 @@ Evaluating the 360-scenario simulation grid (2 sites $\times$ 5 discounts $\time
 \item \textbf{A single store's price spillovers are small.} Nearby private prices at Hunts Point fall by 0.5--0.9\% across discount rates; at La Marqueta they barely move. A 10\% discount lowers nearby private prices in 95\% of model versions.
 \item \textbf{Lower-income households use the store most.} The lowest-income fifth buys about 10\% of its core basket at the Hunts Point store, against about 2\% for the highest-income fifth, a pattern that emerges from the value of time.
 \item \textbf{Real travel times shrink the store's reach.} Street and transit routes raise the average trip to the Hunts Point store from 19 to 24 minutes and put 5 of 37 tracts more than 30 minutes away. Removing the capacity constraint at Hunts Point raises average household benefits from \$3.50 to \$5.60 per month, while 22 private stores lose core-basket volume of 15\% or more---a threshold at which thin-margin grocers face heightened risk of closure.
-\item \textbf{Scale lowers private prices.} With eight public stores in the Hunts Point area, private prices fall by 0.6\% at market prices and 1.1\% at 30\% off in the base model. At market prices or 10\% off, this holds in more than 90\% of model versions; at 30\% off it depends on how strongly shoppers sort.
+\item \textbf{Scale lowers private prices if no grocer closes.} With eight public stores in the Hunts Point area, private prices fall by 0.6\% at market prices and 1.1\% at 30\% off in the base model. At market prices or 10\% off, this holds in more than 90\% of model versions; at 30\% off it depends on how strongly shoppers sort.
+\item \textbf{Thin margins turn competition into closures.} When private grocers can close, the network result depends on their margins. At 6.5\%, eight stores at market prices close two of 105 private stores and still lower the rest's prices by 0.4\%. At the industry's typical 1.7\%, 20 to 41 stores close, prices among the survivors stop falling, and the average household's benefit at a 10\% discount falls from \$22.69 to \$9.39 a month.
+\item \textbf{Targeting directs a full store, not a larger one.} At Hunts Point, a 30\% discount for SNAP households alone, instead of for everyone, raises the lowest-income fifth's gain from \$5.46 to \$7.80 a month at slightly lower cost, while other households gain less; under stronger sorting it also raises nearby private prices more.
 \end{enumerate}
 
 \subsection*{Limitations and Structural Caveats}
-These findings reflect simulation outputs under explicit structural assumptions rather than causal empirical forecasts. First, private retailers in the model compete solely through static-myopic price adjustments on a single composite core basket; loss-leader price matching on staple items or uniform chain-wide pricing could alter spillover magnitudes. Second, congestion disutility represents a pessimistic rationing mechanism; per-household purchase quotas or membership registration could preserve consumer surplus without queue losses. Third, travel times are for a weekday midday trip from each tract's internal point to the store; they ignore evening and weekend service, crowding, carrying groceries, and the return trip. Fourth, the model has no store entry or exit, which matters most for the larger simulated networks. Fifth, the income link to price sensitivity cannot be identified from public data; the scanner-data gradient constrains it only loosely. Sixth, capacity, rent, basket size, and the outside-option share are assumptions rather than measurements, varied in the robustness analysis. Seventh, the level of travel aversion is fitted to an assumed average trip length and implies a cost of travel several times the USDOT value of time (Section~\ref{sec:calib}); weaker attachment to nearby stores would widen catchments and strengthen competitive effects.
+These findings reflect simulation outputs under explicit structural assumptions rather than causal empirical forecasts. First, private retailers in the model compete solely through static-myopic price adjustments on a single composite core basket; loss-leader price matching on staple items or uniform chain-wide pricing could alter spillover magnitudes. Second, congestion disutility represents a pessimistic rationing mechanism; per-household purchase quotas or membership registration could preserve consumer surplus without queue losses. Third, travel times are for a weekday midday trip from each tract's internal point to the store; they ignore evening and weekend service, crowding, carrying groceries, and the return trip. Fourth, store exit is modeled only in stylized form (a uniform pre-entry margin, no cost-cutting or repositioning) and new private entry not at all; these matter most for the larger simulated networks. Fifth, the income link to price sensitivity cannot be identified from public data; the scanner-data gradient constrains it only loosely. Sixth, capacity, rent, basket size, and the outside-option share are assumptions rather than measurements, varied in the robustness analysis. Seventh, the level of travel aversion is fitted to an assumed average trip length and implies a cost of travel several times the USDOT value of time (Section~\ref{sec:calib}); weaker attachment to nearby stores would widen catchments and strengthen competitive effects.
 
 % --- SECTION 10 ---
 \section{A Progressive Policy Framework and Evaluation Standard}
@@ -577,8 +657,8 @@ A progressive grocery strategy should reject a false choice between immediate ho
 
 \begin{itemize}[leftmargin=1.5em]
 \item \textbf{Size the discount to the store.} Set the posted basket discount so that expected demand roughly matches each store's throughput capacity---in the model, about 20\% at a Peninsula-sized store and about 10\% at a 9,000~sq~ft store---and adjust it as observed sales and queues come in.
-\item \textbf{Compete broadly, target deeply.} A moderate posted discount competes for the typical shopper and reliably pressures private prices; deeper relief for the lowest-income households can be layered on through means-tested discounts at the register rather than a deep discount for everyone.
-\item \textbf{Grow coverage, not just depth.} Additional stores sited to minimize travel time extend relief to more households and strengthen competitive pressure on private grocers.
+\item \textbf{Compete broadly, target deeply.} A moderate posted discount competes for the typical shopper and reliably pressures private prices. Where a store is full, a deeper discount for SNAP households at the register, rather than a deep discount for everyone, steers it toward lower-income households at no extra cost (Section~\ref{sec:snap}).
+\item \textbf{Grow coverage, but watch for closures.} Additional stores extend relief to more households and strengthen competitive pressure on private grocers, but at thin margins they can close the grocers they are meant to discipline (Section~\ref{sec:exit}). Phase networks in, favor sites where private supply is thin, and track closures as closely as prices.
 \item \textbf{Measure the sorting risk.} Whether deep discounts invite private grocers to raise prices depends on how strongly shoppers sort, which public data cannot yet settle. Price tracking at nearby private stores before and after opening would answer it directly, and a pre-opening household choice study (Section~\ref{sec:proposal}) can answer much of it before the first store opens.
 \end{itemize}
 
@@ -591,7 +671,7 @@ Municipal stores should also be tied to transparent performance metrics:
 \item \textbf{Market Structure and Full Fiscal Accounting:} Monitoring of private competitor pricing, promotional activity, and store entry or exit, paired with transparent accounting of total public cost per household served (including capital outlays, operating subsidies, waived property taxes, and municipal real estate).
 \end{itemize}
 
-\textbf{Conclusion.} The strongest case for public grocery stores is that food is a basic necessity and public provision can deliver immediate affordability without requiring a commercial profit margin. However, if New York City also intends for public grocers to discipline private supermarket prices, a handful of capacity-constrained stores will not suffice: a single store moves prices across its neighborhood by about a tenth of a percent. Achieving market-wide competitive pressure requires building a well-capitalized, multi-neighborhood public grocery network at a scale commensurate with urban food demand, priced to compete for ordinary shoppers, with deeper relief targeted to the households that need it most.
+\textbf{Conclusion.} The strongest case for public grocery stores is that food is a basic necessity and public provision can deliver immediate affordability without requiring a commercial profit margin. However, if New York City also intends for public grocers to discipline private supermarket prices, a handful of capacity-constrained stores will not suffice: a single store moves prices across its neighborhood by about a tenth of a percent. Achieving market-wide competitive pressure requires building a well-capitalized, multi-neighborhood public grocery network at a scale commensurate with urban food demand, priced to compete for ordinary shoppers, with deeper relief targeted to the households that need it most. Because grocers' margins are thin, such a network must be phased in and monitored: the same scale that disciplines prices can also close the stores it competes with.
 
 % --- SECTION 11: PROPOSAL ---
 \clearpage
@@ -646,6 +726,12 @@ Cremer, H., Marchand, M., \& Thisse, J.-F. (1989). The public firm as an instrum
 \bibitem{defraja1989}
 De Fraja, G., \& Delbono, F. (1989). Alternative strategies of a public enterprise in oligopoly. \textit{Oxford Economic Papers}, 41(2), 302--311.
 
+\bibitem{fmi2024}
+FMI -- The Food Industry Association. (2025). \textit{Food Industry Facts: Average Net Profit for Food Retailers, 2024}. Arlington, VA. \url{https://www.fmi.org/our-research/food-industry-facts}
+
+\bibitem{fns_fini}
+U.S. Department of Agriculture, Food and Nutrition Service. (2019). \textit{The Evaluation of Food Insecurity Nutrition Incentives (FINI): Interim Report}. Alexandria, VA.
+
 \bibitem{frank1997}
 Frank, R. G., \& Salkever, D. S. (1997). Generic entry and the pricing of pharmaceuticals. \textit{Journal of Economics \& Management Strategy}, 6(1), 75--90.
 
@@ -671,7 +757,7 @@ Office of the Mayor of New York City. (2026, July 27). \textit{Mayor Mamdani Unv
 New York State Department of Agriculture and Markets. (2026). \textit{Retail Food Stores Database} (Dataset 9a8c-vfzj). Albany, NY: NY Open Data.
 
 \bibitem{acs2023}
-U.S. Census Bureau. (2024). \textit{American Community Survey 2019--2023 5-Year Summary File} (Tables B11001 and B19013). Washington, DC: U.S. Department of Commerce.
+U.S. Census Bureau. (2024). \textit{American Community Survey 2019--2023 5-Year Summary File} (Tables B11001, B19013 and B22003). Washington, DC: U.S. Department of Commerce.
 
 \bibitem{gaz2023}
 U.S. Census Bureau. (2023). \textit{2023 U.S. Gazetteer Files and Cartographic Boundary Files: New York Census Tracts}. Washington, DC: U.S. Department of Commerce.

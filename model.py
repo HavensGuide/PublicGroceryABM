@@ -89,6 +89,26 @@ class Market:
         self.local = self.store_d[:self.J] <= LOCAL_REF_KM
         self.sales_sqft = params.get('sales_sqft', SALES_PER_SQFT_YR)
         self.cap_base = site['sqft'] * self.sales_sqft / 12 / BASKET_DOLLARS
+        self.pub_bonus = None                 # per-agent utility bonus at the city store (targeted discounts)
+        self.snap = np.zeros(len(self.w), bool)
+        if params.get('snap_split'):
+            self._split_snap([t.get('snap', 0.0) for t in tr])
+
+    def _split_snap(self, snap_share):
+        """Split each tract x income-fifth agent into SNAP and non-SNAP households. A tract's SNAP share
+        (ACS B22003) is filled from its lowest income fifth upward: fifth q receives min(1, max(0, 5f - q))."""
+        f = np.asarray(snap_share, float)[self.agent_tract]
+        q = np.tile(np.arange(5), len(self.w) // 5)
+        g = np.clip(5 * f - q, 0, 1)
+        idx = np.repeat(np.arange(len(self.w)), 2)
+        flag = np.tile([True, False], len(self.w))
+        w = np.where(flag, self.w[idx] * g[idx], self.w[idx] * (1 - g[idx]))
+        keep = w > 0
+        idx, flag, w = idx[keep], flag[keep], w[keep]
+        self.w, self.snap = w, flag
+        self.income, self.alpha_rel, self.beta_rel = self.income[idx], self.alpha_rel[idx], self.beta_rel[idx]
+        self.agent_tract, self.tmin = self.agent_tract[idx], self.tmin[idx]
+        self.agent_quint = q[idx]
 
     # ---- demand
     def utilities(self, prices, open_mask, extra=None):
@@ -97,6 +117,8 @@ class Market:
              + self.p['theta'] * np.log(self.sqft / 10000)[None, :])
         if extra is not None:
             v = v + extra[None, :]
+        if self.pub_bonus is not None:
+            v[:, self.J] = v[:, self.J] + self.pub_bonus
         v = np.where(open_mask[None, :], v, -np.inf)
         return v, a
 
@@ -164,19 +186,32 @@ def walmart_check(mkt, gap=0.10):
     return float(np.average(rival, weights=q0[:mkt.J]))
 
 
-def simulate(mkt, discount, cap_mult):
+def simulate(mkt, discount, cap_mult, snap_extra=0.0, exit_net=None, persist=6, months=MONTHS):
+    """24 months after the city store opens.
+    snap_extra: extra discount, as a share of the posted price, for SNAP households (needs snap_split agents).
+    exit_net: if set, private stores can close. Each store's fixed cost is its baseline variable profit minus
+    exit_net x baseline revenue (exit_net = net profit margin); a store that fails to cover it for `persist`
+    consecutive months closes, at most one store a month (the one furthest under water)."""
+    mkt.pub_bonus = None
     open0, p0, s0, q0, ls0 = baseline(mkt)
     J = mkt.J
     scale = BASKET_DOLLARS / float(np.average(p0[:J], weights=q0[:J]))   # $ per price-index unit
     cap = mkt.cap_base * cap_mult
     open1 = np.ones(J + 1, bool)
     cost_pub = mkt.cost[J]          # same marginal cost as a private store; rent/tax waiver counted separately
+    a_agent = mkt.p['alpha'] * mkt.alpha_rel
+    snapw = mkt.snap.astype(float) * snap_extra
+    if exit_net is not None:
+        fixed = np.maximum(0.0, (p0[:J] - mkt.cost[:J]) * q0[:J] - exit_net * p0[:J] * q0[:J])
+        under = np.zeros(J, int)
+    closed = []
     prices = p0.copy()
     q = q0.copy()
     series = []
     lam = 0.0
-    for month in range(1, MONTHS + 1):
+    for month in range(1, months + 1):
         prices[J] = (1 - discount) * mkt.typical_price(prices, q)
+        mkt.pub_bonus = a_agent * prices[J] * snapw if snap_extra else None
         # congestion: smallest lam >= 0 with public demand <= capacity
         extra = np.zeros(J + 1)
         def pub_q(l):
@@ -197,22 +232,36 @@ def simulate(mkt, discount, cap_mult):
         rival = prices[:J] / p0[:J] - 1
         bands = {}
         for lab, a, b in (('0-0.5', 0, .5), ('0.5-1', .5, 1), ('1-2', 1, 2), ('2-3', 2, 3.01)):
-            m = (mkt.store_d[:J] >= a) & (mkt.store_d[:J] < b)
+            m = (mkt.store_d[:J] >= a) & (mkt.store_d[:J] < b) & open1[:J]
             bands[lab] = float(np.average(rival[m], weights=q0[:J][m])) * 100 if m.any() else None
-        subsidy = q[J] * max(0.0, cost_pub - prices[J]) * scale
+        p_agent = prices[J] * (1 - snapw)
+        subsidy = float((mkt.w * s[:, J] * np.maximum(0.0, cost_pub - p_agent)).sum()) * scale
         series.append(dict(m=month, bands=bands, util=float(q[J] / cap) if np.isfinite(cap) else None,
-                           pub_q=float(q[J]), subsidy=float(subsidy), queue=float(lam)))
-        # private stores adjust toward best response for next month
-        prices[:J] = prices[:J] + ADJUST * (br[:J] - prices[:J])
+                           pub_q=float(q[J]), subsidy=subsidy, queue=float(lam), open=int(open1[:J].sum())))
+        if exit_net is not None:
+            prof = (prices[:J] - mkt.cost[:J]) * q[:J]
+            short = open1[:J] & (prof < fixed)
+            under = np.where(short, under + 1, 0)
+            cand = np.flatnonzero(under >= persist)
+            if len(cand):
+                j = int(cand[np.argmax((fixed[cand] - prof[cand]) / np.maximum(fixed[cand], 1e-12))])
+                open1[j] = False; under[j] = 0; closed.append((month, j))
+        # open private stores adjust toward best response for next month; closed stores keep their last price
+        prices[:J] = np.where(open1[:J], prices[:J] + ADJUST * (br[:J] - prices[:J]), prices[:J])
 
-    # final welfare (at month-24 prices)
+    # final welfare (at month-24 prices, after any closures)
     s1, a1, ls1 = mkt.shares(prices, open1, extra)
-    a_agent = a1[:, 0]
-    cv_total = (ls1 - ls0) / a_agent * scale                          # $/household/month
-    _, _, ls_sp = mkt.shares(prices, open0)                           # same prices, public store absent
-    cv_spill = (ls_sp - ls0) / a_agent * scale
+    a_agent1 = a1[:, 0]
+    cv_total = (ls1 - ls0) / a_agent1 * scale                          # $/household/month
+    open_sp = open1.copy(); open_sp[J] = False
+    bonus, mkt.pub_bonus = mkt.pub_bonus, None
+    _, _, ls_sp = mkt.shares(prices, open_sp)                          # same prices and closures, no public store
+    mkt.pub_bonus = bonus
+    cv_spill = (ls_sp - ls0) / a_agent1 * scale
     cv_direct = cv_total - cv_spill
     q1 = (mkt.w[:, None] * s1).sum(0)
+    mkt.pub_bonus = None
     return dict(p0=p0, p1=prices, q0=q0, q1=q1, cv_total=cv_total, cv_spill=cv_spill,
                 cv_direct=cv_direct, series=series, scale=scale, cap=cap,
-                pub_share_agent=s1[:, J], queue=lam, cost_pub=cost_pub)
+                pub_share_agent=s1[:, J], queue=lam, cost_pub=cost_pub,
+                open=open1.copy(), closed=closed)

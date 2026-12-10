@@ -59,7 +59,9 @@ class NetMarket(Market):
         self.cap_each = PUB_SQFT * self.sales_sqft / 12 / M.BASKET_DOLLARS
 
 
-def run(mkt, discount):
+def run(mkt, discount, exit_net=None, persist=6, months=None):
+    """exit_net: private stores may close, as in model.simulate (fixed cost = baseline variable profit
+    minus exit_net x baseline revenue; closes after `persist` months under water, one a month)."""
     J, P = mkt.J, mkt.P
     n = J + P
     open0 = np.r_[np.ones(J, bool), np.zeros(P, bool)]
@@ -70,7 +72,11 @@ def run(mkt, discount):
     open1 = np.ones(n, bool)
     prices, q, lam = p0.copy(), q0.copy(), np.zeros(n)
     pub = np.arange(J, n)
-    for month in range(M.MONTHS):
+    if exit_net is not None:
+        fixed = np.maximum(0.0, (p0[:J] - mkt.cost[:J]) * q0[:J] - exit_net * p0[:J] * q0[:J])
+        under = np.zeros(J, int)
+    closed = []
+    for month in range(1, (months or M.MONTHS) + 1):
         prices[pub] = (1 - discount) * mkt.typical_price(prices, q)
         for _ in range(4):                                   # per-store congestion, a few passes
             for j in pub:
@@ -87,25 +93,39 @@ def run(mkt, discount):
                 else:
                     lam[j] = 0.0
         br, q, s = mkt.best_response(prices, open1, -lam)
-        prices[:J] += M.ADJUST * (br[:J] - prices[:J])
+        if exit_net is not None:
+            prof = (prices[:J] - mkt.cost[:J]) * q[:J]
+            under = np.where(open1[:J] & (prof < fixed), under + 1, 0)
+            cand = np.flatnonzero(under >= persist)
+            if len(cand):
+                j = int(cand[np.argmax((fixed[cand] - prof[cand]) / np.maximum(fixed[cand], 1e-12))])
+                open1[j] = False; under[j] = 0; closed.append((month, j))
+        prices[:J] = np.where(open1[:J], prices[:J] + M.ADJUST * (br[:J] - prices[:J]), prices[:J])
     s1, a1, ls1 = mkt.shares(prices, open1, -lam)
     q1 = (mkt.w[:, None] * s1).sum(0)
     a = a1[:, 0]
     cv = (ls1 - ls0) / a * scale
-    _, _, lsp = mkt.shares(prices, open0)
+    osp = open1.copy(); osp[pub] = False
+    _, _, lsp = mkt.shares(prices, osp)
     spill = (lsp - ls0) / a * scale
     dp = (prices[:J] / p0[:J] - 1) * 100
     dq = (q1[:J] / q0[:J] - 1) * 100
+    alive = open1[:J]
+    near = (mkt.store_d[:J] <= 1.0) & alive
+    nearest = np.argmin(np.where(open0[None, :J], mkt.tmin[:, :J], np.inf), axis=1)
     subsidy = float(sum(q1[j] * max(0.0, mkt.cost[j] - prices[j]) * scale for j in pub))
     rent = P * PUB_SQFT * M.RENT_TAX_PER_SQFT_YR / 12
     w = mkt.w
     return dict(
         pub_share=round(100 * q1[pub].sum() / w.sum(), 1),               # % of all core-basket spending
         pub_share_stores=round(100 * q1[pub].sum() / q1.sum(), 1),       # % of spending at stores
-        rival_all=round(float(np.average(dp, weights=q0[:J])), 2),
-        rival_near=round(float(np.average(dp[mkt.store_d[:J] <= 1.0], weights=q0[:J][mkt.store_d[:J] <= 1.0])), 2),
-        cut=int((dp < -0.05).sum()), raised=int((dp > 0.05).sum()),
-        at_risk=int((dq <= -15).sum()), rivals=int(J),
+        rival_all=round(float(np.average(dp[alive], weights=q0[:J][alive])), 2),
+        rival_near=round(float(np.average(dp[near], weights=q0[:J][near])), 2) if near.any() else None,
+        cut=int((dp[alive] < -0.05).sum()), raised=int((dp[alive] > 0.05).sum()),
+        at_risk=int((dq[alive] <= -15).sum()), rivals=int(J),
+        closed=len(closed), closed_near=int((~alive & (mkt.store_d[:J] <= 1.0)).sum()),
+        lost_nearest=round(100 * float(w[~alive[nearest]].sum() / w.sum()), 1),
+        paid=round(float((prices[:J] * q1[:J]).sum() / q1[:J].sum() / ((p0[:J] * q0[:J]).sum() / q0[:J].sum()) - 1) * 100, 2),
         cv=round(float(np.average(cv, weights=w)), 2), spill=round(float(np.average(spill, weights=w)), 2),
         cost=round(subsidy + rent), ratio=round(float((w * cv).sum()) / (subsidy + rent), 2),
         full=int(sum(lam[j] > 0 for j in pub)), queue=round(float(np.mean(lam[pub]) / PARAMS['alpha'] * scale), 1))

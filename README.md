@@ -14,6 +14,7 @@ The accompanying policy brief, *The Public Grocery Store Is Not Enough*, is in t
 ## How the model works
 
 - **Households:** each census tract within 2 km of a site is split into five income groups around its median household income (ACS 2023). Each group divides its monthly core basket among nearby stores and an outside option (bodegas, online, farther stores) using a nested-logit choice. Shoppers weigh price, travel time and store size. In the **base model**, every household weighs a dollar the same way, and the money value of travel time is proportional to income (as in USDOT value-of-time guidance), so who uses the city store *emerges* from the value of time rather than being assumed. The **stronger sorting** version (the model's earlier form) instead assumes price sensitivity rises with the inverse square root of income.
+- **Store closures and SNAP (optional experiments):** `exit_exp.py` gives each private store a fixed cost so that it just earns a chosen net margin before the city store opens, and closes stores that fail to cover it for six months; `snap_exp.py` splits each household group into SNAP and non-SNAP households from tract SNAP rates and gives SNAP households a deeper discount at the city store.
 - **Travel:** door-to-door times over real networks (`network.py`). Walking follows Census TIGER/Line street centerlines at 4.8 km/h, with expressways and ramps removed so they act as barriers. Transit uses the MTA's GTFS schedules for the subway and Bronx and Manhattan buses on a weekday from 10 am to 2 pm. A ride costs the walk to the stop, half the headway (capped at 20 min), a 2-minute boarding penalty, the scheduled ride and the walk from the stop, plus 2 minutes each way through subway stations; transfers are allowed. Each trip takes the fastest route. The older straight-line estimate (4.8 km/h over 1.3× straight-line distance, or a generic transit trip) is kept as a second travel-time method for comparison.
 - **Private stores:** every licensed food store of 2,000–80,000 sq ft within 3 km. Each month, each store moves 40% of the way toward its profit-maximizing price, given everyone else's prices.
 - **City store:** each month it prices the basket a fixed % below the demand-weighted price of private stores within 1.5 km. Its capacity comes from floor space. When demand exceeds capacity, a congestion cost (lines, stock-outs) rises until demand fits.
@@ -28,14 +29,17 @@ The accompanying policy brief, *The Public Grocery Store Is Not Enough*, is in t
 |---|---|
 | `model.py` | The model: households, demand, store pricing, the city store, simulation |
 | `prep.py` | Builds `sites.json` (tracts and stores around each site) from the raw data |
+| `snap.py` | Adds each tract's SNAP participation rate (ACS 2023 5-year, table B22003) to `sites.json` |
 | `geo.py` | Builds `geo.json` (shoreline-clipped tract outlines for the map) |
 | `network.py` | Builds `travel.json`: walking and transit travel times from each tract to each store |
 | `calibrate.py` | Fits the three model versions and writes `params.json` |
 | `run.py` | Runs all 360 scenarios (2 sites × 5 discounts × 4 capacities × 3 travel settings × 3 model versions) and writes `data.json` |
 | `scale.py` | Network experiment: 1–8 public stores per study area at 0–30% discounts; `python scale.py base` writes `scale.json`, `python scale.py legacy` writes `scale_legacy.json` |
+| `exit_exp.py` | Store-exit experiment: private stores close when they stop covering fixed costs (net margins 1.7%, 4%, 6.5%); single store and Hunts Point networks over 48 months; writes `exit.json` (about 15 minutes) |
+| `snap_exp.py` | SNAP-targeted discounts: a posted discount for everyone plus a deeper one for SNAP households; writes `snap.json` |
 | `robust.py` | Robustness analysis; `python robust.py oat` and `python robust.py mc 120` write `robust_oat.json` and `robust_mc.json` |
 | `robust_summary.py` | Summarizes the robustness runs |
-| `build_page.py` | Embeds `data.json` into `page_template.html` to make `index.html` |
+| `build_page.py` | Embeds `data.json`, `exit.json` and `snap.json` into `page_template.html` to make `index.html` |
 | `maps.py` | Draws the brief's map figures: household benefit by tract and price change by private store, base model and stronger sorting. `fig_maps.pdf` shows both sites at one discount; `fig_maps_discount.pdf` shows Hunts Point at 0%, 20% and 40%; `python maps.py [discount] [capacity] [travel]`, default `0.30 1 middle` |
 | `page_template.html` | The page's source, without the data |
 | `data.json` | All scenario results, plus site, tract and store data |
@@ -47,7 +51,7 @@ Python 3 with `pip install -r requirements.txt`. Download the raw data into `dat
 
 - `stores.csv`: NYS Retail Food Stores, https://data.ny.gov/api/views/9a8c-vfzj/rows.csv?accessType=DOWNLOAD
 - `gaz_tracts_36.txt`: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_gaz_tracts_36.txt
-- `acs_b19013.dat` and `acs_b11001.dat`: https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b19013.dat (and the same URL ending in `-b11001.dat`)
+- `acs_b19013.dat` and `acs_b11001.dat`: https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b19013.dat (and the same URL ending in `-b11001.dat`; `acs_b22003.dat`, SNAP receipt, ends in `-b22003.dat`)
 - `tl_2023_36_tract.zip`: https://www2.census.gov/geo/tiger/TIGER2023/TRACT/tl_2023_36_tract.zip
 - `cb_2023_36_tract_500k.zip`: https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_36_tract_500k.zip
 - `tl_2023_36005_roads.zip`, `tl_2023_36061_roads.zip`, `tl_2023_36081_roads.zip`: https://www2.census.gov/geo/tiger/TIGER2023/ROADS/
@@ -57,6 +61,7 @@ Then run, from the repo folder:
 
 ```
 python prep.py
+python snap.py          # adds tract SNAP shares (needs data/acs_b22003.dat)
 python geo.py
 python network.py
 python calibrate.py     # optional: params.json is already included; takes several minutes
@@ -64,6 +69,8 @@ python robust.py oat   # robustness runs (about 4 min); then: python robust.py m
 python run.py
 python scale.py base   # optional: public network experiment (about 2.5 minutes each)
 python scale.py legacy
+python exit_exp.py      # store closures
+python snap_exp.py      # SNAP-targeted discounts
 python build_page.py
 python maps.py         # map figures for the brief
 ```

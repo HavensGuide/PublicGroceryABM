@@ -24,6 +24,7 @@ h2{font-weight:800;font-size:24px;line-height:1.15;margin:0 0 8px;text-wrap:bala
 h3{font-weight:600;font-size:17px;margin:0 0 6px}
 .dek{max-width:68ch;margin:0;color:#c7d4d6;font-size:17px}
 .note{font-size:13px;color:var(--muted)}
+.ctrls2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin:12px 0 4px;max-width:900px}
 header .note{color:#9fb2ba;margin-top:10px}
 .main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;border:1px solid var(--line);background:var(--panel)}
 .fig{position:relative;min-height:520px;background:var(--sea)}
@@ -131,7 +132,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
  <div><h3>Spillovers are small, and mostly downward</h3><p>Rival basket prices within 1 km of Hunts Point fall by about 0.7% at 10% off and 0.9% at 30%; at La Marqueta they barely move. Even an unlimited Walmart-style discounter moves rival prices only about 0.1% here, against 1–1.2% in national studies of less crowded markets.</p></div>
  <div><h3>Lower-income households use it most</h3><p>At Hunts Point the lowest-income fifth buys about 10% of its basket at the city store, the highest-income fifth about 2%. That sorting emerges from time: the money value of travel time rises with income, so lower-income households are more willing to travel and wait for the saving.</p></div>
  <div><h3>Real routes shrink the store's reach</h3><p>On real streets the average household is 24 minutes from the Hunts Point store, not the 19 a straight-line estimate gives, because the Bruckner Expressway, rail yards and industrial blocks force detours. Demand at 30% off is about 17% lower as a result.</p></div>
- <div><h3>Bigger stores hit rivals</h3><p>Removing the capacity limit at Hunts Point raises the average household gain from $3.50 to $5.60 a month at 30% off. But 22 rival stores lose at least 15% of their basket sales, roughly where a thin-margin grocer stops covering its costs.</p></div>
+ <div><h3>Bigger stores hit rivals</h3><p>Removing the capacity limit at Hunts Point raises the average household gain from $3.50 to $5.60 a month at 30% off. But 22 rival stores lose at least 15% of their basket sales, roughly where a thin-margin grocer stops covering its costs. The closure experiment below lets them close.</p></div>
 </div>
 </div></section>
 
@@ -139,6 +140,26 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <h2>How robust are these findings?</h2>
 <p class="note">Each finding re-checked after changing the model's assumptions and recalibrating: 120 versions with every uncertain assumption drawn at random, the 62 of those whose income gap in prices paid is closest to US scanner data, and 20 versions changing one assumption at a time. Hunts Point unless stated.</p>
 <div class="scroll"><table class="stack" id="robtable"></table></div>
+</div></section>
+
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<h2>If private stores can close, scale stops paying off at thin margins</h2>
+<p class="note">Each private store just earns a net profit margin before the city store opens; one that fails to cover its fixed costs for six months in a row closes, at most one a month, over 48 months. 1.7% is FMI's 2024 average for food retailers; 6.5% is the FTC figure the calibration uses. Base model unless the page is set to stronger sorting; middle travel aversion.</p>
+<div class="ctrls2">
+ <div class="ctrl"><span>Private grocers' net margin</span><div class="seg" id="c-margin"></div></div>
+ <div class="ctrl"><span>Discount at every public store</span><div class="seg" id="c-ndisc"></div></div>
+</div>
+<p id="exitlead" style="max-width:70ch"></p>
+<div class="scroll"><table class="stack" id="exittable"></table></div>
+<p class="note" id="exitnote" style="margin-top:8px"></p>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<h2>A SNAP-only discount steers a full store, it doesn't enlarge it</h2>
+<p class="note">Households receiving SNAP (ACS, by tract: about 46% around Hunts Point, 21% around La Marqueta) get a deeper discount at the register than other shoppers. Planned capacity, middle travel aversion; site and model version follow the controls above.</p>
+<p id="snaplead" style="max-width:70ch"></p>
+<div class="scroll"><table class="stack" id="snaptable"></table></div>
 </div></section>
 
 <section class="band"><div class="wrap prose">
@@ -181,8 +202,8 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <script>
 {
 const $=s=>document.querySelector(s);
-const st={site:'hunts_point',disc:30,cap:'1',tv:'middle',mode:'network',view:'save'};
-const OPT={site:[['hunts_point','Hunts Point'],['east_harlem','East Harlem']],cap:[['0.5','Half'],['1','As planned'],['2','Double'],['none','No limit']],tv:[['low','Little'],['middle','Some'],['high','A lot']],mode:[['network','Base model'],['legacy','Stronger sorting'],['straight','Straight-line travel']],view:[['save','Benefit per household'],['pub','City store share'],['tt','Minutes to city store']]};
+const st={site:'hunts_point',disc:30,cap:'1',tv:'middle',mode:'network',view:'save',margin:'0.017',ndisc:'0.10'};
+const OPT={margin:[['None','No closures'],['0.065','6.5%'],['0.04','4%'],['0.017','1.7%']],ndisc:[['0.00','0%'],['0.10','10%'],['0.20','20%'],['0.30','30%']],site:[['hunts_point','Hunts Point'],['east_harlem','East Harlem']],cap:[['0.5','Half'],['1','As planned'],['2','Double'],['none','No limit']],tv:[['low','Little'],['middle','Some'],['high','A lot']],mode:[['network','Base model'],['legacy','Stronger sorting'],['straight','Straight-line travel']],view:[['save','Benefit per household'],['pub','City store share'],['tt','Minutes to city store']]};
 const VMAX={save:20,pub:40,tt:40};
 const ttv=()=>{const T=D.sites[st.site].tt;return st.mode==='straight'?T.straight:T.best;};
 const fmt=n=>n==null?'–':Math.round(n).toLocaleString('en-US');
@@ -362,10 +383,28 @@ function storeNote(){const R=D.runs[key()],dp=R.dp,n=dp.length,up=dp.filter(v=>v
   else if(up)why=' The city store draws away the shoppers most willing to switch, and rivals price for the customers who remain.';
   else if(dn)why=' The city store is a real alternative for the customers of its closest rivals, so they cut.';
   $('#status').textContent=`At this setting, ${dn} of ${n} rival stores ${dn===1?'cuts its':'cut their'} basket price, ${up} ${up===1?'raises':'raise'} it and ${n-dn-up} barely ${n-dn-up===1?'moves':'move'} (under 0.05% either way).`+why;}
-function render(){if(!D)return;$('#discval').textContent=st.disc+'%';drawMap();storeNote();kpis();demand();lines();quint();crossover();cmp();table();}
+function exitSec(){const E=D.exit;if(!E)return;const m=st.mode==='legacy'?'legacy':'base',d=st.ndisc,n=st.margin;
+  const rows=[1,2,3,4,6,8].map(k=>[k,E.network[`${k}|${d}|None|${m}`],E.network[`${k}|${d}|${n}|${m}`]]);
+  $('#exittable').innerHTML=`<thead><tr><th>Public stores</th><th>Public share of spending</th><th>Private stores closed (of 105)</th><th>Households losing their nearest store</th><th>Private prices, stores still open</th><th>Benefit per household a month</th><th>Without closures</th></tr></thead><tbody>`+
+   rows.map(([k,a,b])=>`<tr><td>${k}</td><td>${b.pub_share.toFixed(0)}%</td><td>${b.closed}</td><td>${b.lost_nearest.toFixed(0)}%</td><td>${pct(b.rival_all,2)}</td><td>${usd1(b.cv)}</td><td>${pct(a.rival_all,2)}, ${usd1(a.cv)}</td></tr>`).join('')+'</tbody>';
+  const a8=E.network[`8|${d}|None|${m}`],b8=E.network[`8|${d}|${n}|${m}`];
+  $('#exitlead').textContent=n==='None'?`With no closures, eight public stores at ${Math.round(d*100)}% off move private prices across the Hunts Point area by ${pct(a8.rival_all,2)} and give the average household ${usd1(a8.cv)} a month.`:
+   `At a ${(+n*100).toFixed(1).replace('.0','')}% margin, eight public stores at ${Math.round(d*100)}% off close ${b8.closed} of 105 private stores. Prices at the stores still open change by ${pct(b8.rival_all,2)} instead of ${pct(a8.rival_all,2)}, and the average household's benefit is ${usd1(b8.cv)} a month instead of ${usd1(a8.cv)}, because closures take away nearby options.`;
+  const sd=(+st.disc>=40?'0.40':(st.disc/100).toFixed(2)),sc=st.cap==='none'?'none':'1',one=k=>E.single[`${k}|${sd}|${sc}|${n}|${m}`],none=k=>E.single[`${k}|${sd}|${sc}|None|${m}`];
+  const h=one('hunts_point'),e=one('east_harlem');
+  $('#exitnote').textContent=n==='None'?'Choose a margin to let private stores close.':`A single city store at ${st.disc}% off (${sc==='none'?'no capacity limit':'planned capacity'}) closes ${h.closed} private store${h.closed===1?'':'s'} around Hunts Point and ${e.closed} around La Marqueta at this margin; nearby private prices change by ${pct(h.rival_near,1)} at Hunts Point (${pct(none('hunts_point').rival_near,1)} without closures). The model's closures are stylized: every store starts at the same margin and none can cut costs or change what it sells.`;}
+function snapSec(){const Sx=D.snap;if(!Sx)return;const m=st.mode==='legacy'?'legacy':'base',k=st.site,rs=Object.entries(Sx.runs).filter(([kk])=>kk.startsWith(k+'|')&&kk.endsWith('|'+m)).map(([kk,v])=>{const p=kk.split('|');return{d:+p[1],ds:+p[2],v}});
+  const pick=k==='hunts_point'?[[0.2,0.2],[0.3,0.3],[0,0.2],[0,0.3],[0.1,0.3],[0.1,0.4]]:[[0.1,0.1],[0.3,0.3],[0,0.1],[0,0.2],[0,0.3]];
+  const R=pick.map(([d,ds])=>rs.find(r=>Math.abs(r.d-d)<1e-9&&Math.abs(r.ds-ds)<1e-9)).filter(Boolean);
+  const lab=r=>r.d===r.ds?`${Math.round(r.d*100)}% for everyone${r.d===0.3?' (planned)':''}`:`${Math.round(r.d*100)}% for everyone, ${Math.round(r.ds*100)}% for SNAP`;
+  $('#snaptable').innerHTML=`<thead><tr><th>Design</th><th>SNAP households</th><th>Lowest-income fifth</th><th>Other households</th><th>All households</th><th>Public cost a month</th><th>SNAP share of baskets</th><th>Demand / capacity</th><th>Rival prices within 1 km</th></tr></thead><tbody>`+
+   R.map(r=>`<tr><td>${lab(r)}</td><td>${usd1(r.v.cv_snap)}</td><td>${usd1(r.v.cv_q1)}</td><td>${usd1(r.v.cv_other)}</td><td>${usd1(r.v.cv)}</td><td>${usd(r.v.cost)}</td><td>${Math.round(r.v.snap_baskets)}%</td><td>${Math.round(r.v.want)}%</td><td>${pct(r.v.rival_near,1)}</td></tr>`).join('')+'</tbody>';
+  const u=R.find(r=>r.d===0.3&&r.ds===0.3),t=R.find(r=>r.d===0&&r.ds===0.3);
+  $('#snaplead').textContent=u&&t?`Giving the planned 30% to SNAP households only, instead of everyone, changes SNAP households' gain from ${usd1(u.v.cv_snap)} to ${usd1(t.v.cv_snap)} a month and the lowest-income fifth's from ${usd1(u.v.cv_q1)} to ${usd1(t.v.cv_q1)}, at ${usd(t.v.cost)} a month instead of ${usd(u.v.cost)}. Other households gain ${usd1(t.v.cv_other)} instead of ${usd1(u.v.cv_other)}: once the store is full, the discount structure decides who gets in. Below capacity, a SNAP-only discount does no better for SNAP households than the same discount for everyone.`:'';}
+function render(){if(!D)return;$('#discval').textContent=st.disc+'%';drawMap();storeNote();kpis();demand();lines();quint();crossover();cmp();table();exitSec();snapSec();}
 
 function init(){
-  seg('site','site');seg('cap','cap');seg('tv','tv');seg('mode','mode');seg('view','view');
+  seg('site','site');seg('cap','cap');seg('tv','tv');seg('mode','mode');seg('view','view');seg('margin','margin');seg('ndisc','ndisc');
   $('#disc').addEventListener('input',e=>{st.disc=+e.target.value;render();});
   const fig=$('#fig');fig.addEventListener('mousemove',tip);fig.addEventListener('mouseleave',()=>$('#tip').style.display='none');fig.addEventListener('click',tip);
   staticTables();robtable();render();
