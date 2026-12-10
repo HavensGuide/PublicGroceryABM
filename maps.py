@@ -88,6 +88,10 @@ for c, (site, sname) in enumerate(SITES):
         ax.text(0.02, 0.02, f"{dn} cut, {up} raise, {len(dp) - up - dn} barely move (of {len(dp)} stores)",
                 transform=ax.transAxes, fontsize=7, color=INK, va="bottom",
                 bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
+        cap_txt = {"0.5": "half capacity", "1": "planned capacity", "2": "double capacity", "none": "no capacity limit"}[CAP]
+        ax.text(0.02, 0.98, f"{round(float(DISC) * 100)}% discount, {cap_txt}", transform=ax.transAxes,
+                fontsize=7, color=INK, va="top", fontweight="bold",
+                bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
         if r == 0:
             ax.set_title(sname, fontsize=8, loc="left", pad=3)
         if c == 0:
