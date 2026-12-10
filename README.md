@@ -1,5 +1,7 @@
 # Public grocery store agent-based model
 
+**Interactive simulation:** https://havensguide.github.io/PublicGroceryABM/ · **How the model works:** https://havensguide.github.io/PublicGroceryABM/explainer.html · **Policy brief:** [PDF](The%20Public%20Grocery%20Store%20Is%20Not%20Enough%20Policy%20Brief%20and%20Agent-Based%20Model%20Documentation.pdf)
+
 An agent-based model of New York City's two announced municipal grocery sites entering their local grocery markets:
 
 - **The Peninsula**, Hunts Point, Bronx (20,000 sq ft)

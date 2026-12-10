@@ -24,6 +24,13 @@ h2{font-weight:800;font-size:24px;line-height:1.15;margin:0 0 8px;text-wrap:bala
 h3{font-weight:600;font-size:17px;margin:0 0 6px}
 .dek{max-width:68ch;margin:0;color:#c7d4d6;font-size:17px}
 .note{font-size:13px;color:var(--muted)}
+.q{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:var(--muted);font:700 12px/1 inherit;cursor:help;vertical-align:2px;flex:none}
+h2 .q{vertical-align:4px}
+.q:hover,.q[aria-expanded=true]{color:var(--mag);border-color:var(--mag)}
+#hint{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:8px;font-size:14px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;pointer-events:none}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px}.links a{color:var(--bandink);text-decoration:underline;text-underline-offset:3px}
+details.more{border-top:1px solid var(--line);padding-top:10px}details.more>summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44px;display:flex;align-items:center}
+.ctrl>span{display:flex;align-items:center}
 .ctrls2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin:12px 0 4px;max-width:900px}
 header .note{color:#9fb2ba;margin-top:10px}
 .main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;border:1px solid var(--line);background:var(--panel)}
@@ -76,7 +83,8 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <body>
 <header class="band"><div class="wrap">
 <h1>A city grocery store fills up long before it moves the market</h1>
-<p class="dek">An agent-based model of New York's two announced municipal grocery sites, built on the real stores, census tracts and incomes around them. Households choose where to buy their core basket, over real walking routes and the MTA's bus and subway schedules. Private stores reset prices every month to protect their profits. The city store sells the basket below the local price until it runs out of room. Nobody is assumed to be more price-sensitive than anyone else: who uses the city store emerges from travel times and the value of each household's time.</p>
+<p class="dek">A simulation of New York's two planned city grocery stores, using the real stores, neighborhoods and incomes around them. Pick a scenario on the right; hover over or tap any <b>?</b> for a plain-language explanation.</p>
+<nav class="links"><a href="https://havensguide.github.io/PublicGroceryABM/explainer.html">How the model works, with the math</a><a href="https://github.com/HavensGuide/PublicGroceryABM/blob/main/The%20Public%20Grocery%20Store%20Is%20Not%20Enough%20Policy%20Brief%20and%20Agent-Based%20Model%20Documentation.pdf">Policy brief (PDF)</a><a href="https://github.com/HavensGuide/PublicGroceryABM">Code and data</a></nav>
 <p class="note">Model results under stated assumptions, not forecasts. Every setting below is a scenario that has already been run.</p>
 </div></header>
 
@@ -86,13 +94,13 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
  <div class="mapcol"><div class="fig" id="fig"><svg id="map" role="img" aria-label="Map of census tracts and grocery stores around the public store site"></svg>
   <div class="tip" id="tip"></div></div><div class="maplegend" id="maplegend"></div></div>
  <aside class="legend" aria-label="Scenario controls and results">
-  <div class="ctrl"><span>Site</span><div class="seg" id="c-site"></div></div>
-  <div class="ctrl"><span>Discount on the core basket: <b class="rangeval" id="discval">30%</b></span>
+  <div class="ctrl"><span>Site<button class="q" type="button" aria-label="What is this?" data-tip="Which of the city's two announced stores to look at. The Peninsula in Hunts Point (Bronx) is 20,000 sq ft. La Marqueta in East Harlem is 9,000 sq ft, so it fills up much sooner.">?</button></span><div class="seg" id="c-site"></div></div>
+  <div class="ctrl"><span>Discount on the core basket:&nbsp;<b class="rangeval" id="discval">30%</b><button class="q" type="button" aria-label="What is this?" data-tip="How much cheaper the city store sells a standard basket of groceries than nearby private stores charge. The city's plan is 30%. A deeper discount draws more shoppers, until the store runs out of room.">?</button></span>
    <input type="range" id="disc" min="0" max="40" step="10" value="30" aria-label="Discount on the core basket"></div>
-  <div class="ctrl"><span>Store capacity</span><div class="seg" id="c-cap"></div></div>
-  <div class="ctrl"><span>How much shoppers mind travel</span><div class="seg" id="c-tv"></div></div>
-  <div class="ctrl"><span>Model version</span><div class="seg" id="c-mode"></div></div>
-  <div class="ctrl"><span>Shade the map by</span><div class="seg" id="c-view"></div></div>
+  <div class="ctrl"><span>Store capacity<button class="q" type="button" aria-label="What is this?" data-tip="How many baskets a month the store can actually sell, based on its floor space. 'As planned' is the announced size; 'No limit' shows what would happen if it could serve everyone who wants to come.">?</button></span><div class="seg" id="c-cap"></div></div>
+  <div class="ctrl"><span>How much shoppers mind travel<button class="q" type="button" aria-label="What is this?" data-tip="How much people dislike traveling to shop. 'A lot' means they stick to stores close to home; 'Little' means they will go farther for a better price. The main results use 'Some'.">?</button></span><div class="seg" id="c-tv"></div></div>
+  <div class="ctrl"><span>Model version<button class="q" type="button" aria-label="What is this?" data-tip="Different assumptions about shoppers. The base model is the main one. 'Stronger sorting' assumes lower-income shoppers care much more about price; it is the case where deep discounts can push private prices up. 'Straight-line' measures distance as the crow flies instead of along real streets and transit.">?</button></span><div class="seg" id="c-mode"></div></div>
+  <div class="ctrl"><span>Shade the map by<button class="q" type="button" aria-label="What is this?" data-tip="What the colors on the map show for each neighborhood (census tract). Dots are private grocery stores; the star is the city store.">?</button></span><div class="seg" id="c-view"></div></div>
   <div class="kpis" id="kpis"></div>
  </aside>
 </div>
@@ -100,26 +108,26 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 </div></section>
 
 <section class="band" style="padding-top:20px"><div class="wrap grid3">
- <div><h2>Demand outruns the store</h2><p class="note">Core baskets a month: wanted at each discount (outline), served at the chosen capacity (solid) and capacity (line).</p><div class="rows" id="demand"></div></div>
- <div><h2>Rival prices barely move</h2><p class="note">Change in rival basket prices over 24 months, by distance from the city store.</p><div class="chart"><svg id="lines" role="img" aria-label="Rival price change over time by distance band"></svg></div></div>
- <div><h2>Who gains</h2><p class="note">Benefit per household a month by income fifth across the 2 km area, and the share of each group's basket bought at the city store.</p><div class="rows" id="quint"></div></div>
+ <div><h2>Demand outruns the store<button class="q" type="button" aria-label="What is this?" data-tip="Each row is one discount level. The outline shows how many baskets a month people would want; the solid bar shows how many the store can actually sell; the black line marks its capacity. When the outline passes the line, the store is overwhelmed.">?</button></h2><div class="rows" id="demand"></div></div>
+ <div><h2>Rival prices barely move<button class="q" type="button" aria-label="What is this?" data-tip="How much private stores' grocery prices change in the two years after the city store opens, grouped by how far they are from it. Below the zero line means they cut prices. Most changes are under 1%.">?</button></h2><div class="chart"><svg id="lines" role="img" aria-label="Rival price change over time by distance band"></svg></div></div>
+ <div><h2>Who gains<button class="q" type="button" aria-label="What is this?" data-tip="Households are split into five equal groups from lowest to highest income. Each bar is the group's average gain a month; the small text says how much of its groceries the group buys at the city store. Lower-income households use it most because they are more willing to travel and wait for a saving.">?</button></h2><div class="rows" id="quint"></div></div>
 </div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap">
-<h2>Small discounts reliably hold rival prices down; deep ones depend on how shoppers sort</h2>
+<h2>Small discounts reliably hold rival prices down; deep ones depend on how shoppers sort<button class="q" type="button" aria-label="What is this?" data-tip="Each line shows how private prices within 1 km respond as the discount deepens. Two forces pull against each other: the city store is one more good option for every shopper, which pushes rivals' prices down; but a deep discount can pull away the most price-conscious shoppers, leaving rivals with customers who care less about price, which pushes prices up. Which wins depends on how different shoppers are.">?</button></h2>
 <p class="note" id="xnote"></p>
 <div class="chart" style="height:280px"><svg id="xover" role="img" aria-label="Rival price change within 1 km against the city store's discount, for both sites"></svg></div>
-<p class="prose" style="margin-top:10px">Two forces pull against each other. As a new competitor, the city store gives every nearby shopper one more good option, so rivals lose more customers if they raise prices and they trim their markups. A deep discount can also pull away the most price-sensitive shoppers, leaving rivals with customers who care less about price, which pushes their best price up. In the base model, where sorting comes only from the value of time, the first force wins at every discount. Switch to <b>Stronger sorting</b>, which assumes lower-income households are much more price-sensitive, and deep discounts push rival prices up instead. Shopping data cannot yet say which is closer to the truth; see the robustness table below.</p>
+
 </div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap">
-<h2>How the model versions compare</h2>
+<h2>How the model versions compare<button class="q" type="button" aria-label="What is this?" data-tip="The same scenario run under each set of assumptions, so you can see which results depend on them. The highlighted row is the version selected above.">?</button></h2>
 <p class="note" id="cmpnote"></p>
 <div class="scroll"><table class="stack" id="cmptable"></table></div>
 </div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap">
-<h2>Across discount levels</h2>
+<h2>Across discount levels<button class="q" type="button" aria-label="What is this?" data-tip="The selected scenario at every discount from 0% to 40%. The best discount is usually the one that just fills the store: deeper than that, the extra saving is lost to lines.">?</button></h2>
 <p class="note" id="tablenote"></p>
 <div class="scroll"><table class="stack" id="disctable"></table></div>
 </div></section>
@@ -127,28 +135,26 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <section class="band"><div class="wrap">
 <h2>What the model finds</h2>
 <div class="findings">
- <div><h3>Capacity binds first</h3><p>At 30% off, with the middle travel setting, households would want about 5,900 core baskets a month at Hunts Point, 1.5 times its capacity of about 3,900, and about 7,300 at La Marqueta, more than four times its 1,750. Lines and stock-outs, not prices, end up rationing the discount.</p></div>
- <div><h3>The best discount fills the store</h3><p>A 20% discount at Hunts Point brings demand to about 92% of capacity with no lines and returns $1.99 of household benefit per public dollar, against $0.97 at 30%. At La Marqueta the small store is full at 10%, which returns $1.93 against $0.57 at 30%. Beyond the point where the store fills, a deeper discount is mostly lost to waiting.</p></div>
- <div><h3>Spillovers are small, and mostly downward</h3><p>Rival basket prices within 1 km of Hunts Point fall by about 0.7% at 10% off and 0.9% at 30%; at La Marqueta they barely move. Even an unlimited Walmart-style discounter moves rival prices only about 0.1% here, against 1–1.2% in national studies of less crowded markets.</p></div>
- <div><h3>Lower-income households use it most</h3><p>At Hunts Point the lowest-income fifth buys about 10% of its basket at the city store, the highest-income fifth about 2%. That sorting emerges from time: the money value of travel time rises with income, so lower-income households are more willing to travel and wait for the saving.</p></div>
- <div><h3>Real routes shrink the store's reach</h3><p>On real streets the average household is 24 minutes from the Hunts Point store, not the 19 a straight-line estimate gives, because the Bruckner Expressway, rail yards and industrial blocks force detours. Demand at 30% off is about 17% lower as a result.</p></div>
- <div><h3>Bigger stores hit rivals</h3><p>Removing the capacity limit at Hunts Point raises the average household gain from $3.50 to $5.60 a month at 30% off. But 22 rival stores lose at least 15% of their basket sales, roughly where a thin-margin grocer stops covering its costs. The closure experiment below lets them close.</p></div>
+ <div><h3>Capacity binds first<button class="q" type="button" aria-label="What is this?" data-tip="At 30% off, households would want about 5,900 core baskets a month at Hunts Point, 1.5 times its capacity of about 3,900, and about 7,300 at La Marqueta, more than four times its 1,750. Lines and stock-outs, not prices, end up rationing the discount.">?</button></h3><p>Both stores would be overwhelmed at the planned 30% discount.</p></div>
+ <div><h3>The best discount fills the store<button class="q" type="button" aria-label="What is this?" data-tip="A 20% discount at Hunts Point brings demand to about 92% of capacity with no lines and returns $1.99 of household benefit per public dollar, against $0.97 at 30%. At La Marqueta the small store is full at 10%, which returns $1.93 against $0.57 at 30%. Beyond the point where the store fills, a deeper discount is mostly lost to waiting.">?</button></h3><p>About 20% at Hunts Point and 10% at La Marqueta give the most per public dollar.</p></div>
+ <div><h3>Spillovers are small, and mostly downward<button class="q" type="button" aria-label="What is this?" data-tip="Rival basket prices within 1 km of Hunts Point fall by about 0.7% at 10% off and 0.9% at 30%; at La Marqueta they barely move. Even an unlimited Walmart-style discounter moves rival prices only about 0.1% here, against 1–1.2% in national studies of less crowded markets.">?</button></h3><p>Nearby private prices fall by under 1%.</p></div>
+ <div><h3>Lower-income households use it most<button class="q" type="button" aria-label="What is this?" data-tip="At Hunts Point the lowest-income fifth buys about 10% of its basket at the city store, the highest-income fifth about 2%. That sorting emerges from time: the money value of travel time rises with income, so lower-income households are more willing to travel and wait for the saving.">?</button></h3><p>The lowest-income fifth buys about five times as much there as the highest.</p></div>
+ <div><h3>Real routes shrink the store's reach<button class="q" type="button" aria-label="What is this?" data-tip="On real streets the average household is 24 minutes from the Hunts Point store, not the 19 a straight-line estimate gives, because the Bruckner Expressway, rail yards and industrial blocks force detours. Demand at 30% off is about 17% lower as a result.">?</button></h3><p>Real streets and transit make the store about 24 minutes away on average, not 19.</p></div>
+ <div><h3>Bigger stores hit rivals<button class="q" type="button" aria-label="What is this?" data-tip="Removing the capacity limit at Hunts Point raises the average household gain from $3.50 to $5.60 a month at 30% off. But 22 rival stores lose at least 15% of their basket sales, roughly where a thin-margin grocer stops covering its costs. The closure section below lets them close.">?</button></h3><p>A store with no capacity limit would put 22 private grocers at risk.</p></div>
 </div>
 </div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap">
-<h2>How robust are these findings?</h2>
-<p class="note">Each finding re-checked after changing the model's assumptions and recalibrating: 120 versions with every uncertain assumption drawn at random, the 62 of those whose income gap in prices paid is closest to US scanner data, and 20 versions changing one assumption at a time. Hunts Point unless stated.</p>
+<h2>How robust are these findings?<button class="q" type="button" aria-label="What is this?" data-tip="Each finding was re-checked after changing the model's uncertain assumptions: 120 versions with every assumption drawn at random, the 62 of those that best match real shopping data, and 20 versions changing one assumption at a time. The numbers are the share of versions in which the finding still holds. Hunts Point unless stated.">?</button></h2>
 <div class="scroll"><table class="stack" id="robtable"></table></div>
 </div></section>
 
 
 <section class="band" style="padding-top:8px"><div class="wrap">
-<h2>If private stores can close, scale stops paying off at thin margins</h2>
-<p class="note">Each private store just earns a net profit margin before the city store opens; one that fails to cover its fixed costs for six months in a row closes, at most one a month, over 48 months. 1.7% is FMI's 2024 average for food retailers; 6.5% is the FTC figure the calibration uses. Base model unless the page is set to stronger sorting; middle travel aversion.</p>
+<h2>If private stores can close, scale stops paying off at thin margins<button class="q" type="button" aria-label="What is this?" data-tip="What if private grocers that lose too many customers go out of business? Each store starts out earning the chosen profit margin; if it can't cover its costs for six months in a row, it closes. With thin margins, a big public network replaces private stores instead of pushing their prices down. Closures are simplified: no store can cut costs or change what it sells.">?</button></h2>
 <div class="ctrls2">
- <div class="ctrl"><span>Private grocers' net margin</span><div class="seg" id="c-margin"></div></div>
- <div class="ctrl"><span>Discount at every public store</span><div class="seg" id="c-ndisc"></div></div>
+ <div class="ctrl"><span>Private grocers' net margin<button class="q" type="button" aria-label="What is this?" data-tip="How much profit private grocers make before the city opens its stores, as a share of sales. The thinner the margin, the fewer lost customers a store can survive. 1.7% is the industry average in 2024 (FMI); 6.5% is a higher, pandemic-era estimate (FTC).">?</button></span><div class="seg" id="c-margin"></div></div>
+ <div class="ctrl"><span>Discount at every public store<button class="q" type="button" aria-label="What is this?" data-tip="The discount every public store in the network offers, from none (selling at local prices) to 30%.">?</button></span><div class="seg" id="c-ndisc"></div></div>
 </div>
 <p id="exitlead" style="max-width:70ch"></p>
 <div class="scroll"><table class="stack" id="exittable"></table></div>
@@ -156,14 +162,15 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 </div></section>
 
 <section class="band" style="padding-top:8px"><div class="wrap">
-<h2>A SNAP-only discount steers a full store, it doesn't enlarge it</h2>
-<p class="note">Households receiving SNAP (ACS, by tract: about 46% around Hunts Point, 21% around La Marqueta) get a deeper discount at the register than other shoppers. Planned capacity, middle travel aversion; site and model version follow the controls above.</p>
+<h2>A SNAP-only discount steers a full store, it doesn't enlarge it<button class="q" type="button" aria-label="What is this?" data-tip="What if households on SNAP (food stamps) got a bigger discount at the register than everyone else? About 46% of households around Hunts Point and 21% around La Marqueta receive SNAP. When the store is full, a SNAP-only discount decides who gets in: it helps SNAP households more and other households less, at about the same cost. Site and model version follow the controls at the top.">?</button></h2>
 <p id="snaplead" style="max-width:70ch"></p>
 <div class="scroll"><table class="stack" id="snaptable"></table></div>
 </div></section>
 
 <section class="band"><div class="wrap prose">
-<h2>How the model works</h2>
+<details class="more"><summary>Method, calibration, limits and sources</summary>
+<p>For a visual, step-by-step explanation of the math, see <a href="https://havensguide.github.io/PublicGroceryABM/explainer.html">how the model works</a>.</p>
+<h3>How the model works</h3>
 <ul>
 <li><b>Households.</b> Each census tract within 2 km of the site is split into five income groups around its median household income (ACS 2023), with a within-tract spread of 0.8 in log income. Each group divides its monthly core basket among stores and an outside option (bodegas, online, stores farther away) by a nested logit choice. Shoppers weigh price, travel time and store size. In the base model every household weighs a dollar the same way, and the money value of travel time is proportional to income, as in US Department of Transportation guidance (half the hourly wage for local personal travel). Higher-income households are therefore less willing to travel or wait for a saving, so sorting by income emerges rather than being assumed. The <b>Stronger sorting</b> version is the model's earlier form: lower-income households are assumed to be more price-sensitive, in proportion to the inverse square root of income, and everyone has the same travel aversion.</li>
 <li><b>Travel.</b> Walking follows Census TIGER/Line street centerlines at 4.8 km/h, with expressways and ramps removed, so the Bruckner Expressway, the Harlem River Drive and similar roads can only be crossed where streets pass over or under them. Transit uses the MTA's published schedules for the subway and Bronx and Manhattan buses on a weekday between 10 am and 2 pm. A ride costs the walk to the stop, half the time between buses or trains on that route (capped at 20 minutes), a 2-minute boarding penalty, the scheduled in-vehicle time and the walk from the stop, plus 2 minutes each way through a subway station. Transfers are allowed. Each trip takes whichever route, on foot or by transit, is fastest. The older straight-line estimate (4.8 km/h over 1.3× the straight-line distance, or a generic transit trip of 12 minutes plus 14 km/h) is kept for comparison.</li>
@@ -195,6 +202,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <li>Margins: Federal Trade Commission, <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/p162318supplychainreport2024.pdf">Feeding America in a Time of Crisis</a> (2024).</li>
 <li>Entry effects: Basker and Noel, <a href="https://econpapers.repec.org/RePEc:bla:jemstr:v:18:y:2009:i:4:p:977-1009">Journal of Economics &amp; Management Strategy</a> (2009); Arcidiacono, Ellickson, Mela and Singleton, <a href="https://www.aeaweb.org/doi/10.1257/app.20180047">AEJ: Applied</a> (2020); Courtemanche and Carden, <a href="https://core.ac.uk/download/289048379.pdf">warehouse club entry</a> (2012).</li>
 </ul>
+</details>
 </div></section>
 </main>
 
@@ -214,9 +222,12 @@ const BANDS=['Under 0.5 km','0.5–1 km','1–2 km','2–3 km'];
 let D=null;
 const key=(d=st.disc,c=st.cap,m=st.mode)=>`${st.site}|${(d/100).toFixed(2)}|${c}|${st.tv}|${m}`;
 
+const SEGTIP={"site": {"hunts_point": "The Peninsula, Hunts Point (Bronx): 20,000 sq ft, about 3,900 baskets a month.", "east_harlem": "La Marqueta, East Harlem: 9,000 sq ft, about 1,750 baskets a month."}, "cap": {"0.5": "Half the planned floor space.", "1": "The announced size.", "2": "Twice the announced size.", "none": "Pretend the store could serve everyone who wants to come."}, "tv": {"low": "Shoppers will travel farther for a deal (average trip about 15 minutes).", "middle": "The main setting: average trip about 9 minutes.", "high": "Shoppers stick close to home (average trip about 5 minutes)."}, "mode": {"network": "The main model, with real walking routes and transit.", "legacy": "Assumes lower-income shoppers care much more about price than others. Deep discounts can then push private prices up.", "straight": "The main model, but distances measured as the crow flies."}, "view": {"save": "Average gain per household a month in each neighborhood.", "pub": "Share of each neighborhood's groceries bought at the city store.", "tt": "Minutes to the city store by the fastest of walking or transit."}, "margin": {"None": "Private stores never close, as in the main results.", "0.065": "Higher margin (FTC, pandemic years): grocers can absorb more lost sales.", "0.04": "A middle case.", "0.017": "Industry average in 2024 (FMI): a store that loses about a tenth of its sales may stop covering its costs."}, "ndisc": {"0.00": "Public stores sell at local prices.", "0.10": "10% below local prices.", "0.20": "20% below local prices.", "0.30": "30% below local prices, the planned discount."}};
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const qb=t=>t?`<button class="q" type="button" aria-label="What is this?" data-tip="${esc(t)}">?</button>`:'';
 function seg(id,name){
   const el=$('#c-'+id);
-  el.innerHTML=OPT[id].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${st[name]===v}">${l}</button>`).join('');
+  el.innerHTML=OPT[id].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${st[name]===v}"${SEGTIP[id]&&SEGTIP[id][v]?` data-tip="${esc(SEGTIP[id][v])}"`:''}>${l}</button>`).join('');
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[name]=b.dataset.v;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
 }
 
@@ -269,15 +280,15 @@ function kpis(){
   const cost=T.subsidy_month+T.rent_waived_month,ratio=cost?T.savings_month/cost:null;
   const over=T.capacity?W.baskets/T.capacity:null;
   const items=[
-    [fmt(T.baskets),T.capacity?`baskets served a month, of ${fmt(T.capacity)} capacity`:'baskets served a month, no limit',''],
-    [over&&over>1.01?over.toFixed(1)+'×':'Fits',over&&over>1.01?'demand relative to capacity':'demand fits in the store',over>1.01?'hot':''],
-    [usd(T.pub_price_dollars),'for a typical $300 core basket at the city store',''],
-    [T.queue_dollars>0?usd(T.queue_dollars):'$0','of that saving lost to lines and stock-outs, per basket',''],
-    [usd1(T.cv_avg),`average benefit a month, across all ${fmt(T.households)} households within 2 km`,'hot'],
-    [pct(T.rival_near),'change in rival basket prices within 1 km',''],
-    [ratio==null?'–':'$'+ratio.toFixed(2),`household benefit per $1 of public cost (${usd(cost)} a month)`,''],
-    [`${T.at_risk} of ${S.stores.length}`,'rival stores losing 15%+ of basket sales','']];
-  $('#kpis').innerHTML=items.map(([b,s,c])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+    [fmt(T.baskets),T.capacity?`baskets sold a month (room for ${fmt(T.capacity)})`:'baskets sold a month','','How many standard grocery baskets the city store sells each month in this scenario. The store can only sell as many as its floor space allows.'],
+    [over&&over>1.01?over.toFixed(1)+'×':'Fits',over&&over>1.01?'more shoppers than room':'everyone who wants in fits',over>1.01?'hot':'','How many baskets people would want to buy, compared with how many the store can sell. Above 1× means lines, empty shelves and people turned away.'],
+    [usd(T.pub_price_dollars),'basket price at the city store','','What the standard $300 basket costs at the city store after the discount.'],
+    [T.queue_dollars>0?usd(T.queue_dollars):'$0','of the saving lost to lines','','When the store is too popular, the hassle of lines and missing items eats into the discount. This is that hassle, in dollars per basket, for a middle-income household.'],
+    [usd1(T.cv_avg),'gain per household a month','hot',`The average household within 2 km (${fmt(T.households)} households) gains this much a month, counting cheaper groceries, shorter trips and private stores' price changes. Shoppers who use the store gain much more; most households gain little.`],
+    [pct(T.rival_near),'private prices within 1 km','','How much nearby private grocery stores change their prices in response, weighted by how much each sells. Negative means they cut prices.'],
+    [ratio==null?'–':'$'+ratio.toFixed(2),`gain per $1 the city spends`,'',`Total household gains divided by the city's cost (${usd(cost)} a month: the discount subsidy plus rent and taxes it gives up). Above $1 means households gain more than the city spends.`],
+    [`${T.at_risk} of ${S.stores.length}`,'private stores losing 15%+ of sales','','Private stores that lose at least 15% of their grocery sales. Grocers run on thin margins, so these are the stores at risk of closing.']];
+  $('#kpis').innerHTML=items.map(([b,s,c,t])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}${qb(t)}</span></div>`).join('');
 }
 
 function demand(){
@@ -382,7 +393,7 @@ function storeNote(){const R=D.runs[key()],dp=R.dp,n=dp.length,up=dp.filter(v=>v
   if(dn&&up)why=st.mode==='legacy'?close+' Farther out, prices edge up because the city store draws away the lowest-income shoppers, assumed in this version to be the most price-sensitive, and leaves rivals with customers who care less about price.':close+' A rival farther out can edge up instead: the city store draws away its footloose customers, those living between the two stores or already splitting their shopping, and leaves its captive neighbors, who are less likely to leave over a small increase.'+(R.tot.rival_near<0?' Weighted by sales, prices within 1 km still fall, because the stores that cut are the ones most nearby households use.':'');
   else if(up)why=' The city store draws away the shoppers most willing to switch, and rivals price for the customers who remain.';
   else if(dn)why=' The city store is a real alternative for the customers of its closest rivals, so they cut.';
-  $('#status').textContent=`At this setting, ${dn} of ${n} rival stores ${dn===1?'cuts its':'cut their'} basket price, ${up} ${up===1?'raises':'raise'} it and ${n-dn-up} barely ${n-dn-up===1?'moves':'move'} (under 0.05% either way).`+why;}
+  $('#status').innerHTML=esc(`At this setting, ${dn} of ${n} private stores ${dn===1?'cuts its':'cut their'} price, ${up} ${up===1?'raises':'raise'} it and ${n-dn-up} barely ${n-dn-up===1?'moves':'move'}.`)+qb(why.trim());}
 function exitSec(){const E=D.exit;if(!E)return;const m=st.mode==='legacy'?'legacy':'base',d=st.ndisc,n=st.margin;
   const rows=[1,2,3,4,6,8].map(k=>[k,E.network[`${k}|${d}|None|${m}`],E.network[`${k}|${d}|${n}|${m}`]]);
   $('#exittable').innerHTML=`<thead><tr><th>Public stores</th><th>Public share of spending</th><th>Private stores closed (of 105)</th><th>Households losing their nearest store</th><th>Private prices, stores still open</th><th>Benefit per household a month</th><th>Without closures</th></tr></thead><tbody>`+
@@ -402,6 +413,27 @@ function snapSec(){const Sx=D.snap;if(!Sx)return;const m=st.mode==='legacy'?'leg
   const u=R.find(r=>r.d===0.3&&r.ds===0.3),t=R.find(r=>r.d===0&&r.ds===0.3);
   $('#snaplead').textContent=u&&t?`Giving the planned 30% to SNAP households only, instead of everyone, changes SNAP households' gain from ${usd1(u.v.cv_snap)} to ${usd1(t.v.cv_snap)} a month and the lowest-income fifth's from ${usd1(u.v.cv_q1)} to ${usd1(t.v.cv_q1)}, at ${usd(t.v.cost)} a month instead of ${usd(u.v.cost)}. Other households gain ${usd1(t.v.cv_other)} instead of ${usd1(u.v.cv_other)}: once the store is full, the discount structure decides who gets in. Below capacity, a SNAP-only discount does no better for SNAP households than the same discount for everyone.`:'';}
 function render(){if(!D)return;$('#discval').textContent=st.disc+'%';drawMap();storeNote();kpis();demand();lines();quint();crossover();cmp();table();exitSec();snapSec();}
+
+
+// plain-language hints: hover or focus anything with data-tip; tap a ? to pin it
+(function(){
+  const h=document.createElement('div');h.id='hint';h.setAttribute('role','tooltip');document.body.appendChild(h);
+  let pinned=null;
+  const place=el=>{const r=el.getBoundingClientRect();h.style.display='block';const w=h.offsetWidth,hh=h.offsetHeight;
+    let x=Math.min(window.innerWidth-w-12,Math.max(12,r.left+r.width/2-w/2)),y=r.bottom+8;if(y+hh>window.innerHeight-8)y=r.top-hh-8;h.style.left=x+'px';h.style.top=Math.max(8,y)+'px'};
+  const show=el=>{h.textContent=el.dataset.tip;place(el)};
+  const hide=()=>{if(!pinned)h.style.display='none'};
+  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[data-tip]');if(el&&!pinned)show(el)});
+  document.addEventListener('pointerout',e=>{const el=e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget))hide()});
+  document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el&&!pinned)show(el)});
+  document.addEventListener('focusout',()=>hide());
+  document.addEventListener('click',e=>{const b=e.target.closest('.q');
+    if(b){e.preventDefault();e.stopPropagation();if(pinned===b){pinned=null;b.setAttribute('aria-expanded','false');h.style.display='none';return}
+      if(pinned)pinned.setAttribute('aria-expanded','false');pinned=b;b.setAttribute('aria-expanded','true');show(b);return}
+    if(pinned){pinned.setAttribute('aria-expanded','false');pinned=null;h.style.display='none'}},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pinned){pinned.setAttribute('aria-expanded','false');pinned=null;h.style.display='none'}});
+  window.addEventListener('scroll',()=>{if(pinned)place(pinned);else h.style.display='none'},{passive:true});
+})();
 
 function init(){
   seg('site','site');seg('cap','cap');seg('tv','tv');seg('mode','mode');seg('view','view');seg('margin','margin');seg('ndisc','ndisc');
