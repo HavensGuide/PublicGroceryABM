@@ -107,3 +107,7 @@ These are model results under stated assumptions, not forecasts.
 - Basker & Noel (2009), *Journal of Economics & Management Strategy*; Arcidiacono, Ellickson, Mela & Singleton (2020), *AEJ: Applied*; Courtemanche & Carden (2014), *Southern Economic Journal*
 - Broda, Leibtag & Weinstein (2009), *Journal of Economic Perspectives*; Aguiar & Hurst (2007), *American Economic Review* (income gradient of prices paid)
 - US DOT, *Revised Departmental Guidance on Valuation of Travel Time* (2016); Layard, Mayraz & Nickell (2008), *Journal of Public Economics*
+
+## Model explainer
+
+`explainer.html` is a self-contained interactive explainer of how the model works: travel times on the street and transit network, household agents, nested-logit choice and its link to kernel density estimation, best-response pricing, capacity rationing and welfare. A one-street toy town runs the same equations as `model.py` in the browser, and annotated formulas have numbers you can drag. Open it in any browser; it loads KaTeX and a web font from public CDNs for the equations.
