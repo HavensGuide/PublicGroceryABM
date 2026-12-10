@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens when the city sells groceries</title>
+<meta name="claude:search" content="A long-form essay for general readers on New York City's planned public grocery stores, based on an agent-based simulation of the stores, streets and households around the first two sites. Illustrated with a map and charts on store capacity, the best discount, competition versus closures, and SNAP-targeted discounts, with links to an interactive simulation and a visual explainer of the model's math.">
+<meta name="description" content="New York is opening its own grocery stores. A simulation of every shop, street and household around the first two shows what they will do, and what they can't.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700&family=Inter+Tight:wght@400;600;700&display=swap">
+<style>
+/* VOICE  a confident long-read for curious general readers: plain words, wry, every number earned
+   IDEA   a newspaper feature essay: big headline, one full-width map, charts that sit in the text like plates
+   PICTURE the Hunts Point map, neighborhoods shaded by what each household gains, grocers coloured by what they did
+   COLOUR white ground, ink, magenta for the city store (as in the simulation), teal for price cuts, brown for rises and closures
+   TYPE   Newsreader display and text; Inter Tight for captions, links and labels
+   LAYOUT one 680px reading column; figures break out to 980px; two door-like link cards after the map; stacks on phones */
+:root{color-scheme:light;--bg:#ffffff;--ink:#13242e;--muted:#4d5f68;--line:#d9dfdc;--mag:#d6127e;--blue:#1d6d93;--brown:#a8551b;--soft:#f6f4ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 Newsreader,Georgia,'Times New Roman',serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.col{max-width:680px;margin:0 auto;padding:0 max(18px,4vw)}
+.wide{max-width:980px;margin:0 auto;padding:0 max(18px,3vw)}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:700;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--mag);text-decoration-thickness:1px;text-underline-offset:3px}
+p{margin:0 0 1em}
+.sans{font-family:'Inter Tight',Inter,'Helvetica Neue',Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:clamp(40px,7vw,84px) 0 clamp(20px,3vw,32px)}
+header h1{font-size:clamp(38px,6.4vw,68px);max-width:15ch}
+.dek{font-size:clamp(20px,2.4vw,24px);line-height:1.4;color:var(--muted);margin:18px 0 0;max-width:34ch}
+.by{font-size:15px;color:var(--muted);margin-top:22px}
+.by b{color:var(--ink);font-weight:600}
+</style>
+<header class="col">
+<h1>What happens when the city sells groceries</h1>
+<p class="dek">New York is opening its own grocery stores. I simulated every shop, street and household around the first two to see what they will do, and what they can't.</p>
+<p class="by sans"><b>Kai Cobbs</b> · December 2026 · about 9 minutes</p>
+</header>
+
+<style>
+figure{margin:0}
+.hero img{width:100%;height:auto;display:block;border-radius:6px}
+picture{display:block}
+figcaption{font:15px/1.5 'Inter Tight',Inter,Arial,sans-serif;color:var(--muted);margin-top:10px;max-width:72ch}
+figcaption b{color:var(--ink)}
+.k{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid var(--ink);vertical-align:-1px;margin:0 3px 0 2px}
+</style>
+<figure class="wide hero">
+<picture><source media="(max-width:640px)" srcset="img/hero_map_m.svg"><img src="img/hero_map.svg" alt="Map of the Hunts Point area. Neighborhoods closest to the city store are shaded deep magenta, worth about fifty dollars a month to the average household; a mile away the shading fades to almost nothing. Private grocery stores are dots: a handful near the store cut prices, a few farther out raise them, most do nothing."></picture>
+<figcaption><b>Where the benefit lands.</b> Neighborhoods around the Hunts Point store, shaded by what the average household gains each month at the planned 30% discount. Dots are private grocers, sized by floor space: <span class="k" style="background:var(--blue)"></span>cut prices, <span class="k" style="background:var(--brown)"></span>raised them, <span class="k" style="background:#fff"></span>did nothing.</figcaption>
+</figure>
+
+<style>
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:clamp(28px,4vw,44px) auto 0}
+.door{display:block;padding:20px 22px 18px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--bg);transition:transform .15s ease,box-shadow .15s ease}
+.door:hover,.door:focus-visible{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink);outline:none}
+.door b{display:block;font:700 21px/1.2 'Inter Tight',Inter,Arial,sans-serif;margin-bottom:6px}
+.door span{font:15px/1.45 'Inter Tight',Inter,Arial,sans-serif;color:var(--muted)}
+.door i{font-style:normal;color:var(--mag)}
+.small-links{font:15px/1.5 'Inter Tight',Inter,Arial,sans-serif;color:var(--muted);margin-top:12px}
+@media(max-width:620px){.doors{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="wide" aria-label="Explore the model">
+<div class="doors">
+<a class="door" href="simulation.html"><b>Run the simulation <i>→</i></b><span>Pick a store, a discount and a set of assumptions, and watch shoppers and grocers respond on the map.</span></a>
+<a class="door" href="explainer.html"><b>See how the math works <i>→</i></b><span>A one-street toy town that runs the same equations, with formulas you can drag.</span></a>
+</div>
+<p class="small-links">Also: the full <a href="https://github.com/HavensGuide/PublicGroceryABM/blob/main/The%20Public%20Grocery%20Store%20Is%20Not%20Enough%20Policy%20Brief%20and%20Agent-Based%20Model%20Documentation.pdf">policy brief</a> (24 pages) and the <a href="https://github.com/HavensGuide/PublicGroceryABM">code and data</a>.</p>
+</nav>
+
+<style>
+article{padding:clamp(28px,4vw,48px) 0 0}
+article h2{font-size:clamp(28px,3.4vw,36px);margin:1.9em 0 .55em}
+article .lead::first-letter{float:left;font-size:4.1em;line-height:.82;font-weight:700;margin:.06em .08em 0 0;color:var(--mag)}
+.plate{margin:1.8em auto 2em}
+.plate img{width:100%;height:auto;display:block}
+.pull{font-size:clamp(25px,3vw,31px);line-height:1.25;font-weight:500;letter-spacing:-.01em;border-left:4px solid var(--mag);padding:.1em 0 .1em .8em;margin:1.4em 0}
+ul.recs{padding-left:0;list-style:none}
+ul.recs li{padding-left:1.4em;position:relative;margin-bottom:.8em}
+ul.recs li::before{content:"";position:absolute;left:0;top:.62em;width:.6em;height:.6em;background:var(--mag);border-radius:50%}
+</style>
+<article>
+<div class="col">
+<h2 style="margin-top:0">Two promises</h2>
+<p class="lead">Mayor Zohran Mamdani has promised five city-run grocery stores that will sell a basket of staples at 30 percent below what nearby stores charge. The first two have addresses. The Peninsula, a 20,000-square-foot store in Hunts Point in the Bronx. La Marqueta, a 9,000-square-foot store under the Park Avenue viaduct in East Harlem.</p>
+<p>The plan makes two promises, and it pays to keep them apart. The first is relief: some families will pay less for food. Nobody seriously doubts this. Selling things below cost is, as a rule, popular.</p>
+<p>The second is discipline: by competing with private grocers, the city will push their prices down too, so that even people who never set foot in a city store come out ahead. This is the more ambitious promise, and the more interesting one, because it is a claim about how a market will behave, and markets have a long record of behaving in ways nobody intended.</p>
+<p>So I built one. Not a market; a model of one.</p>
+
+<h2>The machine</h2>
+<p>The simulation contains every licensed grocery store within three kilometres of each site, 105 around Hunts Point and 181 around East Harlem, and every census tract within two, split into households by income. Every month, each household decides where to buy its groceries, weighing price against the walk or the bus ride, over the real street grid and the MTA's real timetables. Every month, each private grocer nudges its prices toward whatever earns it the most, given everyone else's. The city store sells at its discount until it runs out of room.</p>
+<p>Nobody in the model is told to love the city store or to resent it. Who shops there, and how grocers respond, emerge from prices, distances and what people's time is worth. You can <a href="simulation.html">run every scenario yourself</a>, or <a href="explainer.html">see how the math works</a> with numbers you can drag.</p>
+<p>Here is what falls out.</p>
+
+<h2>The store fills up first</h2>
+<p>At 30 percent off, households around Hunts Point would want about 5,900 baskets a month. The Peninsula has room to sell about 3,900. La Marqueta is worse placed: about 7,300 baskets wanted, room for 1,750.</p>
+</div>
+
+<figure class="wide plate">
+<picture><source media="(max-width:640px)" srcset="img/demand_m.svg"><img src="img/demand.svg" alt="Two bar charts. At each discount from 0 to 40 percent, the baskets households want are compared with what the store can sell. At Hunts Point demand passes capacity at 30 percent, reaching 1.5 times capacity; at 40 percent, 2.4 times. At La Marqueta demand passes capacity at 10 percent and reaches 4.2 times capacity at 30 percent."></picture>
+<figcaption><b>More shoppers than shelf.</b> Baskets households would want each month at each discount, against what each store can sell (black line). The hatched part is demand the store cannot meet.</figcaption>
+</figure>
+
+<div class="col">
+<p>A discount that more people want than a store can supply does not vanish. It turns into a line. Shelves empty by mid-morning, the queue reaches the door, and the bargain goes to whoever has the most time to spare, who are not always the people with the least money. At Hunts Point, the model puts the cost of that hassle at about $25 of the roughly $90 saved on every basket. Economists call this rationing by queue. Anyone who has lived through a shortage has a shorter name for it.</p>
+
+<h2>The best discount is the one that just fills the store</h2>
+<p>If a store can sell 3,900 baskets, the useful question is which discount sells exactly 3,900. At Hunts Point it is about 20 percent. At La Marqueta, about 10.</p>
+</div>
+
+<figure class="wide plate">
+<picture><source media="(max-width:640px)" srcset="img/sweet_spot_m.svg"><img src="img/sweet_spot.svg" alt="Line chart of household benefit per dollar of public cost against the discount. Hunts Point peaks at about two dollars at a 20 percent discount and falls below one dollar at the planned 30 percent. La Marqueta peaks at about 1.93 dollars at 10 percent and falls to 57 cents at 30 percent."></picture>
+<figcaption><b>The sweet spot.</b> What households gain for each dollar the city spends (the discount subsidy plus the rent and taxes it forgoes), by discount. Past the point where the store fills, extra discount buys mostly waiting.</figcaption>
+</figure>
+
+<div class="col">
+<p>Past that point, every extra percentage point costs the city money and buys mostly waiting. At Hunts Point, a 20 percent discount returns about $2 of benefit to households for every public dollar; the planned 30 percent returns about 97 cents. Same store, same shoppers, half the value for money.</p>
+<p class="pull">The deeper discount is more generous on paper and less generous in fact.</p>
+
+<h2>One store barely moves the market</h2>
+<p>This is the result that should worry anyone counting on discipline. Private grocers within a kilometre of the Hunts Point store cut their prices by about 0.9 percent, roughly $2.70 on a $300 basket. Across the wider neighborhood, the effect is a fraction of that.</p>
+<p>Two things keep it small. Grocery is already a thin-margin business, so there is little fat to squeeze. And people are loyal, not to brands but to proximity. To match the short trips people actually make, about nine minutes on average, the model has to assume that a household would give up about $16 off its monthly basket rather than walk one extra minute each way. People shop near home. A grocer two kilometres from the city store might as well be in Connecticut.</p>
+<p>Nor does every grocer cut. On the map above, the closest stores cut prices, because the city store is now a real alternative for all of their customers. A few farther out raise prices slightly. The city store lures away their footloose customers, the ones who were already splitting their shopping, and leaves them with loyal neighbors who will put up with a small increase. A new competitor does not simply lower prices. It rearranges who shops where.</p>
+
+<h2>Scale cuts both ways</h2>
+<p>The obvious answer is to build more stores. Vienna is the usual exhibit. Roughly half of its residents live in municipal or subsidized housing, and private landlords have to compete with it. Why not groceries?</p>
+<p>I simulated public networks of up to eight stores around Hunts Point. If no private grocer ever closes, the logic holds. Private prices fall steadily as the network grows, by about 0.8 percent with eight stores at 10 percent off, and every household gains, shopper or not.</p>
+<p>But grocers do close. Housing has fat in it: rents well above what buildings cost to run, which public supply can compete away. Groceries do not. Food retailers' average net profit in 2024 was 1.7 percent of sales. Let a store lose a tenth of its customers and it may stop covering its rent.</p>
+</div>
+
+<figure class="wide plate">
+<picture><source media="(max-width:640px)" srcset="img/network_m.svg"><img src="img/network.svg" alt="Two charts for public networks of one to eight stores around Hunts Point at a 10 percent discount. Left: if no grocer closes, private prices fall steadily to minus 0.8 percent; at a 6.5 percent margin they fall less; at a 1.7 percent margin they stay near zero and end slightly above it. Right: at a 6.5 percent margin up to 9 private stores close; at 1.7 percent, 5 close with one public store and 41 with eight."></picture>
+<figcaption><b>Competition or replacement.</b> Public networks around Hunts Point at a 10% discount. Whether private prices fall depends on how much profit grocers have to lose. At the industry's typical margin, a large network mostly replaces them.</figcaption>
+</figure>
+
+<div class="col">
+<p>When the model lets stores close at that margin, eight public stores close 41 of 105 private grocers. Prices at the survivors stop falling, and the average household's gain drops from about $23 a month to about $9, because the corner store it used to walk to is gone. If grocers earn more, say the 6.5 percent the FTC estimated during the pandemic, only nine close and prices still fall.</p>
+<p>None of this makes a public network a bad idea. It still delivers real relief. But "competition" and "replacement" turn out to be the same policy at different margins, and nobody knows in advance which one a given neighborhood will get. There is only so much you can squeeze out of a business that keeps two cents on the dollar.</p>
+
+<h2>If the store is full, choose who gets in</h2>
+<p>A full store has to ration somehow. The default, the line, favors whoever can wait. The model tested an alternative: a moderate discount for everyone, and a deeper one at the register for households paying with SNAP benefits, the way some food-assistance programs already reward produce purchases.</p>
+<p>While the store has room, this changes little: SNAP households do about as well when everyone gets 20 percent off. Once the store is full, it decides who gets in. Giving the planned 30 percent to SNAP households only raises the lowest-income fifth's gain at Hunts Point from $5.46 to $7.80 a month, and costs the city slightly less.</p>
+</div>
+
+<figure class="wide plate">
+<picture><source media="(max-width:640px)" srcset="img/snap_m.svg"><img src="img/snap.svg" alt="Two horizontal bars showing who buys the Hunts Point store's baskets. With 30 percent off for everyone, SNAP households buy 65 percent. With 30 percent off for SNAP households only, they buy 90 percent; the lowest-income fifth gains 7.80 dollars a month instead of 5.46, and the city pays 199 thousand dollars a month instead of 214 thousand."></picture>
+<figcaption><b>Who gets in.</b> The store sells the same number of baskets either way. Targeting the discount decides whose baskets they are.</figcaption>
+</figure>
+
+<div class="col">
+<p>The catch is plain. Other households gain much less, about 60 cents a month instead of $2.60. Targeting is a transfer, not a bigger pie, and it concentrates the city store's customers among the most price-conscious shoppers, which, if those shoppers are as different as some economists believe, is exactly what nudges nearby private prices up.</p>
+
+<h2>What I would tell the city</h2>
+<ul class="recs">
+<li><b>Size the discount to the store.</b> About 20 percent at The Peninsula and 10 at La Marqueta, then adjust as real sales come in.</li>
+<li><b>Ration on purpose.</b> If a store will be full, decide who it is for and price that at the register, rather than letting the line decide.</li>
+<li><b>Grow slowly, and where grocers are scarce.</b> A network sited among existing stores is more likely to replace them than to discipline them.</li>
+<li><b>Measure before opening.</b> A survey asking a few thousand households where they shop, and what would make them switch, would answer much of what this model can only assume. The brief sets one out.</li>
+</ul>
+
+<h2>The fine print</h2>
+<p>This is a simulation, not a forecast. Every number rests on assumptions, and the <a href="https://github.com/HavensGuide/PublicGroceryABM/blob/main/The%20Public%20Grocery%20Store%20Is%20Not%20Enough%20Policy%20Brief%20and%20Agent-Based%20Model%20Documentation.pdf">policy brief</a> lists them, along with 142 alternative versions of the model that test which findings survive. The broad picture survives almost all of them: the store fills first, the best discount is the one that just fills it, and a single store moves prices very little. What a network does depends on grocers' margins, which nobody has measured street by street. The details move; the shape holds.</p>
+<p>The city is about to run this experiment for real. It should watch the lines, the shelves and the corner stores as closely as it watches the prices.</p>
+</div>
+</article>
+
+<style>
+footer{margin-top:clamp(40px,6vw,72px);padding:clamp(28px,4vw,44px) 0 clamp(40px,6vw,64px);background:var(--soft);border-top:1px solid var(--line)}
+footer h2{font-size:24px;margin-bottom:6px}
+footer p{font:15px/1.55 'Inter Tight',Inter,Arial,sans-serif;color:var(--muted)}
+</style>
+<footer>
+<div class="wide">
+<h2>Explore it yourself</h2>
+<div class="doors" style="margin-top:14px">
+<a class="door" href="simulation.html"><b>Run the simulation <i>→</i></b><span>Every scenario, on a map of each site.</span></a>
+<a class="door" href="explainer.html"><b>See how the math works <i>→</i></b><span>The model's equations, live, in a toy town.</span></a>
+</div>
+<p style="margin-top:16px">Model, data and the full <a href="https://github.com/HavensGuide/PublicGroceryABM/blob/main/The%20Public%20Grocery%20Store%20Is%20Not%20Enough%20Policy%20Brief%20and%20Agent-Based%20Model%20Documentation.pdf">policy brief</a> are on <a href="https://github.com/HavensGuide/PublicGroceryABM">GitHub</a>. Data: NYS Department of Agriculture and Markets store licenses; US Census Bureau ACS 2023 and TIGER/Line streets; MTA schedules; FMI and FTC on grocery margins.</p>
+</div>
+</footer>
+
+</body>
+</html>

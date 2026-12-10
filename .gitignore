@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# /site  (kept: this repo publishes site/)
 
 # mypy
 .mypy_cache/

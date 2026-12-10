@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the grocery model</title>
+<meta name="claude:search" content="An interactive explainer of an agent-based model of a public grocery store entering a local market. A toy one-street town runs the model's equations live: travel times on a street and transit network, household agents, logit store choice, its link to kernel density estimation, competitive pricing, capacity and welfare. Drag the city store and move sliders to watch shoppers re-sort and prices respond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE  everyday learning, careful and exact, like a good textbook figure
+   IDEA   a scientific plate: one large working specimen (a one-street town) with labelled callouts, then plates for each part
+   PICTURE the street's households split into store catchments, live, with the city store you can drag
+   COLOUR white ground, ink, prussian for private stores and price cuts, carmine for the city store, ochre for price rises
+   TYPE   Literata display + Literata text, KaTeX for equations
+   LAYOUT laptop: title band, plate full width with controls and readouts under it; sections text left, figure right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ed);--mute:light-dark(#596170,#9ba3ae);--rule:light-dark(#d9dce1,#2b3038);--soft:light-dark(#f4f5f7,#171b21);--pru:light-dark(#0b4f8a,#6ea9e2);--car:light-dark(#c1121f,#ff5c63);--och:light-dark(#b0700f,#e3a64a);--b1:light-dark(#e2e5e9,#262b33);--b2:light-dark(#c9ced6,#353b46);--plum:light-dark(#6d3b9e,#b892e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:.6em 0}a{color:var(--pru)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Literata,Georgia,serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.katex{font-size:1.05em}.eq{overflow-x:auto;padding:4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule)}
+.top h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.lede{max-width:66ch;color:var(--ink);margin-top:14px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:15px}
+.toc a{text-decoration:none;border-bottom:1px solid var(--rule)}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Inside the grocery model</h1>
+<p class="lede">The public grocery simulation is a toy town scaled up: households choose among stores by price, travel time and size; private grocers reset prices to make the most money; a city store prices below them until it runs out of room. Below, a one-street version runs the same equations live in your browser. Drag the city store, move the sliders, and every figure on this page updates.</p>
+<nav class="toc"><a href="./">The essay</a><a href="#geometry">Travel times</a><a href="#agents">Agents</a><a href="#choice">Choice</a><a href="#kde">The KDE connection</a><a href="#pricing">Pricing</a><a href="#capacity">Capacity</a><a href="#welfare">Welfare</a><a href="#real">Toy versus real</a><a href="simulation.html">Interactive simulation</a></nav>
+</div></header>
+
+<style>
+.plate{background:var(--soft);border-bottom:1px solid var(--rule)}
+.hero{height:clamp(300px,42vw,430px)}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 26px;margin-top:14px;align-items:end}
+.ctrl label{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.ctrl output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--car);margin:0}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{flex:1;min-height:44px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink);border:0;border-left:1px solid var(--rule);cursor:pointer;padding:6px 8px}
+.seg button:first-child{border-left:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--car);outline-offset:2px}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-top:18px;border-top:2px solid var(--ink)}
+.reads div{padding:10px 12px 6px 0;border-bottom:1px solid var(--rule)}
+.reads b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1;white-space:nowrap}
+.reads span{font-size:14px;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid var(--rule)}
+.note{font-size:14px;color:var(--mute)}
+</style>
+<section class="band plate" aria-label="Toy model"><div class="wrap">
+<h2 style="font-size:clamp(22px,2.6vw,28px)">One street, twelve grocers and a city store</h2>
+<p class="note" style="margin-top:6px">A made-up 4 km street, about 14,000 households, lower incomes in the west and higher in the east. The model's own calibrated parameters; drag the red star to move the city store.</p>
+<div class="fig hero" id="hero"><svg id="heroSvg" style="touch-action:pan-y" role="img" aria-label="Households along the street, coloured by the store they shop at"></svg></div>
+<div class="key"><span><i class="sw" style="background:var(--car)"></i>city store's customers</span><span><i class="sw" style="background:var(--b2)"></i><i class="sw" style="background:var(--b1);margin-left:-3px"></i>each private store's customers</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--rule) 0 2px,transparent 2px 5px)"></i>outside option (bodegas, online, farther stores)</span><span>Store dots: <b style="color:var(--pru)">cut</b>, <b style="color:var(--och)">raised</b>, white = barely moved</span></div>
+<div class="ctrls">
+<div class="ctrl"><label for="disc">Discount <output id="discO"></output></label><input type="range" id="disc" min="0" max="40" step="5" value="30"></div>
+<div class="ctrl"><label for="trav">Travel aversion <output id="travO"></output></label><input type="range" id="trav" min="0.5" max="2" step="0.1" value="1"></div>
+<div class="ctrl"><label>Capacity</label><div class="seg" id="cap"><button data-v="1" aria-pressed="true">Planned</button><button data-v="2" aria-pressed="false">Double</button><button data-v="Infinity" aria-pressed="false">No limit</button></div></div>
+<div class="ctrl"><label>Model version</label><div class="seg" id="ver"><button data-v="base" aria-pressed="true">Base</button><button data-v="sort" aria-pressed="false">Stronger sorting</button></div></div>
+</div>
+<div class="reads" id="reads"></div>
+</div></section>
+
+<style>
+.sec{border-bottom:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.two h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:10px}
+.small{height:320px}
+.rows{display:grid;gap:6px;font-size:15px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center}
+.bar{height:16px;background:var(--rule);border-radius:2px;position:relative}.bar i{position:absolute;inset:0 auto 0 0;border-radius:2px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+select{font:inherit;font-size:16px;min-height:44px;padding:4px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pg{margin-top:clamp(24px,3vw,40px);border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:clamp(16px,2.4vw,28px)}
+.pg h3{font-size:clamp(19px,2vw,23px)}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.pggrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:820px){.pggrid{grid-template-columns:minmax(0,1fr)}}
+.tex{overflow-x:auto;overflow-y:hidden;padding:2px 0;font-size:16px}
+.tex .katex-display{margin:.5em 0}
+.say{font-size:16px;line-height:1.65}
+.c-pr{color:var(--pru)}.c-tr{color:var(--och)}.c-sz{color:var(--plum)}.c-ca{color:var(--car)}
+.say .c-pr,.say .c-tr,.say .c-sz,.say .c-ca{font-weight:600}
+.scrub{cursor:ew-resize;border-bottom:2px dashed currentColor;touch-action:none;user-select:none;-webkit-user-select:none;font-variant-numeric:tabular-nums;border-radius:2px;padding:0 1px}
+.scrub:hover,.scrub:focus-visible{background:color-mix(in srgb,currentColor 14%,transparent);outline:none}
+.mini{position:relative;height:170px}
+@media(max-width:600px){.tex{font-size:14px}}.mini>svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+
+<section class="band sec" id="geometry"><div class="wrap two">
+<div>
+<h2>Travel time is measured on the street and transit network</h2>
+<p>Distance in the model is never a straight line. Every census tract and every store is snapped to the nearest corner of the city's street map (Census TIGER roads, with expressways removed because no one walks on them). Walking along a block takes its length at 4.8 km/h.</p>
+<p>Subway and bus routes are added from the MTA's published schedules. Boarding costs half the midday headway as an expected wait, up to 20 minutes, plus a 2-minute penalty for the fare and the uncertainty, and 2 more minutes each way to reach a subway platform. Riding costs the scheduled time between stops.</p>
+<p>The travel time from a household to a store is the cheapest route through that graph, found with Dijkstra's algorithm. Click any corner in the figure to run it.</p>
+</div>
+<div>
+<div class="fig small" id="netFig"><svg id="netSvg" role="img" aria-label="A small street grid with a subway line; clicking a corner shows the fastest route to each store"></svg></div>
+<p class="cap" id="netCap"></p>
+</div>
+</div></section>
+
+<section class="band sec" id="agents"><div class="wrap two">
+<div>
+<h2>Each tract becomes five households that differ in income</h2>
+<p>An agent is one income fifth of one census tract, carrying a fifth of its households. Incomes spread around the tract median as a log-normal, <span class="m">y = \tilde y\,e^{0.8z}</span> at the fifths' midpoints <span class="m">z \in \{\pm1.28,\pm0.52,0\}</span>.</p>
+<p>Two numbers set how an agent shops. Price sensitivity <span class="m">\alpha_i</span> is how much utility a price-index point costs. Travel aversion <span class="m">\beta_i</span> is how much utility a minute costs. In the base model everyone's <span class="m">\alpha</span> is the same, and <span class="m">\beta_i</span> rises in proportion to income because the value of time does (US Department of Transportation guidance puts it at half the hourly wage). So richer agents act less price-sensitive per minute: a dollar saved is worth fewer minutes to them.</p>
+<p>The stronger-sorting version instead assumes lower-income agents are much more price-sensitive and everyone dislikes travel equally. That assumption is what can make deep discounts raise private prices.</p>
+</div>
+<div>
+<div class="seg" id="agVer" style="max-width:360px;margin-bottom:12px"><button data-v="base" aria-pressed="true">Base model</button><button data-v="sort" aria-pressed="false">Stronger sorting</button></div>
+<label for="agMed" style="font-size:15px">Tract median income <output id="agMedO" style="font-weight:600"></output></label>
+<input type="range" id="agMed" min="20000" max="100000" step="5000" value="35000">
+<div id="agRows" class="rows" style="margin-top:8px"></div>
+<p class="cap">Weights are relative to a $50,000 household. The number on the right, travel weight over price weight, is what drives sorting: it says how costly a minute is compared with a price cut, so agents with a high ratio will not travel far for a discount.</p>
+</div>
+</div></section>
+
+<section class="band sec" id="choice"><div class="wrap two">
+<div>
+<h2>A household splits its basket by logit choice</h2>
+<p>For agent <span class="m">i</span> and store <span class="m">j</span>, the model scores</p>
+<div class="eq m">V_{ij} = -\alpha_i\,p_j \;-\; \beta_i\,t_{ij} \;+\; \theta \ln(\text{sq ft}_j/10{,}000)</div>
+<p>and turns the scores into shares with a nested logit: all stores share one nest, with <span class="m">\rho = 0.6</span>, and the outside option (bodegas, online, farther stores, at prices about 10% higher) sits alone.</p>
+<div class="eq m">s_{ij} = \underbrace{\frac{e^{V_{ij}/\rho}}{\sum_k e^{V_{ik}/\rho}}}_{\text{which store}}\;\cdot\;\underbrace{\frac{e^{I_i}}{e^{I_i}+e^{\delta_0-\alpha_i p_0}}}_{\text{a store at all}},\qquad I_i = \rho\ln\sum_k e^{V_{ik}/\rho}</div>
+<p>Shares are fractions of each household's monthly basket, not all-or-nothing picks: a household two blocks from a supermarket still buys some groceries at the small shop next door. Dividing by <span class="m">\rho</span> sharpens the competition among stores relative to the outside option.</p>
+</div>
+<div>
+<label for="chX" style="font-size:15px">Household position on the street <output id="chXO" style="font-weight:600"></output></label>
+<input type="range" id="chX" min="0" max="4" step="0.05" value="1.4">
+<label for="chQ" style="font-size:15px">Income fifth</label>
+<div class="seg" id="chQ" style="margin-bottom:10px"><button data-v="0" aria-pressed="true">Lowest</button><button data-v="2" aria-pressed="false">Middle</button><button data-v="4" aria-pressed="false">Highest</button></div>
+<div id="chRows" class="rows"></div>
+<p class="cap">Shares with the city store open, at the plate's current settings. Minutes are one-way walking time.</p>
+</div>
+</div><div class="wrap">
+<div class="pg" id="pg1"><h3>Try the numbers: two stores and the outside option</h3>
+<p class="hint">Drag any underlined number sideways, or click it and use the arrow keys. Prices are dollars for the monthly $300 core basket.</p>
+<div class="pggrid"><div>
+<div class="tex">V = -\htmlClass{c-pr}{\alpha\,p}\;-\;\htmlClass{c-tr}{\beta_i\,t}\;+\;\htmlClass{c-sz}{\theta\ln(\text{size}/10\text{k})}</div>
+<div class="tex">V_A = -\htmlClass{c-pr}{0.0171\times\htmlClass{pv-pA}{300}}-\htmlClass{c-tr}{\htmlClass{po-bi}{0.28}\times\htmlClass{pv-tA}{4}}+\htmlClass{c-sz}{0.5\ln(\htmlClass{pv-zA}{10}/10)}=\htmlClass{po-VA}{0}</div>
+<div class="tex">V_B = -\htmlClass{c-pr}{0.0171\times\htmlClass{pv-pB}{270}}-\htmlClass{c-tr}{\htmlClass{po-bi}{0.28}\times\htmlClass{pv-tB}{12}}+\htmlClass{c-sz}{0.5\ln(\htmlClass{pv-zB}{20}/10)}=\htmlClass{po-VB}{0}</div>
+<div class="tex">s_A=\underbrace{\frac{e^{V_A/\rho}}{e^{V_A/\rho}+e^{V_B/\rho}}}_{\htmlClass{po-wA}{0}\ \text{of store spending}}\times\underbrace{\frac{e^{I}}{e^{I}+e^{V_0}}}_{\htmlClass{po-pin}{0}\ \text{at stores at all}}=\htmlClass{po-sA}{0},\qquad \rho=\htmlClass{pv-rho}{0.6}</div>
+</div><div>
+<div class="mini" style="height:120px"><svg id="pg1svg" role="img" aria-label="This household's basket split between store A, store B and the outside option"></svg></div>
+<p class="say">Store A's appeal is <span class="c-pr">its price, $<span class="pv-pA"></span> at 0.0171 per dollar</span>, <span class="c-tr">minus the walk, <span class="pv-tA"></span> minutes at <span class="po-bi"></span> per minute for a $<span class="pv-y"></span>k household</span>, <span class="c-sz">plus a bonus for size</span>. For this household one more minute each way, on every trip this month, is worth about <b>$<span class="po-mpd"></span></b> off the basket, roughly $<span class="po-mpw"></span> per minute actually walked at six round trips a month. On travel alone, a store <span class="po-dt"></span> minutes farther must be <b>$<span class="po-need"></span></b> cheaper to break even. The model's travel weight is set so that the average trip takes 9 minutes, which makes shoppers very attached to nearby stores.</p>
+</div></div></div></div></section>
+
+<section class="band sec" id="kde" style="background:var(--soft)"><div class="wrap two">
+<div>
+<h2>Yes, it is a kernel model, with one twist</h2>
+<p>Write a store's attraction for a household as a height times a decay in travel time:</p>
+<div class="eq m">e^{V_{ij}/\rho} = \underbrace{e^{(-\alpha p_j+\theta\ln \text{size}_j)/\rho}}_{\text{height } h_j}\;\cdot\;\underbrace{e^{-t_{ij}/(\rho/\beta_i)}}_{K(t_{ij})}</div>
+<p><span class="m">K</span> is an exponential (Laplace) kernel in travel minutes with bandwidth <span class="m">\rho/\beta_i</span>, about 2 minutes for a middle-income household. Summing kernels gives two familiar objects:</p>
+<p><b>Accessibility</b>, from the household's side: <span class="m">A_i=\sum_k h_k K(t_{ik})</span> is a weighted kernel density estimate of stores, evaluated where the household lives. Its log is the logsum the model uses to measure welfare.</p>
+<p><b>Market potential</b>, from the store's side: <span class="m">\sum_i w_i K(t_{ij})</span> is a kernel density estimate of households, evaluated at the store.</p>
+<p>The twist is the normalization. A KDE just adds kernels up. Logit divides each household's kernel by its total, <span class="m">s_{ij}\propto h_jK(t_{ij})/A_i</span>, so every household spends one basket in total, and stores compete for it. Geographers call this the Huff model; with a narrow bandwidth it becomes a nearest-store map, and with a wide one shoppers spread across many stores. Flip the figure to see each step.</p>
+</div>
+<div>
+<div class="seg" id="kdeMode" style="margin-bottom:10px"><button data-v="raw" aria-pressed="true">Kernels, added</button><button data-v="norm" aria-pressed="false">Divided by the total</button></div>
+<label for="bw" style="font-size:15px">Bandwidth <span class="m">\rho/\beta</span> <output id="bwO" style="font-weight:600"></output></label>
+<input type="range" id="bw" min="0.5" max="12" step="0.5" value="2">
+<p class="cap" style="margin:0">The model's own value is about 2 minutes for a middle-income household; widen it to watch the kernels overlap.</p>
+<div class="fig small" style="height:300px"><svg id="kdeSvg" role="img" aria-label="Store kernels along the street and their normalised shares"></svg></div>
+<p class="cap" id="kdeCap"></p>
+</div>
+</div><div class="wrap">
+<div class="pg" id="pg2"><h3>Try the numbers: the kernel</h3>
+<p class="hint">Drag the underlined numbers. Travel aversion β is per minute; ρ is the nesting parameter.</p>
+<div class="pggrid"><div>
+<div class="tex">e^{V/\rho}=\underbrace{e^{(-\alpha p+\theta\ln\text{size})/\rho}}_{\htmlClass{c-sz}{\text{height}}}\cdot\underbrace{e^{-\htmlClass{c-tr}{t}/\htmlClass{c-pr}{h}}}_{\text{kernel }K(t)},\qquad \htmlClass{c-pr}{h}=\frac{\rho}{\beta}=\frac{\htmlClass{pv-rho}{0.6}}{\htmlClass{pv-beta}{0.28}}=\htmlClass{c-pr}{\htmlClass{po-h}{0}}\text{ min}</div>
+<div class="tex">K(\htmlClass{c-tr}{\htmlClass{pv-t}{6}})=e^{-\htmlClass{c-tr}{\htmlClass{pv-t}{6}}/\htmlClass{c-pr}{\htmlClass{po-h}{0}}}=\htmlClass{po-K}{0}</div>
+</div><div>
+<div class="mini"><svg id="pg2svg" role="img" aria-label="The exponential kernel against travel minutes, with the chosen distance marked"></svg></div>
+<p class="say">The <span class="c-pr">bandwidth h = <span class="po-h"></span> minutes</span>. Every <b><span class="po-half"></span> minutes</b> of extra travel halves a store's pull, so a store <span class="c-tr"><span class="pv-t"></span> minutes away</span> pulls <b><span class="po-Kp"></span></b> as hard as one next door. A kernel density estimate uses the same shape; logit then divides by the household's total.</p>
+</div></div></div></div></section>
+
+<section class="band sec" id="pricing"><div class="wrap two">
+<div>
+<h2>Private grocers price for the customers they actually have</h2>
+<p>Each month every private store moves 40% of the way toward its profit-maximizing price, given everyone else's. With unit cost <span class="m">c_j</span> (higher for small stores), that best response is</p>
+<div class="eq m">p_j = c_j + \frac{Q_j}{-\partial Q_j/\partial p_j},\qquad -\frac{\partial Q_j}{\partial p_j}=\sum_i w_i\,\alpha_i\,s_{ij}\Big[\tfrac{1}{\rho}-\tfrac{1-\rho}{\rho}\,s_{ij|\text{nest}}-s_{ij}\Big]</div>
+<p>The bracket is each customer's price responsiveness. It is smallest for households the store already dominates, its captive neighbours, and largest for footloose customers who split their shopping. Markup is sales divided by responsiveness.</p>
+<p>So the city store changes rival prices in two ways. It adds a real alternative for every customer nearby, which raises responsiveness and pushes prices down. And it pulls away whichever customers are easiest to pull, which can leave a store with a more captive, less responsive base and push its price up. Which wins depends on who leaves.</p>
+<label for="prSt" style="font-size:15px;display:block;margin-top:10px">Look at one private store</label>
+<select id="prSt"></select>
+<div id="prRows" class="rows" style="margin-top:10px"></div>
+</div>
+<div style="position:sticky;top:16px">
+<div class="fig small" style="height:340px"><svg id="prSvg" role="img" aria-label="Private store prices over 24 months after the city store opens"></svg></div>
+<p class="cap">Prices of every private store, month by month, relative to before the city store opened. The selected store is drawn heavier.</p>
+</div>
+</div><div class="wrap">
+<div class="pg" id="pg3"><h3>Try the numbers: why captive customers mean higher markups</h3>
+<p class="hint">One group of identical customers, so the best-response formula collapses to one line. Drag the underlined numbers.</p>
+<div class="pggrid"><div>
+<div class="tex">\frac{p-c}{c}=\frac{1}{\alpha\,c\,\Big[\tfrac{1}{\rho}-\tfrac{1-\rho}{\rho}\,\htmlClass{c-ca}{s_{\text{nest}}}-\htmlClass{c-tr}{s}\Big]}</div>
+<div class="tex">=\frac{1}{4.35\times\Big[\tfrac{1}{\htmlClass{pv-rho}{0.6}}-\tfrac{1-\htmlClass{pv-rho}{0.6}}{\htmlClass{pv-rho}{0.6}}\times\htmlClass{c-ca}{\htmlClass{pv-sc}{0.30}}-\htmlClass{c-tr}{\htmlClass{po-s}{0}}\Big]}=\frac{1}{4.35\times\htmlClass{po-br}{0}}=\htmlClass{po-mk}{0}</div>
+<div class="tex">\htmlClass{c-tr}{s}=\htmlClass{c-ca}{s_{\text{nest}}}\times\htmlClass{pv-pin}{0.65}\ \ \text{(share spent at stores at all)}</div>
+</div><div>
+<div class="mini"><svg id="pg3svg" role="img" aria-label="Markup over cost rising with the store's share of its customers' spending"></svg></div>
+<p class="say">If this store gets <span class="c-ca"><span class="pv-sc"></span> of its customers' store spending</span>, it prices <b><span class="po-mk"></span></b> over cost. Customers it dominates barely respond to its price, so the bracket shrinks and the markup grows. A city store that leaves a rival only its captive neighbours pushes <span class="c-ca">s<sub>nest</sub></span> up for the customers who remain.</p>
+</div></div></div></div></section>
+
+<section class="band sec" id="capacity"><div class="wrap two">
+<div>
+<h2>A full store rations by queue, not by price</h2>
+<p>The city store's price is fixed by policy: the discount times the sales-weighted price of private stores within 1.5 km. When more households want to shop there than it can serve, something else has to give: lines, empty shelves, a trip at an awkward hour.</p>
+<p>The model adds a congestion cost <span class="m">\lambda</span> to the city store's utility and finds, by bisection, the smallest <span class="m">\lambda \ge 0</span> at which demand fits capacity (floor area times $700 a square foot a year, in $300 baskets). <span class="m">\lambda</span> is a shadow price. Past the point where the store fills, a deeper discount mostly raises <span class="m">\lambda</span>: the extra savings are spent waiting.</p>
+</div>
+<div>
+<div class="fig small"><svg id="capSvg" role="img" aria-label="City store demand falling as the queue cost rises, with capacity as a horizontal line"></svg></div>
+<p class="cap" id="capCap"></p>
+</div>
+</div></section>
+
+<section class="band sec" id="welfare"><div class="wrap two">
+<div>
+<h2>Benefit is the change in a soft minimum</h2>
+<p>The logsum <span class="m">\ln\big(e^{I_i}+e^{\delta_0-\alpha_i p_0}\big)</span> is a smooth version of "the best option available": it is close to the largest utility, plus a bonus for having several good ones. Dividing its change by price sensitivity turns it into dollars, the compensating variation:</p>
+<div class="eq m">CV_i = \frac{\text{logsum}_i^{\text{after}}-\text{logsum}_i^{\text{before}}}{\alpha_i}\times\frac{\$300}{\bar p}</div>
+<p>The model splits it in two. The <b>spillover</b> part is what households would gain from private stores' new prices alone; the rest is the <b>direct</b> gain from the city store. One caution: the "several good options" bonus means a new store adds some benefit even at no discount, because logit treats variety as valuable. That is standard but generous.</p>
+</div>
+<div>
+<div class="fig small"><svg id="welSvg" role="img" aria-label="Monthly benefit per household along the street, direct and spillover"></svg></div>
+<p class="cap" id="welCap"></p>
+</div>
+</div><div class="wrap">
+<div class="pg" id="pg4"><h3>Try the numbers: the soft minimum and the variety bonus</h3>
+<p class="hint">Three options with utilities you can drag; option 3 is a new store. Plain logit here for simplicity.</p>
+<div class="pggrid"><div>
+<div class="tex">\text{logsum}=\ln\!\big(e^{\htmlClass{c-pr}{\htmlClass{pv-v1}{-6}}}+e^{\htmlClass{c-tr}{\htmlClass{pv-v2}{-7}}}+e^{\htmlClass{c-ca}{\htmlClass{pv-v3}{-8}}}\big)=\underbrace{\htmlClass{po-mx}{0}}_{\text{best option}}+\underbrace{\htmlClass{po-bn}{0}}_{\text{variety bonus}}</div>
+<div class="tex">CV=\frac{\Delta\text{logsum}}{\alpha}=\frac{\htmlClass{po-dl}{0}}{0.0171\ \text{per \$}}=\htmlClass{c-ca}{\$\htmlClass{po-cv}{0}}\ \text{a month}</div>
+</div><div>
+<div class="mini" style="height:130px"><svg id="pg4svg" role="img" aria-label="Three option utilities on a line, with the best one and the logsum marked"></svg></div>
+<p class="say">Options 1 and 2 are worth <span class="c-pr"><span class="pv-v1"></span></span> and <span class="c-tr"><span class="pv-v2"></span></span>. The logsum sits just above the best option: <b><span class="po-mx"></span></b> plus a bonus of <b><span class="po-bn"></span></b> for having alternatives. Adding <span class="c-ca">option 3 at <span class="pv-v3"></span></span> raises it by <span class="po-dl"></span>, worth <b>$<span class="po-cv"></span> a month</b>. Drag option 3 far below the others: the gain shrinks toward zero but never reaches it.</p>
+</div></div></div></div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}}
+</style>
+<section class="band" id="real"><div class="wrap">
+<h2 style="font-size:clamp(26px,3.2vw,36px);max-width:22ch">The real model is this toy, scaled up to real places</h2>
+<p style="max-width:70ch">Everything above runs the same equations as the full model. What changes is the geography and how the parameters are set.</p>
+<div class="scroll"><table>
+<thead><tr><th>Part</th><th>This page</th><th>The full model</th></tr></thead>
+<tbody>
+<tr><td>Geography</td><td>One 4 km street, walking only</td><td>Real streets and subway and bus schedules around each site, Dijkstra travel times, capped at 120 minutes</td></tr>
+<tr><td>Households</td><td>100 made-up blocks × 5 income fifths</td><td>Census tracts within 2 km of the site × 5 income fifths, with real household counts and median incomes</td></tr>
+<tr><td>Stores</td><td>12 made-up private stores</td><td>Every licensed food store within 3 km: 105 around Hunts Point, 181 around East Harlem, with floor areas</td></tr>
+<tr><td>Parameters</td><td colspan="2">Price sensitivity, travel aversion and the outside option are set together so that, before the city store opens, stores earn a 15% margin, 35% of spending goes to the outside option, and the average trip takes 9 minutes. <span class="m">\rho=0.6</span> and <span class="m">\theta=0.5</span> are fixed. The page re-solves the outside option for its own town.</td></tr>
+<tr><td>Checks</td><td colspan="2">A new discount supercenter should lower nearby rivals' prices by about 1% (Basker and Noel), and lower-income households should pay slightly less for the same goods (Broda, Leibtag and Weinstein).</td></tr>
+<tr><td>Robustness</td><td colspan="2">142 alternative versions vary every assumption above; the policy brief reports which findings survive.</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:14px">Code and data: <a href="https://github.com/HavensGuide/PublicGroceryABM">github.com/HavensGuide/PublicGroceryABM</a> (model.py holds these equations line for line). To run them on the real sites, open the <a href="simulation.html">interactive simulation</a>.</p>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+// ---------- toy town ----------
+const L=4,NB=100,MINKM=1.3/4.8*60;      // walking minutes per km, with a 1.3 street detour
+const Z5=[-1.2816,-0.5244,0,0.5244,1.2816];
+const PRIV=[[0.22,4000],[0.55,2500],[0.92,14000],[1.2,3000],[1.5,6000],[1.95,28000],[2.3,2500],[2.62,9000],[2.95,3500],[3.25,22000],[3.58,5000],[3.86,3000]];
+const J=PRIV.length,NSx=J+1;
+const VERS={base:{alpha:4.349,beta:0.2793,rho:0.6,theta:0.5},sort:{alpha:3.585,beta:0.1620,rho:0.6,theta:0.5}};
+const ag=[];
+for(let b=0;b<NB;b++){const x=(b+.5)*L/NB;const hh=0.42*(110+470*Math.exp(-(((x-1.25)/.55)**2))+330*Math.exp(-(((x-2.9)/.5)**2)));const med=24000*Math.exp(.33*x);
+ Z5.forEach((z,q)=>ag.push({x,b,q,w:hh/5,y:med*Math.exp(.8*z)}));}
+const NA=ag.length;
+const sx=new Float64Array(NSx),sq=new Float64Array(NSx),cost=new Float64Array(NSx),lsz=new Float64Array(NSx);
+PRIV.forEach(([x,s],j)=>{sx[j]=x;sq[j]=s});sx[J]=1.62;sq[J]=20000;
+for(let j=0;j<NSx;j++){cost[j]=1+.05*Math.max(0,Math.log(20000/sq[j]));lsz[j]=Math.log(sq[j]/1e4)}
+const T=new Float64Array(NA*NSx);
+function setT(j){for(let i=0;i<NA;i++)T[i*NSx+j]=Math.abs(ag[i].x-sx[j])*MINKM}
+for(let j=0;j<NSx;j++)setT(j);
+function rel(ver,y){if(ver==='base'){const yy=Math.max(y,1e4);return[1,yy/5e4]}return[Math.min(3,Math.max(.35,Math.sqrt(5e4/y))),1]}
+function mkP(ver,tm){const P={...VERS[ver],ver};P.beta*=tm;P.ar=new Float64Array(NA);P.br=new Float64Array(NA);ag.forEach((a,i)=>{const[r1,r2]=rel(ver,a.y);P.ar[i]=r1;P.br[i]=r2});return P}
+const S=new Float64Array(NA*NSx),SC=new Float64Array(NA*NSx),LS=new Float64Array(NA),PIN=new Float64Array(NA),vr=new Float64Array(NSx);
+function shares(P,pr,open,lam){
+ const{rho,alpha,beta,theta,d0}=P;
+ for(let i=0;i<NA;i++){const a=alpha*P.ar[i],bi=beta*P.br[i],o=i*NSx;let m=-1e300;
+  for(let j=0;j<NSx;j++){if(!open[j]){vr[j]=-1e300;continue}let v=-a*pr[j]-bi*T[o+j]+theta*lsz[j];if(j===J)v-=lam;vr[j]=v/rho;if(vr[j]>m)m=vr[j]}
+  let D=0;for(let j=0;j<NSx;j++)if(open[j])D+=Math.exp(vr[j]-m);
+  const inc=rho*(m+Math.log(D)),dd=d0-a*1.3,top=Math.max(inc,dd),ls=top+Math.log(Math.exp(inc-top)+Math.exp(dd-top)),pin=Math.exp(inc-ls);
+  LS[i]=ls;PIN[i]=pin;
+  for(let j=0;j<NSx;j++){const sc=open[j]?Math.exp(vr[j]-m)/D:0;SC[o+j]=sc;S[o+j]=sc*pin}}
+}
+function demand(){const q=new Float64Array(NSx);for(let i=0;i<NA;i++)for(let j=0;j<NSx;j++)q[j]+=ag[i].w*S[i*NSx+j];return q}
+function bestResp(P,pr,open,lam){shares(P,pr,open,lam);const{rho,alpha}=P;const q=new Float64Array(NSx),dq=new Float64Array(NSx);
+ for(let i=0;i<NA;i++){const a=alpha*P.ar[i],w=ag[i].w,o=i*NSx;for(let j=0;j<J;j++){const s=S[o+j];q[j]+=w*s;dq[j]+=w*a*s*(1/rho-(1-rho)/rho*SC[o+j]-s)}}
+ const br=new Float64Array(NSx);for(let j=0;j<J;j++)br[j]=cost[j]+q[j]/Math.max(dq[j],1e-12);return{br,q,dq}}
+const OPEN0=Array.from({length:NSx},(_,j)=>j<J),OPEN1=Array(NSx).fill(true);
+const baseCache={};
+function baseline(ver,tm){const k=ver+tm;if(baseCache[k])return baseCache[k];const P=mkP(ver,tm);
+ const pr=new Float64Array(NSx);for(let j=0;j<NSx;j++)pr[j]=cost[j]*1.2;
+ let lo=-12,hi=12;for(let it=0;it<40;it++){P.d0=(lo+hi)/2;shares(P,pr,OPEN0,0);let o=0,W=0;for(let i=0;i<NA;i++){o+=ag[i].w*(1-PIN[i]);W+=ag[i].w}(o/W>.35)?(hi=P.d0):(lo=P.d0)}
+ for(let it=0;it<600;it++){const{br}=bestResp(P,pr,OPEN0,0);let d=0;for(let j=0;j<J;j++){const n=.5*pr[j]+.5*br[j];d=Math.max(d,Math.abs(n-pr[j]));pr[j]=n}if(d<1e-7)break}
+ const r=bestResp(P,pr,OPEN0,0);const ls0=Float64Array.from(LS),s0=Float64Array.from(S);
+ return baseCache[k]={P,p0:pr,q0:r.q,dq0:r.dq,ls0,s0,scale:300/wavg(pr,r.q,j=>j<J)}}
+function wavg(v,w,f){let a=0,b=0;for(let j=0;j<J;j++)if(f(j)){a+=v[j]*w[j];b+=w[j]}return b>0?a/b:NaN}
+const CAP0=20000*700/12/300;
+function simulate(st){const B=baseline(st.ver,st.tm),P=B.P;const pr=Float64Array.from(B.p0);let q=Float64Array.from(B.q0),lam=0,br,dq;const cap=CAP0*st.cap,path=[];
+ const local=j=>Math.abs(sx[j]-sx[J])<=1.5;
+ const pubQ=l=>{shares(P,pr,OPEN1,l);let s=0;for(let i=0;i<NA;i++)s+=ag[i].w*S[i*NSx+J];return s};
+ for(let m=1;m<=24;m++){pr[J]=(1-st.disc)*wavg(pr,q,local);
+  lam=0;if(isFinite(cap)&&pubQ(0)>cap){let lo=0,hi=1;while(pubQ(hi)>cap)hi*=2;for(let k=0;k<30;k++){const mid=(lo+hi)/2;pubQ(mid)>cap?lo=mid:hi=mid}lam=hi}
+  const r=bestResp(P,pr,OPEN1,lam);br=r.br;dq=r.dq;q=demand();q[J]=0;for(let i=0;i<NA;i++)q[J]+=ag[i].w*S[i*NSx+J];
+  path.push(Array.from(pr));for(let j=0;j<J;j++)pr[j]+=.4*(br[j]-pr[j])}
+ shares(P,pr,OPEN1,lam);const s1=Float64Array.from(S),ls1=Float64Array.from(LS),q1=demand();
+ shares(P,pr,OPEN0,0);const lsSp=Float64Array.from(LS);
+ const cv=new Float64Array(NA),sp=new Float64Array(NA);for(let i=0;i<NA;i++){const a=P.alpha*P.ar[i];cv[i]=(ls1[i]-B.ls0[i])/a*B.scale;sp[i]=(lsSp[i]-B.ls0[i])/a*B.scale}
+ const r1=bestResp(P,pr,OPEN1,lam);shares(P,pr,OPEN1,lam);
+ return{B,P,pr,q1,s1,cv,sp,lam,cap,path,dq1:r1.dq,pubQ}}
+// ---------- state ----------
+const st={disc:.3,tm:1,cap:1,ver:'base'};let R=null;
+const fmt=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
+const pct=v=>{const r=Math.round(v*1000)/10;return (r===0?'0.0':fmt(r))+'%'};
+const money=v=>'$'+v.toFixed(2);
+function svgSize(s){return[s.clientWidth||600,s.clientHeight||300]}
+function el(tag,attrs,txt){if(tag==='text'&&!('fill' in attrs))attrs.fill='var(--ink)';const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
+function changeCol(d){return d<=-.0005?'var(--pru)':d>=.0005?'var(--och)':'var(--bg)'}
+// ---------- hero ----------
+const hs=$('#heroSvg');let drag=false,hx=null;
+function drawHero(){if(!R)return;const[W,H]=svgSize(hs);hs.innerHTML='';const ml=14,mr=12,mt=14,mb=68,pw=W-ml-mr,ph=H-mt-mb;hx=x=>ml+x/L*pw;
+ const defs=el('defs');const pat=el('pattern',{id:'hat',width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});pat.append(el('rect',{width:5,height:5,fill:'var(--bg)'}),el('line',{x1:0,y1:0,x2:0,y2:5,stroke:'var(--b2)','stroke-width':2}));defs.append(pat);hs.append(defs);
+ const tot=new Float64Array(NB),lay=[];for(let j=0;j<NSx;j++)lay.push(new Float64Array(NB));
+ for(let i=0;i<NA;i++){const b=ag[i].b;tot[b]+=ag[i].w;for(let j=0;j<NSx;j++)lay[j][b]+=ag[i].w*R.s1[i*NSx+j]}
+ const ymax=Math.max(...tot)*1.04,yy=v=>mt+ph-v/ymax*ph,bw=pw/NB;
+ const order=[...Array(NSx).keys()].sort((a,b)=>sx[a]-sx[b]);const cum=new Float64Array(NB);
+ order.forEach((j,k)=>{let d='';for(let b=0;b<NB;b++){const y0=cum[b],y1=cum[b]+lay[j][b];if(lay[j][b]>ymax*.002)d+=`M${(ml+b*bw).toFixed(1)} ${yy(y0).toFixed(1)}V${yy(y1).toFixed(1)}h${(bw+.4).toFixed(1)}V${yy(y0).toFixed(1)}z`;cum[b]=y1}
+  hs.append(el('path',{d,fill:j===J?'var(--car)':(k%2?'var(--b2)':'var(--b1)')}))});
+ let d='';for(let b=0;b<NB;b++)d+=`M${(ml+b*bw).toFixed(1)} ${yy(cum[b]).toFixed(1)}V${yy(tot[b]).toFixed(1)}h${(bw+.4).toFixed(1)}V${yy(cum[b]).toFixed(1)}z`;hs.append(el('path',{d,fill:'url(#hat)'}));
+ hs.append(el('line',{x1:ml,x2:W-mr,y1:mt+ph,y2:mt+ph,stroke:'var(--ink)'}));
+ [0,1,2,3,4].forEach(k=>{hs.append(el('text',{x:hx(k),y:mt+ph+60,'text-anchor':k?k===4?'end':'middle':'start','font-size':13,fill:'var(--mute)'},k+' km'))});
+ hs.append(el('text',{x:2,y:mt+10,'font-size':13,fill:'var(--mute)'},Math.round(ymax/(L/NB*1000)*100)+' households per 100 m'));
+ for(let j=0;j<J;j++){const r=3+Math.sqrt(sq[j])/22,ch=R.pr[j]/R.B.p0[j]-1;hs.append(el('circle',{cx:hx(sx[j]),cy:mt+ph+16,r,fill:changeCol(ch),stroke:'var(--ink)','stroke-width':1}));
+  if(Math.abs(ch)>=.0005&&W>520)hs.append(el('text',{x:hx(sx[j]),y:mt+ph+40,'text-anchor':'middle','font-size':12,fill:'var(--ink)'},pct(ch)))}
+ const g=el('g',{tabindex:0,role:'slider','aria-label':'City store position','aria-valuenow':sx[J].toFixed(2),style:'cursor:grab;outline:none'});
+ g.append(el('circle',{cx:hx(sx[J]),cy:mt+ph+16,r:22,fill:'transparent'}));
+ const X=hx(sx[J]),Y=mt+ph+16,pts=[];for(let k=0;k<10;k++){const r=k%2?5:12,a=-Math.PI/2+k*Math.PI/5;pts.push((X+r*Math.cos(a)).toFixed(1)+','+(Y+r*Math.sin(a)).toFixed(1))}
+ g.append(el('polygon',{points:pts.join(' '),fill:'var(--car)',stroke:'var(--bg)','stroke-width':1.5}));hs.append(g);
+ hs.append(el('text',{x:Math.min(W-mr,Math.max(X<230?200:ml,X)),y:mt+12,'text-anchor':X>W-120?'end':X<230?'start':'middle','font-size':13,'font-weight':600,fill:'var(--car)'},'City store'));
+ g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){moveCity(sx[J]+(e.key==='ArrowLeft'?-.05:.05));e.preventDefault()}});}
+function moveCity(x){sx[J]=Math.min(L-.05,Math.max(.05,x));setT(J);schedule()}
+hs.addEventListener('pointerdown',e=>{if(!hx)return;const r=hs.getBoundingClientRect(),X=e.clientX-r.left;if(Math.abs(X-hx(sx[J]))<30&&e.clientY-r.top>r.height-90){drag=true;hs.setPointerCapture(e.pointerId)}});
+hs.addEventListener('pointermove',e=>{if(!drag)return;const r=hs.getBoundingClientRect(),W=r.width;moveCity((e.clientX-r.left-14)/(W-26)*L)});
+hs.addEventListener('pointerup',()=>{drag=false});
+function drawReads(){const q=R.q1[J],tot=ag.reduce((a,b)=>a+b.w,0),near=[];for(let j=0;j<J;j++)if(Math.abs(sx[j]-sx[J])<=1)near.push(j);
+ const nr=wavg(R.pr.map((p,j)=>j<J?p/R.B.p0[j]-1:0),R.B.q0,j=>Math.abs(sx[j]-sx[J])<=1);
+ let cut=0,up=0;for(let j=0;j<J;j++){const c=R.pr[j]/R.B.p0[j]-1;c<=-.0005?cut++:c>=.0005?up++:0}
+ let cv=0;for(let i=0;i<NA;i++)cv+=ag[i].w*R.cv[i];
+ const want=R.pubQ(0);shares(R.P,R.pr,OPEN1,R.lam);
+ const items=[[pct(q/tot).replace('+',''),'of all baskets go to the city store'],[isFinite(R.cap)?Math.round(want/R.cap*100)+'%':'—',isFinite(R.cap)?'demand at no queue, as a share of capacity':'no capacity limit'],[money(R.lam/R.P.alpha*R.B.scale),'queue cost per basket, middle income'],[isNaN(nr)?'—':pct(nr),'private prices within 1 km, sales-weighted'],[`${cut} / ${up}`,'private stores that cut / raise'],[money(cv/tot),'average benefit per household a month']];
+ $('#reads').innerHTML=items.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}
+// ---------- network (section 1) ----------
+const ns=$('#netSvg');const GW=9,GH=6;let netSrc=GW*4+0;
+function buildNet(){const n=GW*GH,E=[];const id=(c,r)=>r*GW+c;const blk=2.5;
+ for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){if(c<GW-1){E.push([id(c,r),id(c+1,r),blk,'w']);E.push([id(c+1,r),id(c,r),blk,'w'])}if(r<GH-1){E.push([id(c,r),id(c,r+1),blk,'w']);E.push([id(c,r+1),id(c,r),blk,'w'])}}
+ const stn=[0,4,8].map((c,k)=>({c,r:1,i:n+k}));stn.forEach(s=>{E.push([id(s.c,s.r),s.i,2+3+2,'b']);E.push([s.i,id(s.c,s.r),2,'a'])});
+ for(let k=0;k<2;k++){E.push([stn[k].i,stn[k+1].i,1.5,'r']);E.push([stn[k+1].i,stn[k].i,1.5,'r'])}
+ return{n:n+3,E,stn,id}}
+const NET=buildNet();const STORES=[{c:8,r:1,name:'Supermarket'},{c:3,r:3,name:'Grocery'}];
+function dijkstra(src){const{n,E}=NET,adj=Array.from({length:n},()=>[]);E.forEach(([a,b,w,k])=>adj[a].push([b,w,k]));const d=Array(n).fill(Infinity),pv=Array(n).fill(-1),pk=Array(n).fill('');d[src]=0;const done=Array(n).fill(false);
+ for(;;){let u=-1;for(let i=0;i<n;i++)if(!done[i]&&(u<0||d[i]<d[u]))u=i;if(u<0||d[u]===Infinity)break;done[u]=true;for(const[v,w,k]of adj[u])if(d[u]+w<d[v]){d[v]=d[u]+w;pv[v]=u;pk[v]=k}}return{d,pv,pk}}
+function drawNet(){const[W,H]=svgSize(ns);ns.innerHTML='';const m=26,dx=(W-2*m)/(GW-1),dy=(H-2*m-10)/(GH-1),P=i=>{if(i>=GW*GH){const s=NET.stn[i-GW*GH];return[m+s.c*dx,m+s.r*dy-14]}return[m+(i%GW)*dx,m+Math.floor(i/GW)*dy]};
+ const{d,pv,pk}=dijkstra(netSrc);const maxd=Math.max(...d.slice(0,GW*GH));
+ NET.E.forEach(([a,b,w,k])=>{if(k==='w'&&a<b){const[x1,y1]=P(a),[x2,y2]=P(b);ns.append(el('line',{x1,y1,x2,y2,stroke:'var(--rule)','stroke-width':6,'stroke-linecap':'round'}))}});
+ const[s0x,s0y]=P(NET.stn[0].i),[s2x]=P(NET.stn[2].i);ns.append(el('line',{x1:s0x,y1:s0y,x2:s2x,y2:s0y,stroke:'var(--pru)','stroke-width':4}));
+ NET.stn.forEach(s=>{const[x,y]=P(s.i);ns.append(el('circle',{cx:x,cy:y,r:6,fill:'var(--bg)',stroke:'var(--pru)','stroke-width':2.5}))});
+ ns.append(el('text',{x:s0x,y:s0y-12,'font-size':12,fill:'var(--pru)'},'subway, 6-min headway'));
+ const res=[];STORES.forEach(S0=>{const t=NET.id(S0.c,S0.r);let u=t,kinds=new Set();while(pv[u]>=0){const[x1,y1]=P(pv[u]),[x2,y2]=P(u);ns.append(el('line',{x1,y1,x2,y2,stroke:'var(--car)','stroke-width':3,'stroke-linecap':'round'}));kinds.add(pk[u]);u=pv[u]}res.push(`${S0.name}: ${d[t].toFixed(1)} min${kinds.has('r')?' (walk + subway)':' walking'}`)});
+ for(let i=0;i<GW*GH;i++){const[x,y]=P(i),f=d[i]/maxd;const c=el('circle',{cx:x,cy:y,r:i===netSrc?9:6,fill:`color-mix(in srgb, var(--ink) ${Math.round(15+70*f)}%, var(--bg))`,stroke:i===netSrc?'var(--car)':'var(--bg)','stroke-width':i===netSrc?3:1.5,style:'cursor:pointer'});c.addEventListener('click',()=>{netSrc=i;drawNet()});ns.append(c)}
+ STORES.forEach(S0=>{const[x,y]=P(NET.id(S0.c,S0.r));ns.append(el('rect',{x:x-8,y:y-8,width:16,height:16,fill:'var(--bg)',stroke:'var(--ink)','stroke-width':2.5}));ns.append(el('text',{x:x,y:y+24,'text-anchor':x>W-60?'end':'middle','font-size':12},S0.name))});
+ $('#netCap').textContent=`From the ringed corner: ${res.join('; ')}. A 200 m block takes 2.5 minutes to walk; boarding costs 2 minutes to the platform, a 3-minute expected wait and a 2-minute penalty. Darker corners are farther in time.`}
+// ---------- agents (section 2) ----------
+let agVer='base';
+function drawAgents(){const med=+$('#agMed').value;$('#agMedO').textContent='$'+(med/1000)+'k';const names=['Lowest fifth','Second','Middle','Fourth','Highest fifth'];
+ const rows=Z5.map((z,q)=>{const y=med*Math.exp(.8*z),[a,b]=rel(agVer,y);return{n:names[q],y,a,b,r:b/a}});const mx=Math.max(3,...rows.map(r=>Math.max(r.a,r.b)));
+ $('#agRows').innerHTML=rows.map(r=>`<div style="border-top:1px solid var(--rule);padding-top:6px"><div class="row"><span>${r.n}</span><span style="color:var(--mute)">income $${Math.round(r.y/1000)}k</span><span class="v">${(r.r).toFixed(2)}×</span></div>
+ <div class="row"><span style="color:var(--mute)">price weight</span><div class="bar"><i style="width:${r.a/mx*100}%;background:var(--pru)"></i></div><span class="v">${r.a.toFixed(2)}</span></div>
+ <div class="row"><span style="color:var(--mute)">travel weight</span><div class="bar"><i style="width:${r.b/mx*100}%;background:var(--och)"></i></div><span class="v">${r.b.toFixed(2)}</span></div></div>`).join('');}
+// ---------- choice (section 3) ----------
+let chQ=0;
+function drawChoice(){if(!R)return;const x=+$('#chX').value;$('#chXO').textContent=x.toFixed(2)+' km';const b=Math.min(NB-1,Math.floor(x/L*NB)),i=b*5+chQ,o=i*NSx;
+ const P=R.P,a=P.alpha*P.ar[i],bi=P.beta*P.br[i];
+ const list=[];for(let j=0;j<NSx;j++){const t=T[o+j],v=-a*R.pr[j]-bi*t+P.theta*lsz[j]-(j===J?R.lam:0);list.push({j,t,v,s:R.s1[o+j]})}
+ list.sort((p,q)=>q.s-p.s);const top=list.slice(0,6),out=1-PINof(i);const mx=Math.max(out,...top.map(r=>r.s));
+ const nm=j=>j===J?'City store':(sq[j]>=15000?'Supermarket':sq[j]>=5000?'Grocery':'Small grocer')+' '+sx[j].toFixed(1);
+ $('#chRows').innerHTML=`<div class="row" style="color:var(--mute);font-size:13px"><span>Store, km</span><span>share of this household's basket</span><span class="v">share · min</span></div>`+top.map(r=>`<div class="row"><span style="${r.j===J?'color:var(--car);font-weight:600':''}">${nm(r.j)}</span><div class="bar"><i style="width:${r.s/mx*100}%;background:${r.j===J?'var(--car)':'var(--ink)'}"></i></div><span class="v">${Math.round(r.s*100)}% · ${r.t.toFixed(0)}</span></div>`).join('')+
+ `<div class="row"><span>Outside option</span><div class="bar"><i style="width:${out/mx*100}%;background:var(--b2)"></i></div><span class="v">${Math.round(out*100)}%</span></div><p class="cap" style="margin:4px 0 0">Income $${Math.round(ag[i].y/1000)}k. The rest of the basket is spread thinly over farther stores.</p>`}
+function PINof(i){let s=0;for(let j=0;j<NSx;j++)s+=R.s1[i*NSx+j];return s}
+// ---------- KDE (section 4) ----------
+const ks=$('#kdeSvg');let kMode='raw';
+function drawKDE(){if(!R)return;const bw=+$('#bw').value;$('#bwO').textContent=bw.toFixed(1)+' min';const[W,H]=svgSize(ks);ks.innerHTML='';const ml=8,mr=8,mt=12,mb=30,pw=W-ml-mr,ph=H-mt-mb,X=x=>ml+x/L*pw;
+ const P=R.P,n=200,xs=[...Array(n)].map((_,k)=>(k+.5)*L/n);const p0=Float64Array.from(R.B.p0);p0[J]=wavg(p0,R.B.q0,j=>Math.abs(sx[j]-sx[J])<=1.5);const h=[];for(let j=0;j<NSx;j++)h.push(Math.exp((-P.alpha*p0[j]+P.theta*lsz[j])/P.rho));const hm=Math.max(...h);
+ const K=xs.map(x=>h.map((hj,j)=>hj/hm*Math.exp(-Math.abs(x-sx[j])*MINKM/bw)));const A=K.map(r=>r.reduce((a,b)=>a+b,0));
+ const order=[...Array(NSx).keys()].sort((a,b)=>sx[a]-sx[b]);
+ if(kMode==='raw'){const ym=Math.max(...A)*1.05,Y=v=>mt+ph-v/ym*ph;
+  order.forEach((j,k)=>{ks.append(el('path',{d:'M'+xs.map((x,t)=>`${X(x).toFixed(1)} ${Y(K[t][j]).toFixed(1)}`).join('L'),fill:'none',stroke:j===J?'var(--car)':'var(--pru)','stroke-width':j===J?2.2:1.2,opacity:j===J?1:.7}))});
+  ks.append(el('path',{d:'M'+xs.map((x,t)=>`${X(x).toFixed(1)} ${Y(A[t]).toFixed(1)}`).join('L'),fill:'none',stroke:'var(--ink)','stroke-width':2.5}));
+  const tk=A.indexOf(Math.max(...A));ks.append(el('text',{x:Math.min(W-150,Math.max(ml,X(xs[tk])+8)),y:mt+14,'font-size':13,'font-weight':600},'accessibility A(x), the sum'));
+  $('#kdeCap').textContent='Each thin curve is one store\'s kernel: its height comes from price and size, its width from the bandwidth. The thick curve adds them up, a kernel density estimate of stores. Red is the city store, shown here at its neighbours\' prices; a '+Math.round(st.disc*100)+'% discount multiplies its height by about '+Math.exp(P.alpha*st.disc*p0[J]/P.rho).toFixed(0)+'.'}
+ else{const Y=v=>mt+ph-v*ph;const cum=new Float64Array(n);order.forEach((j,k)=>{let d='M'+xs.map((x,t)=>`${X(x).toFixed(1)} ${Y(cum[t]+K[t][j]/A[t]).toFixed(1)}`).join('L');for(let t=n-1;t>=0;t--)d+=`L${X(xs[t]).toFixed(1)} ${Y(cum[t]).toFixed(1)}`;for(let t=0;t<n;t++)cum[t]+=K[t][j]/A[t];ks.append(el('path',{d:d+'z',fill:j===J?'var(--car)':(k%2?'var(--b2)':'var(--b1)'),stroke:'var(--bg)','stroke-width':.5}))});
+  $('#kdeCap').textContent='Each household\'s kernels divided by their total: the share of its store spending that goes to each store (within the nest, before the outside option). Narrow bandwidths give a nearest-store map; wide ones blend.'}
+ ks.append(el('line',{x1:ml,x2:W-mr,y1:mt+ph,y2:mt+ph,stroke:'var(--ink)'}));for(let j=0;j<NSx;j++)ks.append(el('circle',{cx:X(sx[j]),cy:mt+ph+10,r:j===J?5:3.5,fill:j===J?'var(--car)':'var(--ink)'}));
+ [0,2,4].forEach(k=>ks.append(el('text',{x:X(k),y:H-4,'text-anchor':k?k===4?'end':'middle':'start','font-size':12,fill:'var(--mute)'},k+' km')))}
+// ---------- pricing (section 5) ----------
+const ps=$('#prSvg');let prSel=5;
+function drawPricing(){if(!R)return;const[W,H]=svgSize(ps);ps.innerHTML='';const ml=48,mr=86,mt=14,mb=30,pw=W-ml-mr,ph=H-mt-mb;
+ const ch=R.path.map(p=>p.slice(0,J).map((v,j)=>v/R.B.p0[j]-1));const all=ch.flat();let lo=Math.min(0,...all),hi=Math.max(0,...all);const pad=Math.max(.001,(hi-lo)*.12);lo-=pad;hi+=pad;
+ const X=m=>ml+(m)/24*pw,Y=v=>mt+ph-(v-lo)/(hi-lo)*ph;
+ [lo+pad,0,hi-pad].forEach(v=>{ps.append(el('line',{x1:ml,x2:ml+pw,y1:Y(v),y2:Y(v),stroke:v===0?'var(--ink)':'var(--rule)'}));ps.append(el('text',{x:ml-6,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'var(--mute)'},pct(v)))});
+ for(let j=0;j<J;j++){const d='M'+X(0)+' '+Y(0)+ch.map((r,m)=>`L${X(m+1).toFixed(1)} ${Y(r[j]).toFixed(1)}`).join('');const sel=j===prSel,last=ch[23][j];ps.append(el('path',{d,fill:'none',stroke:sel?'var(--ink)':changeCol(last)==='var(--bg)'?'var(--b2)':changeCol(last),'stroke-width':sel?3:1.3,opacity:sel?1:.8}))}
+ const lv=ch[23][prSel];ps.append(el('text',{x:ml+pw+6,y:Y(lv)+4,'font-size':13,'font-weight':600},pct(lv)));
+ [0,12,24].forEach(m=>ps.append(el('text',{x:X(m),y:H-6,'text-anchor':m?m===24?'end':'middle':'start','font-size':12,fill:'var(--mute)'},m?'month '+m:'opens')));
+ const B=R.B,j=prSel,mk0=B.p0[j]-cost[j],mk1=R.pr[j]-cost[j];
+ const resp=(s,sc,i,o)=>(1/R.P.rho-(1-R.P.rho)/R.P.rho*sc-s);
+ function capt(Sarr,open,pr){shares(R.P,pr,open,open===OPEN1?R.lam:0);let w=0,c=0;for(let i=0;i<NA;i++){const o=i*NSx,s=S[o+j];if(s<=0)continue;const ww=ag[i].w*s;w+=ww;c+=ww*resp(s,SC[o+j])}return c/w}
+ const r0=capt(null,OPEN0,B.p0),r1=capt(null,OPEN1,R.pr);shares(R.P,R.pr,OPEN1,R.lam);
+ const rows=[['Baskets sold a month',Math.round(B.q0[j]).toLocaleString(),Math.round(R.q1[j]).toLocaleString()],['Average customer responsiveness',r0.toFixed(3),r1.toFixed(3)],['Markup over cost',pct(mk0/cost[j]).replace('+',''),pct(mk1/cost[j]).replace('+','')],['Price',money(B.p0[j]*B.scale),money(R.pr[j]*B.scale)]];
+ $('#prRows').innerHTML=`<div class="row" style="grid-template-columns:minmax(0,1fr) 6em 6em;color:var(--mute);font-size:13px"><span></span><span class="v">before</span><span class="v">month 24</span></div>`+rows.map(r=>`<div class="row" style="grid-template-columns:minmax(0,1fr) 6em 6em"><span>${r[0]}</span><span class="v">${r[1]}</span><span class="v">${r[2]}</span></div>`).join('')+`<p class="cap" style="margin:4px 0 0">Lower responsiveness means more captive customers and a higher markup. Prices are for the $300 core basket.</p>`}
+function fillPrSel(){$('#prSt').innerHTML=[...Array(J).keys()].map(j=>`<option value="${j}"${j===prSel?' selected':''}>${(sq[j]>=15000?'Supermarket':sq[j]>=5000?'Grocery':'Small grocer')} at ${sx[j].toFixed(2)} km (${(sq[j]/1000).toFixed(1)}k sq ft)</option>`).join('')}
+// ---------- capacity (section 6) ----------
+const cs=$('#capSvg');
+function drawCap(){if(!R)return;const[W,H]=svgSize(cs);cs.innerHTML='';const ml=56,mr=14,mt=14,mb=46,pw=W-ml-mr,ph=H-mt-mb;
+ const dol=l=>l/R.P.alpha*R.B.scale,lmax=Math.max(R.lam*1.6,R.P.alpha*30/R.B.scale);const pts=[];for(let k=0;k<=40;k++){const l=lmax*k/40;pts.push([dol(l),R.pubQ(l)])}
+ const qmax=Math.max(pts[0][1],isFinite(R.cap)?R.cap:0)*1.08,xm=dol(lmax),X=v=>ml+v/xm*pw,Y=v=>mt+ph-v/qmax*ph;
+ cs.append(el('path',{d:'M'+pts.map(([x,y])=>`${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('L'),fill:'none',stroke:'var(--car)','stroke-width':2.5}));
+ if(isFinite(R.cap)){cs.append(el('line',{x1:ml,x2:ml+pw,y1:Y(R.cap),y2:Y(R.cap),stroke:'var(--ink)','stroke-dasharray':'5 4'}));cs.append(el('text',{x:ml+pw,y:Y(R.cap)-6,'text-anchor':'end','font-size':13},'capacity'));
+  cs.append(el('circle',{cx:X(dol(R.lam)),cy:Y(Math.min(R.cap,pts[0][1])),r:6,fill:'var(--car)',stroke:'var(--bg)','stroke-width':2}))}
+ cs.append(el('line',{x1:ml,x2:ml+pw,y1:mt+ph,y2:mt+ph,stroke:'var(--ink)'}));cs.append(el('line',{x1:ml,x2:ml,y1:mt,y2:mt+ph,stroke:'var(--ink)'}));
+ [0,.5,1].forEach(f=>{cs.append(el('text',{x:X(xm*f),y:mt+ph+18,'text-anchor':f?f===1?'end':'middle':'start','font-size':12,fill:'var(--mute)'},'$'+Math.round(xm*f)))});
+ cs.append(el('text',{x:ml+pw/2,y:H-4,'text-anchor':'middle','font-size':12,fill:'var(--mute)'},'queue cost per basket, middle income'));
+ [0,qmax/1.08].forEach(v=>cs.append(el('text',{x:ml-6,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'var(--mute)'},Math.round(v).toLocaleString())));
+ $('#capCap').textContent=isFinite(R.cap)?(R.lam>0?`At this discount ${Math.round(R.pubQ(0)).toLocaleString()} baskets a month are wanted against room for ${Math.round(R.cap).toLocaleString()}; a queue cost of about ${money(dol(R.lam))} a basket clears it.`:`Demand of ${Math.round(R.pubQ(0)).toLocaleString()} baskets fits the store's ${Math.round(R.cap).toLocaleString()}; no queue.`):'With no capacity limit there is no queue: everyone who wants the discount gets it.'}
+// ---------- welfare (section 7) ----------
+const wsv=$('#welSvg');
+function drawWel(){if(!R)return;const[W,H]=svgSize(wsv);wsv.innerHTML='';const ml=44,mr=10,mt=14,mb=30,pw=W-ml-mr,ph=H-mt-mb;
+ const tot=new Float64Array(NB),dir=new Float64Array(NB),sp=new Float64Array(NB),hh=new Float64Array(NB);for(let i=0;i<NA;i++){const b=ag[i].b;hh[b]+=ag[i].w;tot[b]+=ag[i].w*R.cv[i];sp[b]+=ag[i].w*R.sp[i]}
+ for(let b=0;b<NB;b++){tot[b]/=hh[b];sp[b]/=hh[b];dir[b]=tot[b]-sp[b]}const ym=Math.max(1,...tot)*1.08,yl=Math.min(0,...sp,...tot)*1.08,X=b=>ml+(b+.5)/NB*pw,Y=v=>mt+ph-(v-yl)/(ym-yl)*ph;
+ const area=(lo,hi,f)=>{let d='M'+[...Array(NB).keys()].map(b=>`${X(b).toFixed(1)} ${Y(hi[b]).toFixed(1)}`).join('L');for(let b=NB-1;b>=0;b--)d+=`L${X(b).toFixed(1)} ${Y(lo[b]).toFixed(1)}`;wsv.append(el('path',{d:d+'z',fill:f}))};
+ const zero=new Float64Array(NB);area(zero,sp,'var(--pru)');area(sp,tot,'var(--car)');
+ wsv.append(el('line',{x1:ml,x2:ml+pw,y1:Y(0),y2:Y(0),stroke:'var(--ink)'}));
+ [0,ym/1.08].forEach(v=>wsv.append(el('text',{x:ml-6,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'var(--mute)'},'$'+v.toFixed(v<10?1:0))));
+ wsv.append(el('circle',{cx:ml+sx[J]/L*pw,cy:mt+ph+12,r:5,fill:'var(--car)'}));[0,2,4].forEach(k=>wsv.append(el('text',{x:ml+k/L*pw,y:H-2,'text-anchor':k?k===4?'end':'middle':'start','font-size':12,fill:'var(--mute)'},k+' km')));
+ let a=0,b=0,c=0;for(let i=0;i<NA;i++){a+=ag[i].w*R.cv[i];b+=ag[i].w*R.sp[i];c+=ag[i].w}
+ $('#welCap').textContent=`Average benefit per household a month along the street: red is the direct gain from the city store, blue the spillover from private prices. Street-wide: ${money(a/c)} in all, of which ${money(b/c)} is spillover.`}
+// ---------- wiring ----------
+let pend=false;
+function update(){R=simulate(st);drawHero();drawReads();drawChoice();drawKDE();drawPricing();drawCap();drawWel()}
+function schedule(){if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;update()})}
+function seg(id,cb){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)})}
+$('#disc').addEventListener('input',e=>{st.disc=e.target.value/100;$('#discO').textContent=e.target.value+'%';schedule()});
+$('#trav').addEventListener('input',e=>{st.tm=+e.target.value;$('#travO').textContent='×'+(+e.target.value).toFixed(1);schedule()});
+seg('#cap',v=>{st.cap=+v;schedule()});seg('#ver',v=>{st.ver=v;schedule()});
+seg('#agVer',v=>{agVer=v;drawAgents()});$('#agMed').addEventListener('input',drawAgents);
+seg('#chQ',v=>{chQ=+v;drawChoice()});$('#chX').addEventListener('input',drawChoice);
+seg('#kdeMode',v=>{kMode=v;drawKDE()});$('#bw').addEventListener('input',drawKDE);
+$('#prSt').addEventListener('change',e=>{prSel=+e.target.value;drawPricing()});
+$('#discO').textContent='30%';$('#travO').textContent='×1.0';
+fillPrSel();drawAgents();
+const roH=new ResizeObserver(()=>{drawHero()});roH.observe(hs);
+const roN=new ResizeObserver(drawNet);roN.observe(ns);
+const roK=new ResizeObserver(drawKDE);roK.observe(ks);
+const roP=new ResizeObserver(drawPricing);roP.observe(ps);
+const roC=new ResizeObserver(drawCap);roC.observe(cs);
+const roW=new ResizeObserver(drawWel);roW.observe(wsv);
+try{
+// ---------- playgrounds: annotated formulas with draggable numbers ----------
+const f2=(x,d=2)=>(x<0?'−':'')+Math.abs(x).toFixed(d);
+function scrubbable(e,k,pg){const d=pg.vars[k];e.tabIndex=0;e.setAttribute('role','slider');e.setAttribute('aria-label',d.label);e.setAttribute('aria-valuemin',d.min);e.setAttribute('aria-valuemax',d.max);
+ let x0=null,v0=0;
+ e.addEventListener('pointerdown',ev=>{x0=ev.clientX;v0=pg.v[k];try{e.setPointerCapture(ev.pointerId)}catch(_){}ev.preventDefault()});
+ e.addEventListener('pointermove',ev=>{if(x0===null)return;pg.set(k,v0+Math.round((ev.clientX-x0)/d.px)*d.step)});
+ const end=()=>{x0=null};e.addEventListener('pointerup',end);e.addEventListener('pointercancel',end);
+ e.addEventListener('keydown',ev=>{const up=ev.key==='ArrowRight'||ev.key==='ArrowUp',dn=ev.key==='ArrowLeft'||ev.key==='ArrowDown';if(up||dn){pg.set(k,pg.v[k]+(up?d.step:-d.step));ev.preventDefault()}})}
+function makePG(id,spec){const root=$(id);const pg={v:{},vars:spec.vars};for(const k in spec.vars)pg.v[k]=spec.vars[k].v;
+ root.querySelectorAll('.tex').forEach(t=>{const src=t.textContent;try{katex.render(src,t,{displayMode:true,throwOnError:false,trust:c=>c.command==='\\htmlClass',strict:'ignore'})}catch(_){t.textContent=''}});
+ pg.set=(k,x)=>{const d=spec.vars[k];x=Math.min(d.max,Math.max(d.min,x));pg.v[k]=Math.round(x/d.step)*d.step;pg.update()};
+ pg.update=()=>{const o=spec.calc(pg.v);for(const k in spec.vars)root.querySelectorAll('.pv-'+k).forEach(e=>{e.textContent=spec.vars[k].fmt(pg.v[k]);e.setAttribute('aria-valuenow',pg.v[k])});
+  for(const k in o)root.querySelectorAll('.po-'+k).forEach(e=>{e.textContent=o[k]});if(spec.draw)spec.draw(pg.v,o)};
+ for(const k in spec.vars)root.querySelectorAll('.pv-'+k).forEach(e=>{e.classList.add('scrub');scrubbable(e,k,pg)});
+ pg.update();if(spec.draw){const sv=root.querySelector('svg');const ro=new ResizeObserver(()=>spec.draw(pg.v,spec.calc(pg.v)));ro.observe(sv)}return pg}
+const AD=4.349/(300/1.18),B0=0.2793,V0=-1.396-4.349*1.3;
+const num=(d,lab,mn,mx,st,px,fmt)=>({v:d,label:lab,min:mn,max:mx,step:st,px,fmt:fmt||(x=>String(+x.toFixed(2)))});
+makePG('#pg1',{vars:{pA:num(300,'Store A price',200,400,1,2,x=>x.toFixed(0)),tA:num(4,'Minutes to store A',0,40,1,8,x=>x.toFixed(0)),zA:num(10,'Store A size, thousand sq ft',1,60,1,6,x=>x.toFixed(0)),
+  pB:num(270,'Store B price',200,400,1,2,x=>x.toFixed(0)),tB:num(12,'Minutes to store B',0,40,1,8,x=>x.toFixed(0)),zB:num(20,'Store B size, thousand sq ft',1,60,1,6,x=>x.toFixed(0)),
+  y:num(50,'Household income, thousands',10,200,5,6,x=>x.toFixed(0)),rho:num(.6,'Nesting parameter rho',.2,1,.05,10,x=>x.toFixed(2))},
+ calc:v=>{const bi=B0*Math.max(v.y,10)/50,VA=-AD*v.pA-bi*v.tA+.5*Math.log(v.zA/10),VB=-AD*v.pB-bi*v.tB+.5*Math.log(v.zB/10);
+  const m=Math.max(VA,VB)/v.rho,eA=Math.exp(VA/v.rho-m),eB=Math.exp(VB/v.rho-m),wA=eA/(eA+eB),I=v.rho*(m+Math.log(eA+eB)),pin=1/(1+Math.exp(V0-I));const dt=Math.abs(v.tB-v.tA);
+  return{bi:bi.toFixed(2),VA:f2(VA),VB:f2(VB),wA:Math.round(wA*100)+'%',pin:Math.round(pin*100)+'%',sA:Math.round(wA*pin*100)+'%',mpd:(bi/AD).toFixed(0),mpw:(bi/AD/12).toFixed(2),dt:dt.toFixed(0),need:(bi/AD*dt).toFixed(0),_a:wA*pin,_b:(1-wA)*pin,_o:1-pin}},
+ draw:(v,o)=>{const sv=$('#pg1svg');const[W,H]=svgSize(sv);sv.innerHTML='';const parts=[['Store A',o._a,'var(--pru)'],['Store B',o._b,'var(--och)'],['Outside',o._o,'var(--b2)']];let x=0;const y=28,h=34;
+  parts.forEach(([n,f,c])=>{const w=f*W;sv.appendChild(el('rect',{x,y,width:Math.max(0,w-2),height:h,fill:c,rx:2}));if(w>70)sv.appendChild(el('text',{x:x+6,y:y+h+20,'font-size':13},`${n} ${Math.round(f*100)}%`));x+=w});
+  sv.appendChild(el('text',{x:0,y:16,'font-size':13,fill:'var(--mute)'},'This household\'s basket'))}});
+makePG('#pg2',{vars:{rho:num(.6,'Nesting parameter rho',.2,1,.05,10,x=>x.toFixed(2)),beta:num(.28,'Travel aversion beta per minute',.03,1,.01,4,x=>x.toFixed(2)),t:num(6,'Minutes of travel',0,40,.5,6,x=>String(+x.toFixed(1)))},
+ calc:v=>{const h=v.rho/v.beta,K=Math.exp(-v.t/h);return{h:h.toFixed(2),K:K<.001?K.toExponential(1):K.toFixed(3),Kp:K<.01?'under 1%':Math.round(K*100)+'%',half:(h*Math.LN2).toFixed(1),_h:h,_K:K}},
+ draw:(v,o)=>{const sv=$('#pg2svg');const[W,H]=svgSize(sv);sv.innerHTML='';const ml=30,mb=24,mt=10,pw=W-ml-8,ph=H-mt-mb,tm=Math.max(20,v.t*1.3),X=t=>ml+t/tm*pw,Y=k=>mt+ph-k*ph;
+  let d='';for(let k=0;k<=120;k++){const t=tm*k/120;d+=(k?'L':'M')+X(t).toFixed(1)+' '+Y(Math.exp(-t/o._h)).toFixed(1)}
+  sv.appendChild(el('path',{d:d+`L${X(tm)} ${Y(0)}L${X(0)} ${Y(0)}z`,fill:'color-mix(in srgb,var(--pru) 14%,transparent)'}));sv.appendChild(el('path',{d,fill:'none',stroke:'var(--pru)','stroke-width':2.5}));
+  sv.appendChild(el('line',{x1:X(v.t),x2:X(v.t),y1:Y(0),y2:Y(o._K),stroke:'var(--och)','stroke-width':2}));sv.appendChild(el('circle',{cx:X(v.t),cy:Y(o._K),r:5,fill:'var(--och)'}));
+  sv.appendChild(el('line',{x1:ml,x2:ml+pw,y1:Y(0),y2:Y(0),stroke:'var(--ink)'}));[0,tm/2,tm].forEach((t,i)=>sv.appendChild(el('text',{x:X(t),y:H-4,'text-anchor':i?i===2?'end':'middle':'start','font-size':12,fill:'var(--mute)'},Math.round(t)+' min')));
+  sv.appendChild(el('text',{x:ml-4,y:Y(1)+4,'text-anchor':'end','font-size':12,fill:'var(--mute)'},'1'));sv.appendChild(el('text',{x:ml-4,y:Y(0)+4,'text-anchor':'end','font-size':12,fill:'var(--mute)'},'0'))}});
+makePG('#pg3',{vars:{rho:num(.6,'Nesting parameter rho',.2,1,.05,10,x=>x.toFixed(2)),sc:num(.3,"Store's share of its customers' store spending",.02,.95,.01,3,x=>Math.round(x*100)+'%'),pin:num(.65,'Share spent at stores at all',.3,.95,.01,3,x=>x.toFixed(2))},
+ calc:v=>{const mk=sc=>{const br=1/v.rho-(1-v.rho)/v.rho*sc-sc*v.pin;return br>0?1/(4.349*br):Infinity};const s=v.sc*v.pin,br=1/v.rho-(1-v.rho)/v.rho*v.sc-s,m=mk(v.sc);
+  return{s:s.toFixed(3),br:br.toFixed(3),mk:isFinite(m)?Math.round(m*100)+'%':'unbounded',_mk:mk}},
+ draw:(v,o)=>{const sv=$('#pg3svg');const[W,H]=svgSize(sv);sv.innerHTML='';const ml=40,mb=24,mt=10,pw=W-ml-8,ph=H-mt-mb;const pts=[];for(let k=0;k<=95;k++){const sc=.02+k*.0098;pts.push([sc,o._mk(sc)])}
+  const ym=Math.min(1.5,Math.max(.3,...pts.map(p=>isFinite(p[1])?p[1]:0))*1.1),X=s=>ml+(s-.02)/.95*pw,Y=m=>mt+ph-Math.min(m,ym)/ym*ph;
+  sv.appendChild(el('path',{d:'M'+pts.map(([s,m])=>X(s).toFixed(1)+' '+Y(m).toFixed(1)).join('L'),fill:'none',stroke:'var(--ink)','stroke-width':2.5}));
+  const m0=o._mk(v.sc);sv.appendChild(el('circle',{cx:X(v.sc),cy:Y(m0),r:6,fill:'var(--car)',stroke:'var(--bg)','stroke-width':2}));
+  sv.appendChild(el('line',{x1:ml,x2:ml+pw,y1:Y(0),y2:Y(0),stroke:'var(--ink)'}));
+  [[0,'0'],[ym/1.1,Math.round(ym/1.1*100)+'%']].forEach(([m,t])=>sv.appendChild(el('text',{x:ml-4,y:Y(m)+4,'text-anchor':'end','font-size':12,fill:'var(--mute)'},t)));
+  sv.appendChild(el('text',{x:ml,y:H-4,'font-size':12,fill:'var(--mute)'},'footloose customers'));sv.appendChild(el('text',{x:ml+pw,y:H-4,'text-anchor':'end','font-size':12,fill:'var(--mute)'},'captive customers'))}});
+makePG('#pg4',{vars:{v1:num(-6,'Utility of option 1',-12,-2,.1,8,x=>f2(x,1)),v2:num(-7,'Utility of option 2',-12,-2,.1,8,x=>f2(x,1)),v3:num(-8,'Utility of option 3, the new store',-14,-2,.1,8,x=>f2(x,1))},
+ calc:v=>{const lse=a=>{const m=Math.max(...a);return m+Math.log(a.reduce((s,x)=>s+Math.exp(x-m),0))};const ls=lse([v.v1,v.v2,v.v3]),ls0=lse([v.v1,v.v2]),mx=Math.max(v.v1,v.v2,v.v3),dl=ls-ls0;
+  return{mx:f2(mx),bn:'+'+(ls-mx).toFixed(2),dl:dl.toFixed(3),cv:(dl/AD).toFixed(2),_ls:ls}},
+ draw:(v,o)=>{const sv=$('#pg4svg');const[W,H]=svgSize(sv);sv.innerHTML='';const lo=-14,hi=-1,X=u=>12+(u-lo)/(hi-lo)*(W-24),y=60;
+  sv.appendChild(el('line',{x1:X(lo),x2:X(hi),y1:y,y2:y,stroke:'var(--rule)','stroke-width':2}));
+  [[v.v1,'var(--pru)','1'],[v.v2,'var(--och)','2'],[v.v3,'var(--car)','3']].forEach(([u,c,n])=>{sv.appendChild(el('circle',{cx:X(u),cy:y,r:8,fill:c}));sv.appendChild(el('text',{x:X(u),y:y+28,'text-anchor':'middle','font-size':13,fill:c},n))});
+  sv.appendChild(el('line',{x1:X(o._ls),x2:X(o._ls),y1:y-26,y2:y+10,stroke:'var(--ink)','stroke-width':2}));sv.appendChild(el('text',{x:Math.min(X(o._ls),W-60),y:y-32,'text-anchor':'middle','font-size':13,'font-weight':600},'logsum'));
+  [lo,-8,hi].forEach((u,i)=>sv.appendChild(el('text',{x:X(u),y:H-4,'text-anchor':i?i===2?'end':'middle':'start','font-size':12,fill:'var(--mute)'},f2(u,0))))}});
+}catch(err){console.error(err)}
+try{document.querySelectorAll('.m').forEach(e=>katex.render(e.textContent,e,{throwOnError:false,displayMode:e.classList.contains('eq')}))}catch(err){}
+update();
+window.__R=()=>R;
+}
+</script>
+</body>
+</html>

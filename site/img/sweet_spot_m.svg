@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="370.857125pt" height="305.558pt" viewBox="0 0 370.857125 305.558" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-10T01:39:28.086716</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 305.558 
+L 370.857125 305.558 
+L 370.857125 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 63.777125 256.11 
+L 365.097125 256.11 
+L 365.097125 12.174 
+L 63.777125 12.174 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m4d5a97e795" d="M 0 0 
+C 0 0 0 0 0 0 
+C 0 0 0 0 0 0 
+C 0 0 0 0 0 0 
+C 0 0 0 0 0 0 
+C 0 0 0 0 0 0 
+C 0 0 0 0 0 0 
+C 0 0 0 0 0 0 
+C 0 0 0 0 0 0 
+z
+" style="stroke: #1f77b4"/>
+    </defs>
+    <g clip-path="url(#p867dd09146)">
+     <use xlink:href="#m4d5a97e795" x="276.070761" y="177.495661" style="fill: #1f77b4; stroke: #1f77b4"/>
+     <use xlink:href="#m4d5a97e795" x="276.070761" y="209.76216" style="fill: #1f77b4; stroke: #1f77b4"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m85b13c7a57" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4d5f68; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m85b13c7a57" x="70.625307" y="256.11" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: middle; fill: #4d5f68" x="70.625307" y="275.938" transform="rotate(-0 70.625307 275.938)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m85b13c7a57" x="139.107125" y="256.11" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: middle; fill: #4d5f68" x="139.107125" y="275.938" transform="rotate(-0 139.107125 275.938)">10%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m85b13c7a57" x="207.588943" y="256.11" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: middle; fill: #4d5f68" x="207.588943" y="275.938" transform="rotate(-0 207.588943 275.938)">20%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m85b13c7a57" x="276.070761" y="256.11" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: middle; fill: #4d5f68" x="276.070761" y="275.938" transform="rotate(-0 276.070761 275.938)">30%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m85b13c7a57" x="344.55258" y="256.11" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: middle; fill: #4d5f68" x="344.55258" y="275.938" transform="rotate(-0 344.55258 275.938)">40%</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: middle; fill: #13242e" x="214.437125" y="296.282" transform="rotate(-0 214.437125 296.282)">discount on the core basket</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="m28f5cccf65" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4d5f68; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m28f5cccf65" x="63.777125" y="256.11" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: end; fill: #4d5f68" x="56.777125" y="262.524" transform="rotate(-0 56.777125 262.524)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m28f5cccf65" x="63.777125" y="215.454" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: end; fill: #4d5f68" x="56.777125" y="221.868" transform="rotate(-0 56.777125 221.868)">$0.50</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m28f5cccf65" x="63.777125" y="174.798" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: end; fill: #4d5f68" x="56.777125" y="181.212" transform="rotate(-0 56.777125 181.212)">$1.00</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m28f5cccf65" x="63.777125" y="134.142" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: end; fill: #4d5f68" x="56.777125" y="140.556" transform="rotate(-0 56.777125 140.556)">$1.50</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m28f5cccf65" x="63.777125" y="93.486" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: end; fill: #4d5f68" x="56.777125" y="99.9" transform="rotate(-0 56.777125 99.9)">$2.00</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m28f5cccf65" x="63.777125" y="52.83" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: end; fill: #4d5f68" x="56.777125" y="59.244" transform="rotate(-0 56.777125 59.244)">$2.50</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m28f5cccf65" x="63.777125" y="12.174" style="fill: #4d5f68; stroke: #4d5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: end; fill: #4d5f68" x="56.777125" y="18.588" transform="rotate(-0 56.777125 18.588)">$3.00</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 12px; font-family: 'Noto Sans'; text-anchor: middle; fill: #13242e" x="18.588" y="134.142" transform="rotate(-90 18.588 134.142)">benefit per $1 of public cost</text>
+    </g>
+   </g>
+   <g id="line2d_13">
+    <path d="M 70.625307 198.466297 
+L 139.107125 144.298411 
+L 207.588943 94.052706 
+L 276.070761 177.495661 
+L 344.55258 205.385904 
+" clip-path="url(#p867dd09146)" style="fill: none; stroke: #d6127e; stroke-width: 2.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m6de28a2415" d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" style="stroke: #d6127e"/>
+    </defs>
+    <g clip-path="url(#p867dd09146)">
+     <use xlink:href="#m6de28a2415" x="70.625307" y="198.466297" style="fill: #d6127e; stroke: #d6127e"/>
+     <use xlink:href="#m6de28a2415" x="139.107125" y="144.298411" style="fill: #d6127e; stroke: #d6127e"/>
+     <use xlink:href="#m6de28a2415" x="207.588943" y="94.052706" style="fill: #d6127e; stroke: #d6127e"/>
+     <use xlink:href="#m6de28a2415" x="276.070761" y="177.495661" style="fill: #d6127e; stroke: #d6127e"/>
+     <use xlink:href="#m6de28a2415" x="344.55258" y="205.385904" style="fill: #d6127e; stroke: #d6127e"/>
+    </g>
+   </g>
+   <g id="line2d_14">
+    <path d="M 70.625307 187.509174 
+L 139.107125 98.786338 
+L 207.588943 170.294319 
+L 276.070761 209.658601 
+L 344.55258 224.265779 
+" clip-path="url(#p867dd09146)" style="fill: none; stroke: #1d6d93; stroke-width: 2.5; stroke-linecap: square"/>
+    <defs>
+     <path id="mebfd02949a" d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" style="stroke: #1d6d93"/>
+    </defs>
+    <g clip-path="url(#p867dd09146)">
+     <use xlink:href="#mebfd02949a" x="70.625307" y="187.509174" style="fill: #1d6d93; stroke: #1d6d93"/>
+     <use xlink:href="#mebfd02949a" x="139.107125" y="98.786338" style="fill: #1d6d93; stroke: #1d6d93"/>
+     <use xlink:href="#mebfd02949a" x="207.588943" y="170.294319" style="fill: #1d6d93; stroke: #1d6d93"/>
+     <use xlink:href="#mebfd02949a" x="276.070761" y="209.658601" style="fill: #1d6d93; stroke: #1d6d93"/>
+     <use xlink:href="#mebfd02949a" x="344.55258" y="224.265779" style="fill: #1d6d93; stroke: #1d6d93"/>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 63.777125 174.798 
+L 365.097125 174.798 
+" clip-path="url(#p867dd09146)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #4d5f68"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 276.070761 256.11 
+L 276.070761 36.5676 
+" clip-path="url(#p867dd09146)" style="fill: none; stroke: #13242e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 63.777125 256.11 
+L 63.777125 12.174 
+" style="fill: none; stroke: #13242e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 63.777125 256.11 
+L 365.097125 256.11 
+" style="fill: none; stroke: #13242e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 228.271673 66.745616 
+Q 218.534985 79.600815 208.798297 92.456015 
+" style="fill: none; stroke: #d6127e; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Noto Sans'; fill: #d6127e" transform="translate(200.740761 45.776646)">Hunts Point:</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Noto Sans'; fill: #d6127e" transform="translate(200.740761 60.077646)">$1.99 at 20% off</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 117.540413 68.274239 
+Q 127.745901 82.712734 137.951389 97.151229 
+" style="fill: none; stroke: #1d6d93; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Noto Sans'; fill: #1d6d93" transform="translate(63.777125 47.257798)">La Marqueta:</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Noto Sans'; fill: #1d6d93" transform="translate(63.777125 61.558798)">$1.93 at 10% off</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'Noto Sans'; fill: #4d5f68" transform="translate(308.816551 154.1824)">break-even:</text>
+    <text style="font-size: 10px; font-family: 'Noto Sans'; fill: #4d5f68" transform="translate(266.255614 167.8024)">$1 back per $1 spent</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10.5px; font-family: 'Noto Sans'; text-anchor: start; fill: #13242e" x="280.17967" y="36.5676" transform="rotate(-0 280.17967 36.5676)">the plan: 30%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p867dd09146">
+   <rect x="63.777125" y="12.174" width="301.32" height="243.936"/>
+  </clipPath>
+ </defs>
+</svg>

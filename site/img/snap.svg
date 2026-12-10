@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="727.520447pt" height="191.6585pt" viewBox="0 0 727.520447 191.6585" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-10T01:39:28.344769</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 191.6585 
+L 727.520447 191.6585 
+L 727.520447 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 121.225078 185.8985 
+L 578.785078 185.8985 
+L 578.785078 25.1225 
+L 121.225078 25.1225 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 121.225078 178.5905 
+L 532.20547 178.5905 
+L 532.20547 122.652722 
+L 121.225078 122.652722 
+z
+" clip-path="url(#p6093837684)" style="fill: #d6127e"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 532.20547 178.5905 
+L 578.785078 178.5905 
+L 578.785078 122.652722 
+L 532.20547 122.652722 
+z
+" clip-path="url(#p6093837684)" style="fill: #e9dde3"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 121.225078 88.368278 
+L 417.906982 88.368278 
+L 417.906982 32.4305 
+L 121.225078 32.4305 
+z
+" clip-path="url(#p6093837684)" style="fill: #d6127e"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 417.906982 88.368278 
+L 578.785078 88.368278 
+L 578.785078 32.4305 
+L 417.906982 32.4305 
+z
+" clip-path="url(#p6093837684)" style="fill: #e9dde3"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 11.5px; font-family: 'Noto Sans'; fill: #4d5f68" transform="translate(26.149141 148.936861)">30% off for SNAP</text>
+      <text style="font-size: 11.5px; font-family: 'Noto Sans'; fill: #4d5f68" transform="translate(29.060078 164.599861)">households only</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 11.5px; font-family: 'Noto Sans'; fill: #4d5f68" transform="translate(5.76 58.714639)">30% off for everyone</text>
+      <text style="font-size: 11.5px; font-family: 'Noto Sans'; fill: #4d5f68" transform="translate(66.494375 74.377639)">(the plan)</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Noto Sans'; text-anchor: start; fill: #ffffff" x="132.664078" y="155.277611" transform="rotate(-0 132.664078 155.277611)">SNAP households 90%</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Noto Sans'; fill: #13242e" transform="translate(597.087478 135.297511)">lowest-income fifth</text>
+    <text style="font-size: 11px; font-family: 'Noto Sans'; fill: #13242e" transform="translate(597.087478 153.481611)">gains $7.80 a month</text>
+    <text style="font-size: 11px; font-family: 'Noto Sans'; fill: #13242e" transform="translate(597.087478 172.958211)">city pays $199k a month</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Noto Sans'; text-anchor: start; fill: #ffffff" x="132.664078" y="65.055389" transform="rotate(-0 132.664078 65.055389)">SNAP households 65%</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Noto Sans'; text-anchor: end; fill: #13242e" x="567.346078" y="64.667389" transform="rotate(-0 567.346078 64.667389)">others 35%</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Noto Sans'; fill: #13242e" transform="translate(597.087478 45.075289)">lowest-income fifth</text>
+    <text style="font-size: 11px; font-family: 'Noto Sans'; fill: #13242e" transform="translate(597.087478 63.259389)">gains $5.46 a month</text>
+    <text style="font-size: 11px; font-family: 'Noto Sans'; fill: #13242e" transform="translate(597.087478 82.735989)">city pays $214k a month</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Noto Sans'; text-anchor: start; fill: #13242e" x="121.225078" y="19.1225" transform="rotate(-0 121.225078 19.1225)">Who buys the store's 3,900 baskets a month (Hunts Point)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6093837684">
+   <rect x="121.225078" y="25.1225" width="457.56" height="160.776"/>
+  </clipPath>
+ </defs>
+</svg>
